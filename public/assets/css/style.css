@@ -37627,8 +37627,9 @@ a.link-hover:hover {
   display: -ms-flexbox;
   display: flex;
 }
-.login-wrapper.bg-img {
-  background-image: url(../img/authentication/login-img.jpg);
+/* .login-wrapper.bg-img { */
+  /* background-image: url(../img/authentication/login-img.jpg); */
+  /* background-image: url(../login.png);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -37636,7 +37637,7 @@ a.link-hover:hover {
 .login-wrapper.bg-img .login-content {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(17px);
-}
+} */
 .login-wrapper.bg-img.register-wrap {
   background-image: url(../img/authentication/register-img.jpg);
 }
@@ -37649,28 +37650,55 @@ a.link-hover:hover {
 .login-wrapper.bg-img.email-veri-wrap {
   background-image: url(../img/authentication/email-verification-img.jpg);
 }
-@media (max-width: 991.96px) {
+/* @media (max-width: 991.96px) {
   .login-wrapper.bg-img {
     background-image: none;
   }
+} */
+ @media (max-width: 991.96px) {
+    .login-wrapper.bg-img {
+        background-image: none;
+        justify-content: center;
+    }
+
+    .login-wrapper.bg-img .login-content.authent-content {
+        width: 100%;
+        margin-left: 0;
+        background: #fff;
+    }
+
+    .login-wrapper.bg-img .login-content form {
+        width: 100%;
+    }
 }
-.login-wrapper .login-content {
-  height: 100vh;
-  padding: 24px;
-  overflow: auto;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  justify-content: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  flex-wrap: wrap;
+.login-wrapper.bg-img {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+
+    background-image: url(../login.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
-.login-wrapper .login-content form {
-  width: 70%;
+
+.login-wrapper.bg-img .login-content.authent-content {
+    width: 50%;
+    height: 100vh;
+    margin-left: auto;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(17px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-wrapper.bg-img .login-content form {
+    width: 70%;
 }
 @media (max-width: 991.96px) {
   .login-wrapper .login-content form {
