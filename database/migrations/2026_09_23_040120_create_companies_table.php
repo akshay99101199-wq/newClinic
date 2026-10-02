@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('phone_no');
             $table->string('email_id');
             $table->string('address');
+            $table->string('pan_no')->nullable();
+            $table->string('gst_no')->nullable();
+            $table->string('logo')->nullable();
             $table->date('closed_date')->nullable();
             $table->enum('status',['active','inactive','closed']);
             $table->timestamps();

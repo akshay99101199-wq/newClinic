@@ -37673,23 +37673,22 @@ a.link-hover:hover {
 }
 .login-wrapper.bg-img {
     width: 100%;
-    min-height: 100vh;
     display: flex;
     justify-content: flex-end;
     overflow: hidden;
 
     background-image: url(../login.png);
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: 100% 100%;
     background-position: center;
 }
 
 .login-wrapper.bg-img .login-content.authent-content {
     width: 50%;
-    height: 100vh;
     margin-left: auto;
 
-    background: rgba(255, 255, 255, 0.85);
+    /* background: rgba(255, 255, 255, 0.85); */
+    background: rgba(255 255 255 / 0%);
     backdrop-filter: blur(17px);
 
     display: flex;

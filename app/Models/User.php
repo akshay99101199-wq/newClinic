@@ -20,6 +20,20 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public $with = ['role', 'clinic'];
+    public $appends = ['rolename', 'clinicname'];
+
+    public function getRolenameAttribute()
+    {
+        return $this->role?->name;
+    }
+
+    public function getClinicnameAttribute()
+    {
+        return $this->clinic?->company_name;
+    }
+
+
     public function getUpdatedAtAttribute($value)
     {
         return date('d M y - h:i A', strtotime($value));
@@ -37,5 +51,16 @@ class User extends Authenticatable
             'otp_expire' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'id');
+    }
+
+    public function clinic()
+    {
+        return $this->belongsTo(Company::class, 'clinic_id', 'id');
     }
 }

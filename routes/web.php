@@ -1,7 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CommonController;
+use App\Http\Controllers\Admin\HRM\CompanyController;
 use App\Http\Controllers\Admin\UserController;
+use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('login',[UserController::class,'index'])->name('login');
 Route::get('forgetindex',[UserController::class,'forgetIndex'])->name('forgetindex');
@@ -14,10 +18,13 @@ Route::post('authLogin',[UserController::class,'authLogin'])->name('authLogin');
 Route::prefix('admin')->middleware('admin')->group(function () {
     Route::get('home',[UserController::class,'dashboard'])->name('home');
     Route::get('profile',[UserController::class,'userProfile'])->name('profile');
-
-
     Route::get('logout',[UserController::class,'logout'])->name('logout');
 
+    Route::get('pages/{type}',[CommonController::class,'viewPages'])->name('pages');
+    Route::post('master/fetch/{type}/{id?}/{returntype?}', [CommonController::class, 'fetchData'])->name('master');
+
+    //_____Company Routes
+    Route::post('company',[CompanyController::class,'companyStoreUpdate'])->name('company');
 
 });
 

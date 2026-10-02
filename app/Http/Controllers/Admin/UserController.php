@@ -142,6 +142,7 @@ class UserController extends Controller
 
     public function dashboard()
     {
+        
         return view('portal.home');
     }
 
@@ -368,14 +369,14 @@ class UserController extends Controller
         }
     }
 
-    public function userProfile(Request $post){
+    public function userProfile(){
         try{
             $user = Auth::user();
             if(!$user){
                 return ResponseHelper::failed("User Not Found");
             }
-
-            return view('portal.profile')->with($user);
+            $data['user'] = $user;
+            return view('portal.setting.profile',$data);
         }catch(Exception $e){
             return ResponseHelper::failed($e->getMessage());
         }

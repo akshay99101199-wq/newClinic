@@ -6,7 +6,7 @@
 			<div class="content">
 				<div class="d-lg-flex align-items-center justify-content-between mb-4">
 					<div>
-						<h2 class="mb-1">Welcome, Admin</h3>
+						<h2 class="mb-1">Welcome, {{ Auth::user()->name }}</h3>
 						<p>You have <span class="text-primary fw-bold">200+</span> Orders, Today</p>
 					</div>
 					<ul class="table-top-head">
@@ -27,7 +27,7 @@
 			<div class="welcome-wrap mb-4">
 				<div class=" d-flex align-items-center justify-content-between flex-wrap">
 					<div class="mb-3">
-						<h2 class="mb-1 text-white">Welcome Back, Adrian</h2>
+						<h2 class="mb-1 text-white">Welcome Back, {{ Auth::user()->name }}</h2>
 						<p class="text-light">14 New Companies Subscribed Today !!!</p>
 					</div>
 					<div class="d-flex align-items-center flex-wrap mb-1">

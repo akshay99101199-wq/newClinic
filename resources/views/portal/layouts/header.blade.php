@@ -337,13 +337,14 @@
 									<img src="{{ asset('public') }}/assets/img/profiles/avator1.jpg" alt="Img">
 								</span>
 								<div>
-									<h6 class="fw-medium">John Smilga</h6>
-									<p>Admin</p>
+                                    
+									<h6 class="fw-medium">{{ \Auth::user()->name }}</h6>
+									<p>{{ \Auth::user()->role->name }}</p>
 								</div>
 							</div>
 							<a class="dropdown-item" href="{{ route('profile') }}"><i class="ti ti-user-circle me-2"></i>My Profile</a>
-							<a class="dropdown-item" href="sales-report.html"><i class="ti ti-file-text me-2"></i>Reports</a>
-							<a class="dropdown-item" href="general-settings.html"><i class="ti ti-settings-2 me-2"></i>Settings</a>
+							{{--  <a class="dropdown-item" href="sales-report.html"><i class="ti ti-file-text me-2"></i>Reports</a>
+							<a class="dropdown-item" href="general-settings.html"><i class="ti ti-settings-2 me-2"></i>Settings</a>  --}}
 							<hr class="my-2">
 							<a class="dropdown-item logout" href="{{route('logout')}}"><i class="ti ti-logout me-2"></i>Logout</a>
 						</div>
@@ -357,8 +358,8 @@
 						aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
 					<div class="dropdown-menu dropdown-menu-right">
 						<a class="dropdown-item" href="{{ route('profile') }}">My Profile</a>
-						<a class="dropdown-item" href="general-settings.html">Settings</a>
-						<a class="dropdown-item" href="signin.html">Logout</a>
+						{{--  <a class="dropdown-item" href="general-settings.html">Settings</a>  --}}
+						<a class="dropdown-item" href="{{route('logout')}}">Logout</a>
 					</div>
 				</div>
 				<!-- /Mobile Menu -->

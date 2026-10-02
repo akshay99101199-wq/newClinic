@@ -1,11 +1,239 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 
 class CommonController extends Controller
 {
-    
+    public function viewPages($type)
+    {
+        switch ($type) {
+            case 'company':
+                return view('portal.company.index');
+                break;
+            case 'roles':
+                return view('portal.role.index');
+                break;
+            case 'employee':
+                return view('portal.user.index');
+                break;
+        }
+    }
+
+    public function fetchData(Request $post, $type, $id = 0, $returntype = 'all')
+    {
+        $post['return']     = 'all';
+        $post['returntype'] = $returntype;
+        switch ($type) {
+            case 'company':
+                $post['table']      = '\App\Models\Company';
+                $post['searchdata'] = ['company_name'];
+                $post['select']     = ['company_name', 'reg_no', 'reg_date', 'phone_no', 'email_id', 'address', 'status', 'closed_date'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                break;
+            case 'roles':
+                $post['table']      = '\App\Models\Role';
+                $post['searchdata'] = ['name'];
+                $post['select']     = ['name', 'slug'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                break;
+            case 'emloyees':
+                $post['table']      = '\App\Models\User';
+                $post['searchdata'] = ['name'];
+                $post['select']     = ['emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc',];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                break;
+
+            default:
+                break;
+        }
+
+        $post['where'] = 0;
+        $post['type']  = $type;
+
+        try {
+            $totalData = $this->getData($post, 'count');
+        } catch (\Exception $e) {
+            $totalData = 0;
+        }
+
+        if (
+            (isset($post->searchtext) && ! empty($post->searchtext)) ||
+            (isset($post->todate) && ! empty($post->todate)) ||
+            (isset($post->product) && ! empty($post->product)) ||
+            (isset($post->status) && $post->status != '') ||
+            (isset($post->agent) && ! empty($post->agent))
+        ) {
+            $post['where'] = 1;
+        }
+
+        try {
+            $totalFiltered = $this->getData($post, 'count');
+        } catch (\Exception $e) {
+            $totalFiltered = 0;
+        }
+
+        try {
+            $data = $this->getData($post, 'data');
+        } catch (\Exception $e) {
+            $data = [$e];
+        }
+
+        if ($post->return == 'all' || $returntype == 'all') {
+            $json_data = [
+                'draw'            => intval($post['draw']),
+                'recordsTotal'    => intval($totalData),
+                'recordsFiltered' => intval($totalFiltered),
+                'data'            => $data,
+            ];
+
+            echo json_encode($json_data);
+        } else {
+            return response()->json($data);
+        }
+    }
+
+    public function getData($post, $returntype)
+    {
+        $table = $post->table;
+        $data  = $table::query();
+
+        if (isset($post->with) && ! empty($post->with)) {
+            $data->with($post->with);
+        }
+
+        if (Schema::hasColumn((new $table)->getTable(), 'deleted_at')) {
+            $data->whereNull('deleted_at');
+        }
+
+        $data->orderBy($post->order[0], $post->order[1]);
+
+        if ($post->parentData != 'all') {
+            if (! is_array($post->whereIn)) {
+                $data->whereIn($post->whereIn, $post->parentData);
+            } else {
+                $data->where(function ($query) use ($post) {
+                    $query->where($post->whereIn[0], $post->parentData)
+                        ->orWhere($post->whereIn[1], $post->parentData);
+                });
+            }
+        }
+
+        if (
+            $post->type != 'roles' &&
+            $post->type != 'permissions' &&
+
+            // $post->type != 'tso' &&
+            // ! in_array($post->type, ['whitelable', 'md', 'distributor', 'retailer', 'nsm', 'zsm', 'shm', 'tso', 'asm', 'tsm', 'customer', 'apiuser', 'other', 'employee', 'tr']) &&
+            $post->where != 1
+        ) {
+            if (! empty($post->fromdate)) {
+                $data->whereDate('created_at', Carbon::createFromFormat('m-d-Y', $post->fromdate)->format('Y-m-d'));
+            }
+
+            if (! empty($post->todate)) {
+                $data->whereDate('created_at', Carbon::createFromFormat('m-d-Y', $post->todate)->format('Y-m-d'));
+            } // else {
+              // 	$data->whereDate('created_at', Carbon::createFromFormat('m/d/Y', date('m/d/Y'))->format('Y-m-d'));
+              // }
+        }
+
+        switch ($post->type) {
+            case 'company':
+                $data->select(['id','company_name','email_id','created_at','status',]);
+            break;
+            case 'roles':
+                $data->select(['id','name','slug']);
+            break;
+            case 'emloyees':
+                $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
+                break;
+        }
+
+        if ($post->where) {
+            if (
+                (isset($post->fromdate) && ! empty($post->fromdate))
+                && (isset($post->todate) && ! empty($post->todate))
+            ) {
+                if ($post->fromdate == $post->todate) {
+                    // Carbon::createFromFormat('d/m/Y', $post->fromdate)->format('Y-m-d')
+                    $data->whereDate('created_at', '=', Carbon::createFromFormat('m/d/Y', $post->fromdate)->format('Y-m-d'));
+                } else {
+                    $data->whereBetween('created_at', [Carbon::createFromFormat('m/d/Y', $post->fromdate)->format('Y-m-d'), Carbon::createFromFormat('m/d/Y', $post->todate)->addDay(1)->format('Y-m-d')]);
+                }
+            }
+
+            if (isset($post->product) && ! empty($post->product)) {
+                switch ($post->type) {
+                    case 'complaints':
+                        $data->where('product', $post->product);
+                        break;
+                }
+            }
+
+            if (isset($post->status) && $post->status != '' && $post->status != null) {
+                switch ($post->type) {
+                    case 'kycpending':
+                    case 'kycsubmitted':
+                    case 'kycrejected':
+                        $data->where('kyc', $post->status);
+                        break;
+
+                    default:
+                        $data->where('status', $post->status);
+                        break;
+                }
+            }
+
+            if (isset($post->agent) && ! empty($post->agent)) {
+                switch ($post->type) {
+
+                    case 'raepsagentstatement':
+                        $data->where('user_id', $post->agent);
+                        break;
+                    default:
+                        // $data->whereIn('user_id', $this->agentFilter($post));
+                        break;
+                }
+            }
+
+            if (! empty($post->searchtext)) {
+                $data->where(function ($q) use ($post) {
+                    foreach ($post->searchdata as $value) {
+                        $q->orWhere($value, 'like', $post->searchtext . '%');
+                        $q->orWhere($value, 'like', '%' . $post->searchtext . '%');
+                        $q->orWhere($value, 'like', '%' . $post->searchtext);
+                    }
+                });
+            }
+        }
+
+        if ($post->return == 'all' || $post->returntype == 'all') {
+            if ($returntype == 'count') {
+                return $data->count();
+            } else {
+                if ($post['length'] != -1) {
+                    $data->skip($post['start'])->take($post['length']);
+                }
+
+                if ($post->select == 'all') {
+                    return $data->get();
+                } else {
+                    return $data->select($post->select)->get();
+                }
+            }
+        } else {
+            if ($post->select == 'all') {
+                return $data->first();
+            } else {
+                return $data->select($post->select)->first();
+            }
+        }
+    }
 }
