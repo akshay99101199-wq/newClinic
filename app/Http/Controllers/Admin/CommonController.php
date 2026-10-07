@@ -31,14 +31,14 @@ class CommonController extends Controller
             case 'company':
                 $post['table']      = '\App\Models\Company';
                 $post['searchdata'] = ['company_name'];
-                $post['select']     = ['company_name', 'reg_no', 'reg_date', 'phone_no', 'email_id', 'address', 'status', 'closed_date'];
+                $post['select']     = ['id','company_name', 'reg_no', 'reg_date', 'phone_no', 'email_id', 'address', 'status', 'closed_date'];
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
             case 'roles':
                 $post['table']      = '\App\Models\Role';
                 $post['searchdata'] = ['name'];
-                $post['select']     = ['name', 'slug'];
+                $post['select']     = ['id','name', 'slug'];
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
@@ -146,7 +146,7 @@ class CommonController extends Controller
 
         switch ($post->type) {
             case 'company':
-                $data->select(['id','company_name','email_id','created_at','status',]);
+                $data->select(['id','company_name','email_id','created_at','status']);
             break;
             case 'roles':
                 $data->select(['id','name','slug']);

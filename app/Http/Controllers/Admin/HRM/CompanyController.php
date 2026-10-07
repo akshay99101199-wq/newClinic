@@ -18,34 +18,106 @@ class CompanyController extends Controller
         $this->companyServices = $companyServices;
     }
     public function companyStoreUpdate(Request $post){
-        try{
-            $rules = array(
-                "reg_date" => "required|date_format:d-m-Y",
-                "reg_no" => "required",
-                "company_name" => "required",
-                "email_id" => "required|email",
-                "mobile"  => "required|digits:10",
-                "pan_no" => "required",
-                "gst_no" => "required",
-                "address" => "required",
-                "status" => "required|in:Active,Closed"
-            );
+        $actionType = $post->actionType;
+        switch($actionType){
+            case "InsertCompany":
+                try{
+                    $rules = array(
+                        "reg_date" => "required|date_format:d-m-Y",
+                        "reg_no" => "required",
+                        "company_name" => "required",
+                        "email_id" => "required|email",
+                        "mobile"  => "required|digits:10",
+                        "pan_no" => "required",
+                        "gst_no" => "required",
+                        "address" => "required",
+                        "status" => "required|in:Active,Closed"
+                    );
 
-            $validator = Validator::make($post->all(),$rules);
-            if($validator->fails()){
-                return response()->json(['status' => "failed",'errors' => $validator->errors()]);
-            }
+                    $validator = Validator::make($post->all(),$rules);
+                    if($validator->fails()){
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()]);
+                    }
 
-            $data = $this->companyServices->companyStoreUpdate($post);
-            $msg = $post->company_id ? "Record Updated Successfull...!" : "Record Created Successfull...!";
-            if($data == true){
-                return ResponseHelper::success($msg);
-            }else{
-                return ResponseHelper::failed("Some Technical Issue");
-            }
+                    $data = $this->companyServices->companyStoreUpdate($post);
+                    $msg = $post->company_id ? "Record Updated Successfull...!" : "Record Created Successfull...!";
+                    if($data == true){
+                        return ResponseHelper::success($msg);
+                    }else{
+                        return ResponseHelper::failed("Some Technical Issue");
+                    }
 
-        }catch(Exception $e){
-            return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                }catch(Exception $e){
+                    return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                }
+            break;
+            case "companyEdit":
+                try{
+                    $rules = array(
+                        "id" => "required|exists:companies,id",
+                    );
+
+                    $validator = Validator::make($post->all(),$rules);
+                    if($validator->fails()){
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()]);
+                    }
+
+                    $data = $this->companyServices->companyEdit($post);
+                    if($data == true){
+                        return ResponseHelper::success('Data Feteched Successfully...!',$data);
+                    }else{
+                        return ResponseHelper::failed("Some Technical Issue");
+                    }
+
+                }catch(Exception $e){
+                    return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                }
+            break;
+            case "toggleSavingPlanStatus":
+                try{
+                    $rules = array(
+                        "id" => "required|exists:companies,id",
+                        "status" => "required|in:active,inactive"
+                    );
+                    $validator = Validator::make($post->all(),$rules);
+                    if($validator->fails()){
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()]);
+                    }
+
+                    $data = $this->companyServices->toggleSavingPlanStatus($post);
+                    $msg = "Record Updated Successfull...!";
+                    if($data == true){
+                        return ResponseHelper::success($msg);
+                    }else{
+                        return ResponseHelper::failed("Some Technical Issue");
+                    }
+                }catch(Exception $e){
+                     return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                }
+            break;
+            case "companyView":
+                try{
+                    $rules = array(
+                        "id" => "required|exists:companies,id",
+                    );
+
+                    $validator = Validator::make($post->all(),$rules);
+                    if($validator->fails()){
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()]);
+                    }
+
+                    $data = $this->companyServices->companyEdit($post);
+                    if($data == true){
+                        return ResponseHelper::success('Data Feteched Successfully...!',$data);
+                    }else{
+                        return ResponseHelper::failed("Some Technical Issue");
+                    }
+
+                }catch(Exception $e){
+                    return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                }
+            break;
         }
+
     }
 }

@@ -15,4 +15,11 @@ class CompanyService
     public function companyStoreUpdate($post){
         return $this->companyInterface->companyStoreUpdate($post);
     }
+    public function companyEdit($post){
+        return $this->companyInterface->companyEdit($post);
+    }
+
+    public function toggleSavingPlanStatus($post){
+        return $this->companyInterface->toggleSavingPlanStatus($post);
+    }
 }

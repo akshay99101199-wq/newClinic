@@ -6,16 +6,12 @@ use App\Helper\CommonHelper;
 use App\Helper\ResponseHelper;
 use App\interface\CompanyInterface;
 use App\Models\Company;
-use Exception;
 use Illuminate\Support\Facades\Auth;
-use Throwable;
 
 class CompanyRepo implements CompanyInterface
 {
     public function companyStoreUpdate($post){
-
         $oldLogo = null;
-
         if ($post->company_id) {
             $company = Company::find($post->company_id);
             $oldLogo = $company->logo ?? null;
@@ -48,12 +44,29 @@ class CompanyRepo implements CompanyInterface
         }
 
         $data = Company::updateOrCreate(["id" => $post->company_id],$insert);
-       
+
         if($data == true){
             return true;
         }else{
             ResponseHelper::failed('Some Technical Issue');
         }
+    }
+
+    public function companyEdit($post){
+        $company = Company::where('id',$post->id)->first();
+        if(!$company) ResponseHelper::failed('Record Not Found');
+        return $company;
+    }
+
+    public function toggleSavingPlanStatus($post){
+        $company = Company::where('id',$post->id)->first();
+        if(!$company) ResponseHelper::failed('Record Not Found');
+        $company->update([
+            "closed_date" => $post->status == "active" ? null : now(),
+            "status" => $post->status
+        ]);
+
+        return true;
     }
 }
 

@@ -27,36 +27,35 @@
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/style.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/flatpickr/flatpickr.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet"
-      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 
 
     <style>
         .datatable-header {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-}
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+        }
 
-.datatable-header .dataTables_filter {
-    margin: 0;
-}
+        .datatable-header .dataTables_filter {
+            margin: 0;
+        }
 
-.datatable-header .dt-buttons {
-    display: flex;
-    gap: 5px;
-}
+        .datatable-header .dt-buttons {
+            display: flex;
+            gap: 5px;
+        }
 
-.datatable-header .dt-button {
-    margin: 0 !important;
-}
+        .datatable-header .dt-button {
+            margin: 0 !important;
+        }
 
-:root {
+        :root {
             /* Core Theme Palette */
 
-             --bank-primary: #29603d;
+            --bank-primary: #29603d;
             --bank-primary-hover: #1e462c;
             --bank-accent: #FF8730;
             --bank-primary-soft: rgba(0, 163, 108, 0.1);
@@ -76,7 +75,8 @@
 
             /* Taller header for modern look */
         }
- /* Datepicker custom styling for a "beautiful" look */
+
+        /* Datepicker custom styling for a "beautiful" look */
         .ui-datepicker {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -128,7 +128,50 @@
             background: var(--bank-primary-soft);
         }
 
+        .mini-switch {
+            position: relative;
+            display: inline-block;
+            width: 32px;
+            height: 16px;
+        }
 
+        .mini-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .mini-slider {
+            position: absolute;
+            cursor: pointer;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 20px;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .mini-slider:before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        .mini-switch input:checked+.mini-slider {
+            background-color: #28a745;
+        }
+
+        .mini-switch input:checked+.mini-slider:before {
+            transform: translateX(16px);
+        }
     </style>
 </head>
 
@@ -148,27 +191,27 @@
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-<!-- DataTables core -->
-<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <!-- DataTables core -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
-<!-- Bootstrap 5 integration -->
-<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <!-- Bootstrap 5 integration -->
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
-<!-- DataTables Buttons -->
-<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
-<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-<!-- Excel -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- DataTables Buttons -->
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <!-- Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
-<!-- PDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <!-- PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
-<!-- Excel + PDF buttons -->
-<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <!-- Excel + PDF buttons -->
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
 
-<script src="{{ asset('public') }}/assets/js/datatable.js"></script>
+    <script src="{{ asset('public') }}/assets/js/datatable.js"></script>
 
 
     {{--  <script src="{{ asset('public') }}/assets/js/datatable.js"></script>  --}}
@@ -186,15 +229,15 @@
     <script src="{{ asset('public') }}/assets/js/daterangepicker.js"></script>
     <script src="{{ asset('public') }}/assets/js/script.js"></script>
     <script src="{{ asset('public') }}/assets/plugins/fullcalendar/index.global.min.js"></script>
-	<script src="{{ asset('public') }}/assets/plugins/fullcalendar/calendar-data.js"></script>
+    <script src="{{ asset('public') }}/assets/plugins/fullcalendar/calendar-data.js"></script>
     <script src="{{ asset('public') }}/assets/plugins/tom-select/js/tom-select.complete.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script>
-        $(document).ready(function(){
-             // Initialize Datepicker
+        $(document).ready(function() {
+            // Initialize Datepicker
             $(".customdate").datepicker({
                 dateFormat: "dd-mm-yy",
                 maxDate: 0, // Restrict to current or past dates
@@ -266,115 +309,104 @@
         }
 
 
-function datatableSetup(urls, datas, onDraw = function() {}, ele = "#datatable", element = {}) {
+        function datatableSetup(urls, datas, onDraw = function() {}, ele = "#datatable", element = {}) {
 
-    var options = {
-        processing: true,
-        serverSide: true,
-        ordering: false,
-        stateSave: true,
+            var options = {
+                processing: true,
+                serverSide: true,
+                ordering: false,
+                stateSave: true,
 
-        columnDefs: [{
-            orderable: false,
-            width: '130px',
-            targets: [0]
-        }],
+                columnDefs: [{
+                    orderable: false,
+                    width: '130px',
+                    targets: [0]
+                }],
 
-        lengthMenu: [
-            [10, 50, 100, 500, 1000, 5000, 10000, 20000, -1],
-            [10, 50, 100, 500, 1000, 5000, 10000, 20000, 50000]
-        ],
+                lengthMenu: [
+                    [10, 50, 100, 500, 1000, 5000, 10000, 20000, -1],
+                    [10, 50, 100, 500, 1000, 5000, 10000, 20000, 50000]
+                ],
 
-        // Search + Buttons same row
-        dom: '<"datatable-header"fB>rt<"datatable-footer"lip>',
+                // Search + Buttons same row
+                dom: '<"datatable-header"fB>rt<"datatable-footer"lip>',
 
-        language: {
-            paginate: {
-                first: 'First',
-                last: 'Last',
-                next: '&rarr;',
-                previous: '&larr;'
-            }
-        },
+                language: {
+                    paginate: {
+                        first: 'First',
+                        last: 'Last',
+                        next: '&rarr;',
+                        previous: '&larr;'
+                    }
+                },
 
-        buttons: [
-            {
-                extend: 'excelHtml5',
-                text: '<i class="fa fa-file-excel-o"></i> Excel',
-                title: 'Companies',
-                className: 'btn btn-success'
-            },
-            {
-                extend: 'pdfHtml5',
-                text: '<i class="fa fa-file-pdf-o"></i> PDF',
-                title: 'Companies',
-                orientation: 'landscape',
-                pageSize: 'A4',
-                className: 'btn btn-danger'
-            }
-        ],
+                buttons: [{
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i> Excel',
+                        title: 'Companies',
+                        className: 'btn btn-success'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fa fa-file-pdf-o"></i> PDF',
+                        title: 'Companies',
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        className: 'btn btn-danger'
+                    }
+                ],
 
-        drawCallback: function() {
-            $(this).find('tbody tr').slice(-3)
-                .find('.dropdown, .btn-group')
-                .addClass('dropup');
-        },
+                drawCallback: function() {
+                    $(this).find('tbody tr').slice(-3)
+                        .find('.dropdown, .btn-group')
+                        .addClass('dropup');
+                },
 
-        preDrawCallback: function() {
-            $(this).find('tbody tr').slice(-3)
-                .find('.dropdown, .btn-group')
-                .removeClass('dropup');
-        },
+                preDrawCallback: function() {
+                    $(this).find('tbody tr').slice(-3)
+                        .find('.dropdown, .btn-group')
+                        .removeClass('dropup');
+                },
 
-        ajax: {
-            url: urls,
-            type: "post",
+                ajax: {
+                    url: urls,
+                    type: "post",
 
-            data: function(d) {
-                d._token = $('meta[name="csrf-token"]').attr('content');
+                    data: function(d) {
+                        d._token = $('meta[name="csrf-token"]').attr('content');
+                        d.fromdate = $('#searchForm').find('[name="from_date"]').val();
+                        d.todate = $('#searchForm').find('[name="to_date"]').val();
+                        d.searchtext = $('#searchForm').find('[name="searchtext"]').val();
+                        d.agent = $('#searchForm').find('[name="agent"]').val();
+                        d.status = $('#searchForm').find('[name="status"]').val();
+                        d.product = $('#searchForm').find('[name="product"]').val();
+                        d.bank = $('#searchForm').find('[name="bank"]').val();
+                    },
 
-                d.fromdate = $('#searchForm').find('[name="from_date"]').val();
-                d.todate = $('#searchForm').find('[name="to_date"]').val();
-                d.searchtext = $('#searchForm').find('[name="searchtext"]').val();
-                d.agent = $('#searchForm').find('[name="agent"]').val();
-                d.status = $('#searchForm').find('[name="status"]').val();
-                d.product = $('#searchForm').find('[name="product"]').val();
-                d.bank = $('#searchForm').find('[name="bank"]').val();
-            },
+                    beforeSubmit: function() {
+                        $('#searchForm').find('button:submit').html('Loading').attr("disabled", true).addClass('btn-secondary');
+                    },
 
-            beforeSubmit: function() {
-                $('#searchForm')
-                    .find('button:submit')
-                    .html('Loading')
-                    .attr("disabled", true)
-                    .addClass('btn-secondary');
-            },
+                    complete: function() {
+                        $('#searchForm')    .find('button:submit')  .html('Search')   .attr("disabled", false)   .removeClass('btn-secondary');
+                    },
 
-            complete: function() {
-                $('#searchForm')
-                    .find('button:submit')
-                    .html('Search')
-                    .attr("disabled", false)
-                    .removeClass('btn-secondary');
-            },
+                    error: function(response) {}
+                },
 
-            error: function(response) {}
-        },
+                columns: datas
+            };
 
-        columns: datas
-    };
+            $.each(element, function(index, val) {
+                options[index] = val;
+            });
 
-    $.each(element, function(index, val) {
-        options[index] = val;
-    });
+            var DT = $(ele)
+                .DataTable(options)
+                .on('draw.dt', onDraw);
 
-    var DT = $(ele)
-        .DataTable(options)
-        .on('draw.dt', onDraw);
-
-    return DT;
-}
-
+            return DT;
+        }
     </script>
 
     @stack('script')

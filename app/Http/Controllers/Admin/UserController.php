@@ -44,7 +44,11 @@ class UserController extends Controller
 
             $user          = User::where('mobile', $post->mobile)->first();
             $financialYear = FinancialYear::find($post->financialYears);
-            $company       = Company::where('id', $user->clinic_id)->first();
+            $company       = Company::where('id', $user->clinic_id)->where('status','active')->first();
+            if (! $company) {
+                return ResponseHelper::failed('Your branch is currently closed. Please contact your administrator.');
+            }
+
             $otprequired   = GerenalSetting::where('type', 'loginotp')->first();
             $sendname      = env('MAIL_USERNAME');
             $sendmail      = env('MAIL_FROM_NAME');
@@ -77,9 +81,7 @@ class UserController extends Controller
             session(['fYId' => $financialYear->id, 'FyStartDate' => $financialYear->start_date, 'FyEndDate' => $financialYear->end_date, 'branchId' => $user->branchId, 'userId' => $user->id]);
 
             if ($otprequired->value == "yes") {
-
                 if ($post->has('otp') && $post->otp == "resend") {
-                    // dd($post->all());
                     $otp = rand(111111, 999999);
                     try {
                         $mail = CommonHelper::mail('portal.mail.loginotp', ["otp" => $otp, "name" => $user->name, "subhead" => "Login OTP", "clinicname" => $sendname, "clinicemail" => $sendmail, "clinicno" => $company->phone_no], $user->email, $user->name, $sendname, $sendmail, "Login Otp");
@@ -142,7 +144,7 @@ class UserController extends Controller
 
     public function dashboard()
     {
-        
+
         return view('portal.home');
     }
 

@@ -1,7 +1,6 @@
 @extends('portal.layouts.app')
 @section('title', 'Company')
 @section('content')
-
     <div class="page-wrapper">
         <div class="content">
             <div class="page-header">
@@ -11,16 +10,12 @@
                         <h6>Manage your companies</h6>
                     </div>
                 </div>
-
                 <div class="page-btn">
-                    <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add_company"><i
+                    <a href="#" class="btn btn-primary" onclick="addCopmany()"><i
                             class="ti ti-circle-plus me-1"></i>Add Company</a>
                 </div>
             </div>
-
             <div class="row">
-
-                <!-- Total Companies -->
                 <div class="col-lg-3 col-md-6 d-flex">
                     <div class="card flex-fill">
                         <div class="card-body d-flex align-items-center justify-content-between">
@@ -53,9 +48,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- /Total Companies -->
-
-                <!-- Inactive Companies -->
                 <div class="col-lg-3 col-md-6 d-flex">
                     <div class="card flex-fill">
                         <div class="card-body d-flex align-items-center justify-content-between">
@@ -72,9 +64,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- /Inactive Companies -->
-
-                <!-- Company Location -->
                 <div class="col-lg-3 col-md-6 d-flex">
                     <div class="card flex-fill">
                         <div class="card-body d-flex align-items-center justify-content-between">
@@ -91,13 +80,8 @@
                         </div>
                     </div>
                 </div>
-                <!-- /Company Location -->
-
             </div>
-
-            <!-- /product list -->
             <div class="card">
-
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table" id="datatable">
@@ -109,410 +93,27 @@
                                     <th>Reg Date</th>
                                     <th>Contact No</th>
                                     <th>Email</th>
+                                    <th>Branch</th>
                                     <th>Closed Date</th>
                                     <th>Status</th>
-                                    <th></th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                             </tbody>
-                            {{--  <tbody>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-01.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">BrightWave Innovations</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>michael@example.com</td>
-										<td>bwi.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Advanced (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>12 Sep 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex align-items-center">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2"  data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-02.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">Stellar Dynamics</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>sophie@example.com</td>
-										<td>sd.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Basic (Yearly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>24 Oct 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-03.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">Quantum Nexus</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>cameron@example.com</td>
-										<td>qn.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Advanced (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>18 Feb 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-04.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">EcoVision Enterprises</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>doris@example.com</td>
-										<td>eve.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Advanced (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>17 Oct 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex align-items-center">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2"  data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-05.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">Aurora Technologies</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>thomas@example.com</td>
-										<td>at.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Enterprise (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>20 Jul 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-06.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">BlueSky Ventures</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>kathleen@example.com</td>
-										<td>bsv.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Advanced (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>10 Apr 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-07.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">TerraFusion Energy</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>bruce@example.com</td>
-										<td>tfe.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Enterprise (Yearly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>29 Aug 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-08.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">UrbanPulse Design</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>estelle@example.com</td>
-										<td>upd.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Basic (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>22 Feb 2024</td>
-										<td>
-											<span class="badge badge-danger d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Inactive
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex align-items-center">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2"  data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-09.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">Nimbus Networks</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>stephen@example.com</td>
-										<td>nn.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<p class="mb-0 me-2">Basic (Yearly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>03 Nov 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center file-name-icon">
-												<a href="#" class="avatar avatar-md border rounded-circle">
-													<img src="assets/img/company/company-10.svg" class="img-fluid" alt="img">
-												</a>
-												<div class="ms-2">
-													<h6 class="fw-medium"><a href="#">Epicurean Delights</a></h6>
-												</div>
-											</div>
-										</td>
-										<td>angela@example.com</td>
-										<td>ed.example.com</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												`<p class="mb-0 me-2">Advanced (Monthly)</p>
-												<a href="#" data-bs-toggle="modal" class="badge badge-purple badge-xs" data-bs-target="#upgrade_info">Upgrade</a>
-											</div>
-										</td>
-										<td>17 Dec 2024</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#company_detail"><i class="ti ti-eye"></i></a>
-												<a href="#" class="p-2 d-flex align-items-center border rounded me-2" data-bs-toggle="modal" data-bs-target="#edit_company"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-target="#delete_modal" data-bs-toggle="modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-								</tbody>  --}}
                         </table>
                     </div>
                 </div>
             </div>
-            <!-- /product list -->
         </div>
     </div>
-    <div class="modal fade" id="add_company">
+    <div class="modal fade" id="addcompany">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Add New Company</h4>
-                    <button type="button" class="btn-close custom-btn-close p-0" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <i class="ti ti-x"></i>
+                <div class="modal-header bg-primary">
+                    <h4 class="modal-title text-white">Add New Company</h4>
+                    <button type="button" class="btn-close custom-btn-close p-0" onclick="closeModal()">
+                        <i class="ti ti-x text-white"></i>
                     </button>
                 </div>
                 <form action="{{ route('company') }}" method="post" id="companyForm" enctype="multipart/form-data">
@@ -529,7 +130,7 @@
                                     </div>
                                     <div class="profile-upload">
                                         <div class="mb-2">
-                                            <h6 class="mb-1">Upload Profile Image</h6>
+                                            <h6 class="mb-1">Logo Image</h6>
                                             <p class="fs-12">Image should be below 4 mb</p>
                                         </div>
                                         <div class="profile-uploader d-flex align-items-center">
@@ -624,7 +225,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary me-2" onclick="closeModal()">Cancel</button>
                             <button type="submit" class="btn btn-primary">Add Company</button>
                         </div>
                     </div>
@@ -632,6 +233,89 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="companydetail">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header bg-primary">
+						<h4 class="modal-title text-white">Company Detail</h4>
+						<button type="button" class="btn-close custom-btn-close p-0" data-bs-dismiss="modal" aria-label="Close">
+							<i class="ti ti-x text-white"></i>
+						</button>
+					</div>
+					<div class="moday-body">
+						<div class="p-3">
+							<div class="d-flex justify-content-between align-items-center rounded bg-light p-3">
+								<div class="file-name-icon d-flex align-items-center">
+									<a href="#" class="avatar avatar-md border rounded-circle flex-shrink-0 me-2 frames">
+										<img src="" class="img-fluid" alt="img">
+									</a>
+									<div>
+										<p class="text-gray-9 fw-medium mb-0"><span id="companyName"></span></p>
+										<p id="companyEmail"></p>
+									</div>
+								</div>
+								<span class="badge badge-success" id="companyStatus"><i class="ti ti-point-filled"></i></span>
+							</div>
+						</div>
+						<div class="p-3">
+							<div>
+								<div class="row align-items-center">
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Register Date</p>
+											<p class="text-gray-9" id="companyReg"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Reg No</p>
+											<p class="text-gray-9" id="regNo"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Phone Number</p>
+											<p class="text-gray-9" id="companyNo"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Address</p>
+											<p class="text-gray-9" id="companyAddress"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Email</p>
+											<p class="text-gray-9" id="emailId"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Gst No</p>
+											<p class="text-gray-9" id="gstNo"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Pan no</p>
+											<p class="text-gray-9" id="panNo"></p>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<p class="fs-12 mb-0">Closed Date</p>
+											<p class="text-gray-9" id="closingDate"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
     <div class="modal fade" id="delete_modal">
         <div class="modal-dialog modal-dialog-centered modal-sm">
@@ -653,6 +337,29 @@
 @endsection
 @push('script')
     <script type="text/javascript">
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    window.userLatitude = position.coords.latitude;
+                    window.userLongitude = position.coords.longitude;
+                },
+                function(error) {
+                    console.log('Location permission denied:', error.message);
+                }, {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        }
+        function addCopmany(){
+            $('#addcompany').modal('show');
+        }
+        function closeModal(){
+            $('#companyForm')[0].reset();
+            $('#addcompany').modal('hide');
+        }
+
         $(document).ready(function() {
             var url = "{{ url('admin/master/fetch') }}/company/0";
             var onDraw = function() {};
@@ -664,12 +371,30 @@
                 },
                 {
                     "data": "company_name",
+                    render: function(data, type, row) {
+
+                        let checked = row.status == "active" ? "checked" : "";
+
+                        return `
+                            <div class="d-flex flex-column align-items-start">
+                                <span class="mb-1">${data}</span>
+                                <label class="mini-switch">
+                                    <input type="checkbox" class="toggle-status"
+                                        data-id="${row.id}" ${checked}>
+                                    <span class="mini-slider"></span>
+                                </label>
+                            </div>
+                        `;
+                    }
                 },
                 {
                     "data": "reg_no",
                 },
                 {
                     "data": "reg_date",
+                    render : function(data,type,full,meta){
+                        return dateFormat(full.reg_date);
+                    }
                 },
                 {
                     "data": "phone_no",
@@ -678,13 +403,16 @@
                     "data": "email_id",
                 },
                 {
+                    "data" : "address"
+                },
+                {
                     "data": null,
                     render: function(data, type, full, meta) {
                         if (full.closed_date == undefined || full.closed_date == null || full.closed_date ==
                             "") {
                             return '-';
                         } else {
-                            return full.closed_date;
+                            return dateFormat(full.closed_date);
                         }
                     }
                 },
@@ -693,7 +421,7 @@
                     render: function(data, type, full, meta) {
                         if (full.status == "active") {
                             var out = `<span class="badge badge-success bg-success">Active</span>`;
-                        } else if (full.status == "closed") {
+                        } else if (full.status == "inactive") {
                             var out = `<span class="badge badge-danger bg-danger">Closed</span>`;
                         }
                         return out;
@@ -702,12 +430,15 @@
                 {
                     "data": "status",
                     render: function(data, type, full, meta) {
-                        if (full.status == "active") {
-                            var out = `<span class="badge badge-success bg-success">Success</span>`;
-                        } else if (full.status == "closed") {
-                            var out = `<span class="badge badge-warning bg-warning">Closed</span>`;
-                        }
-                        return out;
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2" onclick="viewData(${full.id})"><i class="ti ti-eye"></i></a>
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="editData(${full.id})">
+                                    <i class="ti ti-edit"></i>
+                                </a>
+												{{--  <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>  --}}
+							</div>`;
                     }
                 }
             ];
@@ -748,7 +479,6 @@
                         required: true
                     }
                 },
-
                 messages: {
                     company_name: {
                         required: "Company Name Required"
@@ -784,9 +514,11 @@
                 },
                 errorElement: 'p',
                 errorPlacement: function(error, element) {
+                    error.addClass('text-danger','red');
                     error.insertAfter(element);
                 },
                 submitHandler: function() {
+                    $('#companyForm').append('<input type="hidden" name="actionType" value="InsertCompany">');
                     var form = $('#companyForm');
                     form.ajaxSubmit({
                         dataType: 'json',
@@ -794,26 +526,45 @@
                             form.find('button[type="submit"]').html('Please wait...').attr('disabled',true).addClass('btn-secondary');
                         },
                         complete:function(){
-                            form.find('button[type="submit"]').html('Submit').attr('disabled',false).removeClass('btn-secondary');
+                            form.find('button[type="submit"]').html('Add Company').attr('disabled',false).removeClass('btn-secondary');
                         },
-                        success: function(data) {
-                            if (data.statuscode == "TXN") {
+                        success: function(res) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
                                 form[0].reset();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: res.message,
+                                    timer: 1000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    $('#addcompany').modal('hide');
+                                    $('#datatable').dataTable().api().ajax.reload();
+                                });
+
                             } else {
+                                $(res.errors, function(field, error) {
+                                    let input = $('[name="' + field + '"]');
+                                    input.addClass('.is-invalid');
+
+                                    if (input.next('.validation-errors').length === 0) {
+                                        input.after(
+                                            '<p class="text-danger validation-errors">' +
+                                            error[0] + '</p>');
+                                    }
+                                });
                             }
                         },
-                        error: function(errors) {
-                           console.log(errors);
+                        error: function(xhr, status, error) {
+                           Swal.fire({
+                            title: "Technical Error",
+                            text: xhr.responseJSON?.message || "Unable to process your request. Please try again later.",
+                            icon: "error"
+                        });
                         }
                     });
                 }
             });
-
-
-
-
-
-
 
             $(document).on('change', '.image-sign', function() {
                 const file = this.files[0];
@@ -848,7 +599,234 @@
                 $('.frames').html(`<i class="ti ti-photo"></i>`);
             });
 
+            $(document).on('change', '.toggle-status', function() {
+                let id = $(this).data('id');
+                let status = $(this).is(':checked') ? 'active' : 'inactive';
 
+                $.ajax({
+                    url: "{{ route('company') }}",
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        status: status,
+                        actionType: 'toggleSavingPlanStatus'
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    beforeSend: function() {
+                        Swal.fire({
+                            title: 'Wait!',
+                            text: 'Processing Data Please Wait.....',
+                            didOpen: () => {
+                                swal.showLoading();
+                            },
+                            allowOutsideClick: () => !swal.isLoading()
+                        });
+                    },
+                    dataType: 'json',
+                    success: function(res) {
+                        if (res.statucCode === "0x200" || res.status === "Success") {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: res.message,
+                                timer: 1000,
+                                showConfirmButton: false
+                            }).then(() => {
+                                $('#datatable').dataTable().api().ajax.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: res.message ||
+                                    "Unable to update status. Please try again.",
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Swal.fire({
+                            title: "Technical Error",
+                            text: xhr.responseJSON?.message || "Unable to process your request. Please try again later.",
+                            icon: "error"
+                        });
+                    }
+                });
+            });
         });
+
+        function viewData(id){
+            let actionType = "companyView";
+            $.ajax({
+                url: "{{ route('company') }}",
+                type: 'post',
+                data: {id: id,actionType : actionType},
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                beforeSend: function() {
+                    Swal.fire({
+                        title: 'Please wait...',
+                        text: 'Loading Company Data...',
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                dataType: 'json',
+                success: function(res) {
+                    Swal.close();
+                    if (res.status === "Success" || res.statucCode === "0x200") {
+                        $('button[type="submit"]').html('Update');
+                        let data = res.data;
+                        if (data) {
+                            $('#company_id').text(data.id);
+                            $('#companyName').text(data.company_name);
+                            $('#companyStatus').text(data.status);
+                            $('#regNo').text(data.reg_no);
+                            $('#companyAddress').text(data.address);
+                            $('#closingDate').text(data.closing_date || "");
+                            $('#companyReg').text(dateFormat(data.reg_date));
+                            $('#emailId').text(data.email_id);
+                            $('#companyNo').text(data.phone_no);
+                            $('#panNo').text(data.pan_no);
+                            $('#gstNo').text(data.gst_no);
+                            if (data.logo) {
+                                $('.frames').html(` <img src="{{ asset('public/uploads/clinic/company/logo') }}/${data.logo}" class="img-fluid" style="width:100%; height:100%; object-fit:cover;"> `);
+                            } else {
+                                $('.frames').html(` <i class="ti ti-photo"></i> `);
+                            }
+
+                            $('.modal-title').text('Company Details');
+                            $('#companydetail').modal('show');
+                        } else {
+                            $('#company_id').text('');
+                            $('#companyName').text('');
+                            $('#companyStatus').text('');
+                            $('#regNo').text('');
+                            $('#companyAddress').text('');
+                            $('#closingDate').text('');
+                            $('companyReg').text('');
+                            $('#emailId').text('');
+                            $('#companyNo').text('');
+                            $('#panNo').text('');
+                            $('#gstNo').text('');
+                            $('#companydetail').modal('hide');
+                        }
+                    } else {
+                        $(res.errors, function(field, error) {
+                            let input = $('[name="' + field + '"]');
+                            input.addClass('.is-invalid');
+
+                            if (input.next('.validation-errors').length === 0) {
+                                input.after('<p class="text-danger validation-errors">' +error[0] + '</p>');
+                            }
+                        });
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Validation Failed',
+                            text: res.messages,
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: xhr.responseJSON?.messages ||  'Something went wrong. Please try again.'
+                    });
+                    console.error(xhr.responseText);
+                }
+            });
+        }
+
+        function editData(id){
+            let actionType = "companyEdit";
+            $.ajax({
+                url: "{{ route('company') }}",
+                type: 'post',
+                data: {id: id,actionType : actionType},
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                beforeSend: function() {
+                    Swal.fire({
+                        title: 'Please wait...',
+                        text: 'Loading Company Data...',
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                dataType: 'json',
+                success: function(res) {
+                    Swal.close();
+                    if (res.status === "Success" || res.statucCode === "0x200") {
+                        $('button[type="submit"]').html('Update');
+                        let data = res.data;
+                        if (data) {
+                            $('#company_id').val(data.id);
+                            $('#company_name').val(data.company_name);
+                            $('#reg_date').val(dateFormat(data.reg_date));
+                            $('#reg_no').val(data.reg_no);
+                            $('#email_id').val(data.email_id);
+                            $('#mobile').val(data.phone_no);
+                            $('#pan_no').val(data.pan_no);
+                            $('#gst_no').val(data.gst_no);
+                            $('#address').val(data.address);
+                            $('#status').val(data.status);
+
+                            if (data.logo) {
+                                $('.frames').html(` <img src="{{ asset('public/uploads/clinic/company/logo') }}/${data.logo}" class="img-fluid" style="width:100%; height:100%; object-fit:cover;"> `);
+                            } else {
+                                $('.frames').html(` <i class="ti ti-photo"></i> `);
+                            }
+
+                            $('.modal-title').text('Edit Company');
+                            $('#addcompany').modal('show');
+                        } else {
+                            $('#company_id').val('');
+                            $('#company_name').val('');
+                            $('#reg_date').val('');
+                            $('#reg_no').val('');
+                            $('#email_id').val('');
+                            $('#mobile').val('');
+                            $('#pan_no').val('');
+                            $('#gst_no').val('');
+                            $('#address').val('');
+                            $('#status').val('');
+                            $('#addcompany').modal('hide');
+                        }
+                    } else {
+                        $(res.errors, function(field, error) {
+                            let input = $('[name="' + field + '"]');
+                            input.addClass('.is-invalid');
+
+                            if (input.next('.validation-errors').length === 0) {
+                                input.after('<p class="text-danger validation-errors">' +error[0] + '</p>');
+                            }
+                        });
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Validation Failed',
+                            text: res.messages,
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: xhr.responseJSON?.messages ||  'Something went wrong. Please try again.'
+                    });
+                    console.error(xhr.responseText);
+                }
+            });
+        }
     </script>
 @endpush

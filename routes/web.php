@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\HRM\CompanyController;
+use App\Http\Controllers\Admin\HRM\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -25,6 +27,9 @@ Route::prefix('admin')->middleware('admin')->group(function () {
 
     //_____Company Routes
     Route::post('company',[CompanyController::class,'companyStoreUpdate'])->name('company');
+
+    //____Role
+    Route::any('roleindex', [RoleController::class, 'roleIndex'])->name('roleindex');
 
 });
 
