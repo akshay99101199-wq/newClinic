@@ -106,7 +106,7 @@
                                     <th>#</th>
                                     <th>Roles</th>
                                     <th>Type</th>
-                                    <th></th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -197,13 +197,17 @@
                 {
                     "data": "id",
                     render: function(data, type, full, meta) {
-                        return `<div class="action-icon d-inline-flex">
-                            <a href="javascript:void(0);"
-                                class="p-2 d-flex align-items-center border rounded me-2"
-                                onclick="editRole(${full.id})">
-                                    <i class="ti ti-edit"></i>
-                                </a>
-							</div>`;
+                        if(full.id == 1){
+                            return "";
+                        }else{
+                            return `<div class="action-icon d-inline-flex">
+                                <a href="javascript:void(0);"
+                                    class="p-2 d-flex align-items-center border rounded me-2"
+                                    onclick="editRole(${full.id})">
+                                        <i class="ti ti-edit"></i>
+                                    </a>
+                                </div>`;
+                        }
                     }
                 }
             ];

@@ -102,7 +102,7 @@
                                         <span class="menu-arrow"></span>
                                     </a>
 
-                                    <ul style="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'display: block;' : '' }}">
+                                    <ul style="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles','employee']) ? 'display: block;' : '' }}">
 
                                         <li>
                                             <a href="{{ route('pages', ['type' => 'company']) }}"
