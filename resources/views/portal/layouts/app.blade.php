@@ -21,13 +21,14 @@
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/animate.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/fontawesome/css/fontawesome.min.css">
-    <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/tabler-icons/tabler-icons.min.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/style.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/flatpickr/flatpickr.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/quill/quill.snow.css">
 
 
     <style>
@@ -213,7 +214,9 @@
 
     <script src="{{ asset('public') }}/assets/js/datatable.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/fontawesome.min.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
     {{--  <script src="{{ asset('public') }}/assets/js/datatable.js"></script>  --}}
     {{--  <script src="{{ asset('public') }}/assets/js/bootstrap.bundle.min.js"></script>  --}}
     <script src="{{ asset('public') }}/assets/js/feather.min.js"></script>
@@ -235,6 +238,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="{{ asset('public') }}/assets/plugins/quill/quill.min.js"></script>
     <script>
         $(document).ready(function() {
             // Initialize Datepicker
@@ -407,7 +411,45 @@
 
             return DT;
         }
+
+
     </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const editorElement = document.getElementById('employeeAboutEditor');
+
+    if (!editorElement) {
+        console.error('Employee About editor element not found');
+        return;
+    }
+
+    // Avoid initializing the same editor twice
+    if (editorElement.classList.contains('ql-container')) {
+        return;
+    }
+
+    const quill = new Quill(editorElement, {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                [{ header: [1, 2, 3, false] }],
+                ['bold', 'italic', 'underline'],
+                ['clean']
+            ]
+        },
+        formats: ['header', 'bold', 'italic', 'underline']
+    });
+
+    const form = editorElement.closest('form');
+
+    if (form) {
+        form.addEventListener('submit', function () {
+            document.getElementById('employeeAbout').value =
+                quill.getText().trim().slice(0, 60);
+        });
+    }
+});
+</script>
 
     @stack('script')
 </body>

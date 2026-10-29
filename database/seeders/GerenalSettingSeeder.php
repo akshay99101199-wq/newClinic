@@ -12,7 +12,7 @@ class GerenalSettingSeeder extends Seeder
     {
         DB::table('gerenal_settings')->truncate();
         DB::table('gerenal_settings')->insert([
-            ['name' => 'Login With Otp','type' => 'loginotp','value' => 'yes','created_at' => now(),'updated_at' => now()],
+            ['name' => 'Login With Otp','type' => 'loginotp','value' => 'no','created_at' => now(),'updated_at' => now()],
         ]);
     }
 }

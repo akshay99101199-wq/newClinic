@@ -42754,7 +42754,7 @@ input:checked + .slider:before {
 .pass-info .input-blocks svg {
   position: absolute;
   right: 10px;
-  top: 36px;
+  /* top: 36px; */
   width: 15px;
   left: unset;
 }

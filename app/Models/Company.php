@@ -17,4 +17,5 @@ class Company extends Model
     {
         return date('d M y - h:i A', strtotime($value));
     }
+
 }

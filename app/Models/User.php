@@ -13,7 +13,43 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable,SoftDeletes;
 
-    protected $fillable = ['emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc','passwordold','otpdate','otpresend','otpverify','otp_expire'];
+    protected $fillable = [
+        'emp_code',
+        'name',
+        'mobile',
+        'email',
+        'email_verified_at',
+        'password',
+        'role_id',
+        'parent_id',
+        'clinic_id',
+        'status',
+        'address',
+        'gender',
+        'city',
+        'state',
+        'pincode',
+        'pancard',
+        'aadharcard',
+        'pancardpic',
+        'aadharcardpic',
+        'aadharcardbackpic',
+        'profile',
+        'signature',
+        'remark',
+        'resetpwd',
+        'account',
+        'bank',
+        'ifsc',
+        'passwordold',
+        'otpdate',
+        'otpresend',
+        'otpverify',
+        'otp_expire',
+        'branchId',
+        'relation',
+        'father_name'
+    ];
 
     protected $hidden = [
         'password',

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Role extends Model
 {
     protected $fillable = ['name','slug'];
-    
+
     public function getUpdatedAtAttribute($value)
     {
         return date('d M y - h:i A', strtotime($value));
@@ -17,5 +17,9 @@ class Role extends Model
     public function getCreatedAtAttribute($value)
     {
         return date('d M y - h:i A', strtotime($value));
+    }
+
+    public static function getAllRoles(){
+        return self::where('id','!=',1)->get();
     }
 }

@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\HRM\CompanyController;
+use App\Http\Controllers\Admin\HRM\EmployeeController;
 use App\Http\Controllers\Admin\HRM\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -30,6 +32,7 @@ Route::prefix('admin')->middleware('admin')->group(function () {
 
     //____Role
     Route::any('roleindex', [RoleController::class, 'roleIndex'])->name('roleindex');
+    Route::post('employeeUpdateOrCreate',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employeeUpdateOrCreate');
 
 });
 

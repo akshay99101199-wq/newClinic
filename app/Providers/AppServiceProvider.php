@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\interface\CompanyInterface;
+use App\interface\EmployeeInterface;
 use App\interface\RoleInterface;
 use App\Repo\CompanyRepo;
+use App\Repo\EmployeeRepo;
 use App\Repo\RoleRepo;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -17,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(CompanyInterface::class,CompanyRepo::class);
         $this->app->bind(RoleInterface::class,RoleRepo::class);
+        $this->app->bind(EmployeeInterface::class,EmployeeRepo::class);
     }
 
     /**
@@ -24,6 +28,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Schema::defaultStringLength(191);
     }
 }

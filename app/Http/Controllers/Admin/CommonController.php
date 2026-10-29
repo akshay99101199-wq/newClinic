@@ -2,8 +2,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\City;
+use App\Models\Company;
+use App\Models\Country;
+use App\Models\Role;
+use App\Models\State;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class CommonController extends Controller
@@ -19,6 +26,31 @@ class CommonController extends Controller
                 break;
             case 'employee':
                 return view('portal.user.index');
+                break;
+            case 'department':
+                 return view('portal.department.index');
+                break;
+
+            case 'addemployee':
+                $data['branches'] = Company::where('status', 'active')->where('id','!=','1')->get();
+                $data['countries'] = Country::orderBy('id','ASC')->get();
+                $data['states'] = State::orderBy('id','ASC')->get();
+                $data['cities'] = City::orderBy('id','ASC')->get();
+                $data['roles'] = Role::where('id','!=','1')->get();
+                $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
+
+                // Group permissions by module
+                // $allPerms = DB::table('assign_perimissions')->get();
+                // $grouped = [];
+                // foreach ($allPerms as $p) {
+                //     if (strpos($p->module_name, '.') !== false) {
+                //         [$module, $action] = explode('.', $p->module_name);
+                //         $grouped[$module][] = $action;
+                //     }
+                // }
+                // $data['groupedPermissions'] = $grouped;
+                // dd($data);
+                return view('portal.user.create',$data);
                 break;
         }
     }
