@@ -1,608 +1,312 @@
 @extends('portal.layouts.app')
-@section('title','Department')
+@section('title', 'Department')
 @section('content')
-<div class="page-wrapper">
-			<div class="content">
-				<div class="page-header">
-					<div class="add-item d-flex">
-						<div class="page-title">
-							<h4>Departments</h4>
-							<h6>Manage your departments</h6>
-						</div>
-					</div>
-					<ul class="table-top-head">
+    <div class="page-wrapper">
+        <div class="content">
+            <div class="page-header">
+                <div class="add-item d-flex">
+                    <div class="page-title">
+                        <h4>Departments</h4>
+                        <h6>Manage your departments</h6>
+                    </div>
+                </div>
+                <ul class="table-top-head">
 
-						<li class="me-2">
-							<a data-bs-toggle="tooltip" data-bs-placement="top" title="Collapse" id="collapse-header"><i class="ti ti-chevron-up"></i></a>
-						</li>
-					</ul>
-					<div class="page-btn">
-						<a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-department"><i class="ti ti-circle-plus me-1"></i>Add Department</a>
-					</div>
-				</div>
-				<!-- /product list -->
-				<div class="card">
-					<div class="card-body p-0">
-						<div class="table-responsive">
-							<table class="table datatable">
-								<thead class="thead-light">
-									<tr>
-										<th>Department</th>
-										<th>HOD</th>
-										<th>Members</th>
-										<th>Total Members</th>
-										<th>Created On</th>
-										<th>Status</th>
-										<th class="no-sort"></th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Inventory</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-01.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Mitchum Daniel</a></p>
-												</div>
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>07</td>
-										<td>
-											25 Jan 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Human Resources</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-02.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Susan Lopez</a></p>
-												</div>
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>05</td>
-										<td>
-											29 Jan 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
+                    <li class="me-2">
+                        <a data-bs-toggle="tooltip" data-bs-placement="top" title="Collapse" id="collapse-header"><i
+                                class="ti ti-chevron-up"></i></a>
+                    </li>
+                </ul>
+                <div class="page-btn">
+                    <button class="btn btn-primary" onclick="addDepart()"><i class="ti ti-circle-plus me-1"></i>Add
+                        Department</button>
+                </div>
+            </div>
+            <!-- /product list -->
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table datatable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>id</th>
+                                    <th>Department</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th class="no-sort"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Admin</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-03.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Robert Grossman</a></p>
-												</div>
-											</div>
-										</td>
-
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>06</td>
-										<td>
-											13 Feb 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Sales</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-06.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Janet Hembre</a></p>
-												</div>
-											</div>
-										</td>
-
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>08</td>
-										<td>
-											27 Feb 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Russell Belle</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-04.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Russell Belle</a></p>
-												</div>
-											</div>
-										</td>
-
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>04</td>
-										<td>
-											02 Mar 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Quality Assurance</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-05.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Edward Muniz</a></p>
-												</div>
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>10</td>
-										<td>
-											17 Mar 2023
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Finance</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-07.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Susan Moore</a></p>
-												</div>
-											</div>
-										</td>
-
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>03</td>
-										<td>
-											20 Mar 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>Maintenance</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-08.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Travis Marcotte</a></p>
-												</div>
-											</div>
-										</td>
-
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>07</td>
-										<td>
-											03 Oct 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>R&D</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-11.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Travis Marcotte</a></p>
-												</div>
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>10</td>
-										<td>
-											20 Sep 2024
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<label class="checkboxs">
-												<input type="checkbox">
-												<span class="checkmarks"></span>
-											</label>
-										</td>
-										<td>IT Support</td>
-										<td>
-											<div class="d-flex align-items-center">
-												<a href="#" class="avatar avatar-md"><img src="assets/img/users/user-13.jpg" class="img-fluid" alt="img"></a>
-												<div class="ms-2">
-													<p class="text-dark mb-0"><a href="#">Malinda Ruiz</a></p>
-												</div>
-											</div>
-										</td>
-										<td>
-											<div class="d-flex align-items-center justify-content-between">
-												<div class="avatar-list-stacked avatar-group-sm">
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-15.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-16.jpg" alt="img">
-													</span>
-													<span class="avatar avatar-rounded">
-														<img class="border border-white" src="assets/img/profiles/avatar-18.jpg" alt="img">
-													</span>
-													<a class="avatar avatar-rounded text-fixed-white fs-10 fw-medium position-relative" href="javascript:void(0);">
-														<img src="assets/img/profiles/avatar-17.jpg" alt="img">
-														<span class="position-absolute top-50 start-50 translate-middle text-center">+2</span>
-													</a>
-												</div>
-											</div>
-										</td>
-										<td>10</td>
-										<td>
-											10 Sep 2024
-										</td>
-										<td>
-											<span class="badge badge-danger d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Inactive
-											</span>
-										</td>
-										<td class="action-table-data">
-											<div class="edit-delete-action">
-												<a class="me-2 p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#edit-department">
-													<i data-feather="edit" class="feather-edit"></i>
-												</a>
-												<a class="p-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete-modal">
-													<i data-feather="trash-2" class="feather-trash-2"></i>
-												</a>
-											</div>
-
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div>
-		</div>
+        <div class="modal fade" id="add-department">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="page-wrapper-new p-0">
+                        <div class="content">
+                            <div class="modal-header">
+                                <div class="page-title">
+                                    <h4>Add Department</h4>
+                                </div>
+                                <button type="button" class="close" onclick="closeModal()">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <form id="departForm" action="{{ route('department') }}" method="post"
+                                enctype="multipart/form-data">
+                                {{ csrf_field() }}
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="mb-3">
+                                                <label class="form-label">Department <span class="text-danger">
+                                                        *</span></label>
+                                                <input type="text" name="department" id="department"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="mb-3 summer-description-box">
+                                                <label class="form-label">Description</label>
+                                                <div class="editor pages-editor"></div>
+                                                <div class="text-danger" id="status_errors">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="mb-3 ">
+                                                    <label class="form-label">Status</label>
+                                                    <select name="status" id="status" class="select">
+                                                        <option class="active" selected>Active</option>
+                                                        <option class="closed">Inactive</option>
+                                                    </select>
+                                                    <div class="text-danger" id="status_errors">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary me-2"
+                                            data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
+@push('script')
+    <script type="text/javascript">
+        function addDepart() {
+            $('#departForm')[0].reset();
+            $('#add-department').modal('show');
+        }
+
+        function closeModal() {
+            $('#departForm')[0].reset();
+            $('#add-department').modal('hide');
+        }
+
+        $(document).ready(function() {
+            var url = "{{ url('admin/master/fetch') }}/department/0";
+            var onDraw = function() {};
+            var options = [{
+                    "data": null,
+                    render: function(data, type, full, meta) {
+                        return `<span style="font-size:11px; font-weight:600; color:#475569;">${meta.row + meta.settings._iDisplayStart + 1}</span>`;
+                    }
+                },
+                {
+                    "data": "name",
+                    render: function(data, type, row) {
+
+                        let checked = row.status == "active" ? "checked" : "";
+
+                        return `
+                            <div class="d-flex flex-column align-items-start">
+                                <span class="mb-1">${data}</span>
+                                <label class="mini-switch">
+                                    <input type="checkbox" class="toggle-status"
+                                        data-id="${row.id}" ${checked}>
+                                    <span class="mini-slider"></span>
+                                </label>
+                            </div>
+                        `;
+                    }
+                },
+                {
+                    "data": "description",
+                },
+                {
+                    "data": "status",
+                    render: function(data, type, full, meta) {
+                        if (full.status == "active") {
+                            var out = `<span class="badge badge-success bg-success">Active</span>`;
+                        } else if (full.status == "inactive") {
+                            var out = `<span class="badge badge-danger bg-danger">Closed</span>`;
+                        }
+                        return out;
+                    }
+                },
+                {
+                    "data": "status",
+                    render: function(data, type, full, meta) {
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2" onclick="viewData(${full.id})"><i class="ti ti-eye"></i></a>
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="editData(${full.id})">
+                                    <i class="ti ti-edit"></i>
+                                </a>
+							{{--  <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>  --}}
+							</div>`;
+                    }
+                }
+            ];
+
+            datatableSetup(url, options, onDraw);
+
+            $('#departForm').validate({
+                rules: {
+                    department: {
+                        required: true
+                    },
+                    status: {
+                        required: true
+                    }
+                },
+                messages: {
+                    department: {
+                        required: "Department Name Required"
+                    },
+                    status: {
+                        required: "Status Required"
+                    }
+                },
+                errorElement: 'p',
+                errorPlacement: function(error, element) {
+                    error.addClass('text-danger', 'red');
+                    error.insertAfter(element);
+                },
+                submitHandler: function() {
+                    $('#departForm').append(
+                        '<input type="hidden" name="actionType" value="InsertDepartment">');
+                    var form = $('#departForm');
+                    form.ajaxSubmit({
+                        dataType: 'json',
+                        beforeSubmit: function() {
+                            form.find('button[type="submit"]').html('Please wait...').attr(
+                                'disabled', true).addClass('btn-secondary');
+                        },
+                        complete: function() {
+                            form.find('button[type="submit"]').html('Add Company').attr(
+                                'disabled', false).removeClass('btn-secondary');
+                        },
+                        success: function(res) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
+                                form[0].reset();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: res.message,
+                                    timer: 1000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    $('#add-department').modal('hide');
+                                    $('#datatable').dataTable().api().ajax.reload();
+                                });
+
+                            } else {
+                                $(res.errors, function(field, error) {
+                                    let input = $('[name="' + field + '"]');
+                                    input.addClass('.is-invalid');
+
+                                    if (input.next('.validation-errors').length ===
+                                        0) {
+                                        input.after(
+                                            '<p class="text-danger validation-errors">' +
+                                            error[0] + '</p>');
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                title: "Technical Error",
+                                text: xhr.responseJSON?.message ||
+                                    "Unable to process your request. Please try again later.",
+                                icon: "error"
+                            });
+                        }
+                    });
+                }
+            });
+
+
+            $(document).on('change', '.toggle-status', function() {
+                let id = $(this).data('id');
+                let status = $(this).is(':checked') ? 'active' : 'inactive';
+
+                $.ajax({
+                    url: "{{ route('company') }}",
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        status: status,
+                        actionType: 'toggleSavingPlanStatus'
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    beforeSend: function() {
+                        Swal.fire({
+                            title: 'Wait!',
+                            text: 'Processing Data Please Wait.....',
+                            didOpen: () => {
+                                swal.showLoading();
+                            },
+                            allowOutsideClick: () => !swal.isLoading()
+                        });
+                    },
+                    dataType: 'json',
+                    success: function(res) {
+                        if (res.statucCode === "0x200" || res.status === "Success") {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: res.message,
+                                timer: 1000,
+                                showConfirmButton: false
+                            }).then(() => {
+                                $('#datatable').dataTable().api().ajax.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: res.message ||
+                                    "Unable to update status. Please try again.",
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Swal.fire({
+                            title: "Technical Error",
+                            text: xhr.responseJSON?.message ||
+                                "Unable to process your request. Please try again later.",
+                            icon: "error"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+@endpush

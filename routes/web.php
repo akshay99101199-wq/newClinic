@@ -5,11 +5,8 @@ use App\Http\Controllers\Admin\HRM\CompanyController;
 use App\Http\Controllers\Admin\HRM\EmployeeController;
 use App\Http\Controllers\Admin\HRM\RoleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\HRM\DepartmentController;
 use Illuminate\Support\Facades\Route;
-
-
-
-
 
 Route::get('login',[UserController::class,'index'])->name('login');
 Route::get('forgetindex',[UserController::class,'forgetIndex'])->name('forgetindex');
@@ -31,7 +28,12 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::post('company',[CompanyController::class,'companyStoreUpdate'])->name('company');
 
     //____Role
-    Route::any('roleindex', [RoleController::class, 'roleIndex'])->name('roleindex');
+    Route::post('roleindex', [RoleController::class, 'roleIndex'])->name('roleindex');
+
+    //______Department
+    Route::post('department',[DepartmentController::class,'departmentUpdateCreate'])->name('department');
+
+    //________Employee
     Route::post('employeeUpdateOrCreate',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employeeUpdateOrCreate');
 
 });

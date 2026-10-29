@@ -74,6 +74,13 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
+            case 'department':
+                $post['table']      = '\App\Models\Department';
+                $post['searchdata'] = ['name'];
+                $post['select']     = ['name','description','status'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                break;
             case 'emloyees':
                 $post['table']      = '\App\Models\User';
                 $post['searchdata'] = ['name'];
@@ -183,9 +190,12 @@ class CommonController extends Controller
             case 'roles':
                 $data->select(['id','name','slug']);
             break;
+            case 'department':
+                $data->select(['id','name','description','status']);
+            break;
             case 'emloyees':
                 $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
-                break;
+            break;
         }
 
         if ($post->where) {
