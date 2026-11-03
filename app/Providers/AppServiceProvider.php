@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\DepartmentRepositoryInterface;
 use App\interface\CompanyInterface;
-use App\interface\DepartmentInterface;
 use App\interface\EmployeeInterface;
 use App\interface\RoleInterface;
 use App\Repo\CompanyRepo;
@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CompanyInterface::class,CompanyRepo::class);
         $this->app->bind(RoleInterface::class,RoleRepo::class);
         $this->app->bind(EmployeeInterface::class,EmployeeRepo::class);
-        $this->app->bind(DepartmentInterface::class,DepartmentRepo::class);
+        $this->app->bind(DepartmentRepositoryInterface::class,DepartmentRepo::class);
     }
 
     /**

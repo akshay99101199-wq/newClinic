@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('department');
             $table->string('description');
-            $table->enum('status',['active','inactive']);
+            $table->enum('status',['Active','Closed']);
             $table->timestamps();
         });
     }

@@ -11,7 +11,6 @@
                     </div>
                 </div>
                 <ul class="table-top-head">
-
                     <li class="me-2">
                         <a data-bs-toggle="tooltip" data-bs-placement="top" title="Collapse" id="collapse-header"><i
                                 class="ti ti-chevron-up"></i></a>
@@ -22,18 +21,17 @@
                         Department</button>
                 </div>
             </div>
-            <!-- /product list -->
             <div class="card">
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table datatable">
+                        <table class="table" id="datatable">
                             <thead class="thead-light">
                                 <tr>
                                     <th>id</th>
                                     <th>Department</th>
                                     <th>Description</th>
                                     <th>Status</th>
-                                    <th class="no-sort"></th>
+                                    <th class="no-sort">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,20 +60,21 @@
                                 {{ csrf_field() }}
                                 <div class="modal-body">
                                     <div class="row">
+                                        <input type="hidden" id="id" name="id">
                                         <div class="col-lg-12">
                                             <div class="mb-3">
                                                 <label class="form-label">Department <span class="text-danger">
                                                         *</span></label>
                                                 <input type="text" name="department" id="department"
                                                     class="form-control">
+                                                <div class="text-danger" id="department_errors"></div>
                                             </div>
                                         </div>
                                         <div class="col-lg-12">
-                                            <div class="mb-3 summer-description-box">
+                                            <div class="mb-3">
                                                 <label class="form-label">Description</label>
-                                                <div class="editor pages-editor"></div>
-                                                <div class="text-danger" id="status_errors">
-                                                </div>
+                                                <textarea name="description" class="form-control" id="description" cols="60" rows="2"></textarea>
+                                                <div class="text-danger" id="description_errors"></div>
                                             </div>
                                             <div class="col-lg-12">
                                                 <div class="mb-3 ">
@@ -95,6 +94,7 @@
                                             data-bs-dismiss="modal">Cancel</button>
                                         <button type="submit" class="btn btn-primary">Save Changes</button>
                                     </div>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -116,7 +116,7 @@
         }
 
         $(document).ready(function() {
-            var url = "{{ url('admin/master/fetch') }}/department/0";
+            var url = "{{ url('admin/master/fetch') }}/departmentStatement/0";
             var onDraw = function() {};
             var options = [{
                     "data": null,
@@ -125,11 +125,9 @@
                     }
                 },
                 {
-                    "data": "name",
+                    "data": "department",
                     render: function(data, type, row) {
-
-                        let checked = row.status == "active" ? "checked" : "";
-
+                        let checked = row.status == "Active" ? "checked" : "";
                         return `
                             <div class="d-flex flex-column align-items-start">
                                 <span class="mb-1">${data}</span>
@@ -148,9 +146,9 @@
                 {
                     "data": "status",
                     render: function(data, type, full, meta) {
-                        if (full.status == "active") {
+                        if (full.status == "Active") {
                             var out = `<span class="badge badge-success bg-success">Active</span>`;
-                        } else if (full.status == "inactive") {
+                        } else if (full.status == "Closed") {
                             var out = `<span class="badge badge-danger bg-danger">Closed</span>`;
                         }
                         return out;
@@ -160,7 +158,6 @@
                     "data": "status",
                     render: function(data, type, full, meta) {
                         return `<div class="action-icon d-inline-flex">
-                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2" onclick="viewData(${full.id})"><i class="ti ti-eye"></i></a>
                             <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
                                 onclick="editData(${full.id})">
@@ -199,6 +196,7 @@
                 submitHandler: function() {
                     $('#departForm').append(
                         '<input type="hidden" name="actionType" value="InsertDepartment">');
+
                     var form = $('#departForm');
                     form.ajaxSubmit({
                         dataType: 'json',
@@ -253,15 +251,15 @@
 
             $(document).on('change', '.toggle-status', function() {
                 let id = $(this).data('id');
-                let status = $(this).is(':checked') ? 'active' : 'inactive';
+                let status = $(this).is(':checked') ? 'Active' : 'Closed';
 
                 $.ajax({
-                    url: "{{ route('company') }}",
+                    url: "{{ route('department') }}",
                     type: 'POST',
                     data: {
                         id: id,
                         status: status,
-                        actionType: 'toggleSavingPlanStatus'
+                        actionType: 'toggleStatus'
                     },
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -308,5 +306,63 @@
                 });
             });
         });
+
+        function editData(id){
+            $.ajax({
+                url: "{{ route('department') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    actionType: 'editDepart'
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    Swal.fire({
+                        title: 'Wait!',
+                        text: 'Processing Data Please Wait.....',
+                        didOpen: () => {
+                            swal.showLoading();
+                        },
+                        allowOutsideClick: () => !swal.isLoading()
+                    });
+                },
+                dataType: 'json',
+                success: function(res) {
+                    Swal.close();
+                    if (res.statucCode === "0x200" || res.status === "Success") {
+                        let data = res.data;
+                        if(data){
+                            $('#id').val(data.id);
+                            $('#department').val(data.department);
+                            $('#description').val(data.description);
+                            $('#status').val(data.status);
+                            $('#add-department').modal('show');
+                        }else{
+                            $('#id').val('');
+                            $('#department').val('');
+                            $('#description').val('');
+                            $('#status').val('');
+                        }
+                    } else {
+                        Swal.fire({
+                            title: "Error",
+                            text: res.message ||
+                                "Unable to update status. Please try again.",
+                            icon: "error"
+                        });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    Swal.fire({
+                        title: "Technical Error",
+                        text: xhr.responseJSON?.message ||
+                            "Unable to process your request. Please try again later.",
+                        icon: "error"
+                    });
+                }
+            });
+        }
     </script>
 @endpush

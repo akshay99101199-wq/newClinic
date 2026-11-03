@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\City;
 use App\Models\Company;
 use App\Models\Country;
+use App\Models\Department;
 use App\Models\Role;
 use App\Models\State;
 use App\Models\User;
@@ -37,6 +38,7 @@ class CommonController extends Controller
                 $data['states'] = State::orderBy('id','ASC')->get();
                 $data['cities'] = City::orderBy('id','ASC')->get();
                 $data['roles'] = Role::where('id','!=','1')->get();
+                $data['departments'] = Department::orderBy('id','ASC')->get();
                 $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
 
                 // Group permissions by module
@@ -74,10 +76,10 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
-            case 'department':
+            case 'departmentStatement':
                 $post['table']      = '\App\Models\Department';
-                $post['searchdata'] = ['name'];
-                $post['select']     = ['name','description','status'];
+                $post['searchdata'] = ['department'];
+                $post['select']     = ['id','department','description','status'];
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
@@ -190,8 +192,8 @@ class CommonController extends Controller
             case 'roles':
                 $data->select(['id','name','slug']);
             break;
-            case 'department':
-                $data->select(['id','name','description','status']);
+            case 'departmentStatement':
+                $data->select(['id','department','description','status']);
             break;
             case 'emloyees':
                 $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
