@@ -16,7 +16,7 @@ class UserTableSeeder extends Seeder
             [
                 'emp_code' => 'EMP001',
                 'name' => 'Super Admin',
-                'mobile' => '8894433572',
+                'mobile' => '1234567890',
                 'email' => 'vckthakur277@gmail.com',
                 'email_verified_at' => null,
                 'password' => Hash::make('1234567890'),

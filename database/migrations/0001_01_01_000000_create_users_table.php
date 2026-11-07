@@ -22,7 +22,6 @@ return new class extends Migration
             $table->string('department')->nullable();
             $table->string('blood_group')->nullable();
             $table->string('about')->nullable();
-            $table->string('address')->nullable();
             $table->string('country')->nullable();
             $table->string('eng_first')->nullable();
             $table->string('relation_first')->nullable();

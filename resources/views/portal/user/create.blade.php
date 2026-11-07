@@ -247,14 +247,14 @@
                                         </div>
                                     </div>
                                     <!-- Editor -->
-                                    <div class="col-lg-12">
+                                    {{--  <div class="col-lg-12">
                                         <div class="input-blocks summer-description-box transfer mb-3">
                                             <label>About</label>
                                             <div id="employeeAboutEditor" class="editor pages-editor"></div>
-                                            <input type="hidden" name="about" id="employeeAbout">
+                                            <input type="hidden" name="about" id="employeeAbout">  --}}
                                             {{--  <p class="mt-1">Maximum 60 Characters</p>  --}}
-                                        </div>
-                                    </div>
+                                        {{--  </div>
+                                    </div>  --}}
                                 </div>
                             </div>
                         </div>
@@ -276,7 +276,7 @@
                             <div class="accordion-body border-top">
                                 <div class="other-info">
                                     <div class="row">
-                                        <div class="col-lg-4 col-md-6">
+                                        <div class="col-lg-12 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Address</label>
                                                 <input type="text" name="address" id="address"
@@ -296,7 +296,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-md-6">
+                                        {{--  <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">State</label>
                                                 <select class="select" name="state" id="state">
@@ -308,8 +308,8 @@
                                                     @endif
                                                 </select>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-4 col-md-6">
+                                        </div>  --}}
+                                        {{--  <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">City</label>
                                                 <select class="select" name="city" id="city">
@@ -321,7 +321,7 @@
                                                     @endif
                                                 </select>
                                             </div>
-                                        </div>
+                                        </div>  --}}
                                         <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Pin Code</label>

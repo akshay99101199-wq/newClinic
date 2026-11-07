@@ -16,7 +16,9 @@ class DatabaseSeeder extends Seeder
             UserTableSeeder::class,
             FinancialTableSeeder::class,
             GerenalSettingSeeder::class,
-            CompanySeeder::class
+            CompanySeeder::class,
+            GroupMasterTableSeeder::class,
+            LedgerMasterSeeder::class
         ]);
     }
 }

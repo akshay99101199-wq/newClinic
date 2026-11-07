@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\HRM\CompanyController;
+use App\Http\Controllers\Admin\HRM\DepartmentController;
 use App\Http\Controllers\Admin\HRM\EmployeeController;
 use App\Http\Controllers\Admin\HRM\RoleController;
+use App\Http\Controllers\Admin\Master\MastersController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\HRM\DepartmentController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('login',[UserController::class,'index'])->name('login');
 Route::get('forgetindex',[UserController::class,'forgetIndex'])->name('forgetindex');
@@ -36,6 +38,8 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     //________Employee
     Route::post('employeeUpdateOrCreate',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employeeUpdateOrCreate');
 
+     //________Masters
+    Route::post('financialyear', [MastersController::class, 'financialYearMasters'])->name('financialyear');
 });
 
 

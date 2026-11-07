@@ -130,7 +130,44 @@
 
                             </ul>
                         </li>
-                        <li class="submenu">
+
+                        <li
+                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'active subdrop' : '' }}">
+
+                            <a href="javascript:void(0);"
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'subdrop' : '' }}">
+
+                                <i class="ti ti-user-edit fs-16 me-2"></i>
+                                <span>Masters</span>
+                                <span class="menu-arrow"></span>
+                            </a>
+
+                            <ul
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger']) ? 'display: block;' : '' }}">
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'financialYear']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'financialYear' ? 'active' : '' }}">
+                                        Financial Year
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'creategroup']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'creategroup' ? 'active' : '' }}">
+                                        Groups
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'createledger']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'createledger' ? 'active' : '' }}">
+                                        Ledgers
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        {{--  <li class="submenu">
                             <a href="javascript:void(0);"><i
                                     class="ti ti-brand-apple-arcade fs-16 me-2"></i><span>Application</span><span
                                     class="menu-arrow"></span></a>
@@ -166,12 +203,12 @@
                                 <li><a href="social-feed.html">Social Feed</a></li>
                                 <li><a href="search-list.html">Search List</a></li>
                             </ul>
-                        </li>
-                        <li class="submenu">
+                        </li>  --}}
+                        {{--  <li class="submenu">
                             <a href="javascript:void(0);"><i
                                     class="ti ti-layout-sidebar-right-collapse fs-16 me-2"></i><span>Layouts</span><span
                                     class="menu-arrow"></span></a>
-                            <ul>
+                            <ul>  --}}
                                 {{--  <li><a href="layout-horizontal.html">Horizontal</a></li>  --}}
                                 {{--  <li><a href="layout-detached.html">Detached</a></li>  --}}
                                 {{--  <li><a href="layout-two-column.html">Two Column</a></li>  --}}
@@ -179,11 +216,14 @@
                                 {{--  <li><a href="layout-boxed.html">Boxed</a></li>  --}}
                                 {{--  <li><a href="layout-rtl.html">RTL</a></li>  --}}
                                 {{--  <li><a href="layout-dark.html">Dark</a></li>  --}}
-                            </ul>
-                        </li>
+                            {{--  </ul>
+                        </li>  --}}
                     </ul>
                 </li>
-                <li class="submenu-open">
+
+               
+                
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Inventory</h6>
                     <ul>
                         <li><a href="product-list.html"><i class="ti ti-box fs-16 me-2"></i><span>Products</span></a>
@@ -289,8 +329,8 @@
                         <li><a href="purchase-returns.html"><i class="ti ti-file-upload fs-16 me-2"></i><span>Purchase
                                     Return</span></a></li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Finance & Accounts</h6>
                     <ul>
                         <li class="submenu">
@@ -325,8 +365,8 @@
                                     class="ti ti-file-infinity fs-16 me-2"></i><span>Account Statement</span></a></li>
 
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Peoples</h6>
                     <ul>
                         <li><a href="customers.html"><i
@@ -341,8 +381,8 @@
                                     class="ti ti-archive fs-16 me-2"></i><span>Warehouses</span></a>
                         </li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">HRM</h6>
                     <ul>
                         <li><a href="employees-grid.html"><i
@@ -385,8 +425,8 @@
                             </ul>
                         </li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Reports</h6>
                     <ul>
                         <li class="submenu">
@@ -448,8 +488,8 @@
                         <li><a href="annual-report.html"><i class="ti ti-report-search fs-16 me-2"></i><span>Annual
                                     Report</span></a></li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Content (CMS)</h6>
                     <ul>
                         <li class="submenu">
@@ -486,8 +526,8 @@
                         <li><a href="faq.html"><i class="ti ti-help-circle fs-16 me-2"></i><span>FAQ</span></a></li>
 
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">User Management</h6>
                     <ul>
                         <li><a href="users.html"><i class="ti ti-shield-up fs-16 me-2"></i><span>Users</span></a></li>
@@ -583,8 +623,8 @@
                                     class="ti ti-alert-triangle fs-16 me-2"></i><span>Under Maintenance</span> </a>
                         </li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Settings</h6>
                     <ul>
                         <li class="submenu">
@@ -675,11 +715,11 @@
                             <a href="signin.html"><i class="ti ti-logout fs-16 me-2"></i><span>Logout</span> </a>
                         </li>
                     </ul>
-                </li>
-                <li class="submenu-open">
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">UI Interface</h6>
-                    <ul>
-                        <li class="submenu">
+                    <ul>  --}}
+                        {{--  <li class="submenu">
                             <a href="javascript:void(0);">
                                 <i class="ti ti-vector-bezier fs-16 me-2"></i><span>Base UI</span><span
                                     class="menu-arrow"></span>
@@ -731,14 +771,14 @@
                             <a href="javascript:void(0);"><i class="ti ti-chart-infographic fs-16 me-2"></i>
                                 <span>Charts</span><span class="menu-arrow"></span>
                             </a>
-                            <ul>
+                            <ul>  --}}
                                 {{--  <li><a href="chart-apex.html">Apex Charts</a></li>  --}}
                                 {{--  <li><a href="chart-c3.html">Chart C3</a></li>  --}}
                                 {{--  <li><a href="chart-js.html">Chart Js</a></li>  --}}
                                 {{--  <li><a href="chart-morris.html">Morris Charts</a></li>  --}}
                                 {{--  <li><a href="chart-flot.html">Flot Charts</a></li>  --}}
                                 {{--  <li><a href="chart-peity.html">Peity Charts</a></li>  --}}
-                            </ul>
+                            {{--  </ul>
                         </li>
                         <li class="submenu">
                             <a href="javascript:void(0);"><i class="ti ti-icons fs-16 me-2"></i>
@@ -802,10 +842,10 @@
                                 <li><a href="tables-basic.html">Basic Tables </a></li>
                                 <li><a href="data-tables.html">Data Table </a></li>
                             </ul>
-                        </li>
-                    </ul>
-                </li>
-                <li class="submenu-open">
+                        </li>  --}}
+                    {{--  </ul>
+                </li>  --}}
+                {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Help</h6>
                     <ul>
                         <li><a href="https://Dhronix Bharat Technolgies.dreamstechnologies.com/documentation/html.html"
@@ -836,7 +876,7 @@
                             </ul>
                         </li>
                     </ul>
-                </li>
+                </li>  --}}
             </ul>
         </div>
     </div>
@@ -844,7 +884,7 @@
 <!-- /Sidebar -->
 
 <!-- Horizontal Sidebar -->
-<div class="sidebar sidebar-horizontal" id="horizontal-menu">
+{{--  <div class="sidebar sidebar-horizontal" id="horizontal-menu">
     <div id="sidebar-menu-3" class="sidebar-menu">
         <div class="main-menu">
             <ul class="nav-menu">
@@ -909,7 +949,7 @@
                         </li>
                         <li class="submenu">
                             <a href="javascript:void(0);"><span>Layouts</span><span class="menu-arrow"></span></a>
-                            <ul>
+                            <ul>  --}}
                                 {{--  <li><a href="layout-horizontal.html">Horizontal</a></li>
 										<li><a href="layout-detached.html">Detached</a></li>
 										<li><a href="layout-two-column.html">Two Column</a></li>
@@ -917,7 +957,7 @@
 										<li><a href="layout-boxed.html">Boxed</a></li>
 										<li><a href="layout-rtl.html">RTL</a></li>
 										<li><a href="layout-dark.html">Dark</a></li>  --}}
-                            </ul>
+                            {{--  </ul>
                         </li>
                     </ul>
                 </li>
@@ -1486,11 +1526,11 @@
             </ul>
         </div>
     </div>
-</div>
+</div>  --}}
 <!-- /Horizontal Sidebar -->
 
 <!-- Two Col Sidebar -->
-<div class="two-col-sidebar" id="two-col-sidebar">
+{{--  <div class="two-col-sidebar" id="two-col-sidebar">
     <div class="sidebar sidebar-twocol">
         <div class="twocol-mini">
             <div class="sidebar-left slimscroll">
@@ -2199,5 +2239,5 @@
             </div>
         </div>
     </div>
-</div>
+</div>  --}}
 <!-- /Two Col Sidebar -->

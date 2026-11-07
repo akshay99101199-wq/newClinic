@@ -6,6 +6,8 @@ use App\Models\City;
 use App\Models\Company;
 use App\Models\Country;
 use App\Models\Department;
+use App\Models\GroupMaster;
+use App\Models\LedgerMaster;
 use App\Models\Role;
 use App\Models\State;
 use App\Models\User;
@@ -54,6 +56,53 @@ class CommonController extends Controller
                 // dd($data);
                 return view('portal.user.create',$data);
                 break;
+            case 'financialYear':
+                // if (! auth()->user()->hasPermission('FinacialYear', 'read')) {
+                //     abort(403);
+                // }
+                return view('portal.masters.FinancialYear.index');
+            break;
+
+            case 'creategroup':
+                // if (! auth()->user()->hasPermission('GroupMaster', 'read')) {
+                //     abort(403);
+                // }
+
+                $data['groups'] = GroupMaster::orderBy('id', 'DESC')->get();
+                $lastNumber = GroupMaster::selectRaw("MAX(CAST(SUBSTRING(group_code, 3) AS UNSIGNED)) as max_no")->value('max_no');
+                $nextNumber = ($lastNumber ?? 0) + 1;
+                $next = 'GR' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+                $data['groupCode'] = $next;
+                return view('portal.masters.Group.index', $data);
+            break;
+
+            case 'createledger':
+                // if (! auth()->user()->hasPermission('LedgerMaster', 'read')) {
+                //     abort(403);
+                // }
+                // ____________Not Create There Ledger in Ledger Master There Ledger Creation From Scheme Master
+                $exits_group = array(
+                    'GR001','GR006','GR007','GR008','GR009','GR010',
+                    'GR0011','GR0012','GR0013','GR0014','GR0015','GR0016',
+                    'GR0017','GR0018','GR0019','GR0020','GR0021','GR0022',
+                    'GR0023','GR0024',
+                );
+
+                $groups = GroupMaster::where('status', '1')
+                    ->whereNotIn('group_code', $exits_group)
+                    ->orderByRaw("CAST(SUBSTRING(group_code, 3) AS UNSIGNED) ASC")
+                    ->get();
+
+                $data['groups'] = $groups;
+                // Ledger Code Generate
+                $lastNumber = LedgerMaster::withTrashed()
+                    ->selectRaw("MAX(CAST(SUBSTRING(ledger_code, 3) AS UNSIGNED)) as max_no")
+                    ->value('max_no');
+
+                $nextNumber = ($lastNumber ?? 0) + 1;
+                $data['ledgerCode'] = 'LR' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+                return view('portal.masters.Ledger.index', $data);
+            break;
         }
     }
 
@@ -90,7 +139,13 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
-
+            case 'FinancialYearMaster':
+                $post['table']      = '\App\Models\FinancialYear';
+                $post['searchdata'] = ['fy_name'];
+                $post['select']     = ['id','fy_name','start_date','end_date','audit_performed','status','created_at'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                break;
             default:
                 break;
         }
@@ -197,6 +252,9 @@ class CommonController extends Controller
             break;
             case 'emloyees':
                 $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
+            break;
+            case 'FinancialYearMaster':
+                $data->select('id','fy_name','start_date','end_date','audit_performed','status','created_at');
             break;
         }
 
