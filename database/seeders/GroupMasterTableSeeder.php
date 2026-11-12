@@ -19,7 +19,7 @@ class GroupMasterTableSeeder extends Seeder
 
             // ================= ASSETS =================
 
-            ['serialNo'=>'Group1', 'group_name'=>'Current Assets', 'group_code'=>'GR', 'group_type'=>'Asset', 'group_nature'=>'Dr', 'status'=>1, 'can_change'=>'No'],
+            ['serialNo'=>'Group1', 'group_name'=>'Current Assets', 'group_code'=>'AST001', 'group_type'=>'Asset', 'group_nature'=>'Dr', 'status'=>1, 'can_change'=>'No'],
             ['serialNo'=>'Group2', 'group_name'=>'Fixed Assets', 'group_code'=>'AST002', 'group_type'=>'Asset', 'group_nature'=>'Dr', 'status'=>1, 'can_change'=>'No'],
             ['serialNo'=>'Group3', 'group_name'=>'Investments', 'group_code'=>'AST003', 'group_type'=>'Asset', 'group_nature'=>'Dr', 'status'=>1, 'can_change'=>'No'],
             ['serialNo'=>'Group4', 'group_name'=>'Loans & Advances (Asset)', 'group_code'=>'AST004', 'group_type'=>'Asset', 'group_nature'=>'Dr', 'status'=>1, 'can_change'=>'No'],

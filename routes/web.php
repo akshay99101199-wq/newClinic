@@ -38,8 +38,10 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     //________Employee
     Route::post('employeeUpdateOrCreate',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employeeUpdateOrCreate');
 
-     //________Masters
+    //________Masters
     Route::post('financialyear', [MastersController::class, 'financialYearMasters'])->name('financialyear');
+    Route::post('groups', [MastersController::class, 'groupMasters'])->name('groups');
+
 });
 
 

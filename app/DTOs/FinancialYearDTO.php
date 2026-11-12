@@ -2,6 +2,7 @@
 
 namespace App\DTOs;
 
+use App\Helper\CommonHelper;
 use Carbon\Carbon;
 
 class FinancialYearDTO
@@ -17,13 +18,15 @@ class FinancialYearDTO
 
     public static function fromArray(array $data): self
     {
-        $fyName = Carbon::parse($data['start_date'])->format('Y'). '-'. Carbon::parse($data['end_date'])->format('y');
+        $startDate = CommonHelper::dateFormatter($data['start_date']);
+        $endDate = CommonHelper::dateFormatter($data['end_date']);
+        $fyName = Carbon::parse($startDate)->format('Y'). '-'. Carbon::parse($endDate)->format('y');
 
         return new self(
             id: $data['id'] ?? null,
             fy_name: $fyName,
-            start_date: $data['start_date'],
-            end_date: $data['end_date'],
+            start_date: $startDate,
+            end_date: $endDate,
             audit_performed: $data['audit_performed'],
             status: $data['status']
         );

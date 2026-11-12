@@ -1,11 +1,6 @@
 @extends('portal.layouts.app')
 @section('title', 'Financial Year Master')
 @section('content')
-    <style>
-        .modal .modal-body {
-            /* padding: 20px; */
-        }
-    </style>
     <div class="page-wrapper">
         <div class="content">
             <div class="page-header">
@@ -48,68 +43,67 @@
                 </div>
             </div>
         </div>
-
-        <div class="modal fade" id="financialYear">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="page-wrapper-new p-0">
-                        <div class="content">
-                            <div class="modal-header">
-                                <div class="page-title">
-                                    <h4 id="page-title">Add Financial Year</h4>
-                                </div>
-                                <button type="button" class="close" onclick="closeOffcanvas()">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
+    </div>
+    <div class="modal fade" id="financialYear">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="page-wrapper-new p-0">
+                    <div class="content">
+                        <div class="modal-header">
+                            <div class="page-title">
+                                <h4 id="page-title">Add Financial Year</h4>
                             </div>
-                            <form id="financialyearForm" action="{{ route('financialyear') }}" method="post"
-                                enctype="multipart/form-data">
-                                {{ csrf_field() }}
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <input type="hidden" id="id" name="id">
-                                        <div class="col-lg-6">
+                            <button type="button" class="close" onclick="closeOffcanvas()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <form id="financialyearForm" action="{{ route('financialyear') }}" method="post"
+                            enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            <div class="modal-body">
+                                <div class="row">
+                                    <input type="hidden" id="id" name="id">
+                                    <div class="col-lg-6">
 
-                                            <label class="form-label">Financial Year Start Date<span class="text-danger">
-                                                    *</span></label>
-                                            <input type="text" name="start_date" id="start_date"
-                                                class="form-control datetimepicker">
-                                            <div class="text-danger" id="start_date_errors"></div>
+                                        <label class="form-label">Financial Year Start Date<span class="text-danger">
+                                                *</span></label>
+                                        <input type="text" name="start_date" id="start_date"
+                                            class="form-control datetimepicker date1">
+                                        <div class="text-danger" id="start_date_errors"></div>
 
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <label class="form-label">Financial Year End Date<span class="text-danger">
-                                                    *</span></label>
-                                            <input type="text" name="end_date" id="end_date" class="form-control datetimepicker">
-                                            <div class="text-danger" id="end_date_errors"></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Financial Year End Date<span class="text-danger">
+                                                *</span></label>
+                                        <input type="text" name="end_date" id="end_date" class="form-control datetimepicker date1">
+                                        <div class="text-danger" id="end_date_errors"></div>
 
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <label class="form-label">Audit Perform</label>
-                                            <select name="audit_performed" id="audit_performed" class="select">
-                                                <option class="Yes" selected>Yes</option>
-                                                <option class="No">No</option>
-                                            </select>
-                                            <div class="text-danger" id="audit_performed_errors">
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <label class="form-label">Status</label>
-                                            <select name="status" id="status-field" class="select">
-                                                <option value="">Select Status</option>
-                                                <option value="Active" selected>Active</option>
-                                                <option value="Inactive">Inactive</option>
-                                            </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Audit Perform</label>
+                                        <select name="audit_performed" id="audit_performed" class="select">
+                                            <option class="Yes" selected>Yes</option>
+                                            <option class="No">No</option>
+                                        </select>
+                                        <div class="text-danger" id="audit_performed_errors">
                                         </div>
                                     </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary me-2"
-                                            onclick="closeOffcanvas()">Cancel</button>
-                                        <button type="submit" id="add-btn" class="btn btn-primary">Add FY</button>
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Status</label>
+                                        <select name="status" id="status-field" class="select">
+                                            <option value="">Select Status</option>
+                                            <option value="Active" selected>Active</option>
+                                            <option value="Inactive">Inactive</option>
+                                        </select>
                                     </div>
                                 </div>
-                            </form>
-                        </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary me-2"
+                                        onclick="closeOffcanvas()">Cancel</button>
+                                    <button type="submit" id="add-btn" class="btn btn-primary">Add FY</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -368,7 +362,7 @@
                 dataType: 'json',
                 success: function(res) {
                     Swal.close();
-                    if (res.status === true) {
+                    if (res.statucCode === "0x200" && res.status === "Success") {
                         let data = res.data;
 
                         if (data) {
@@ -379,10 +373,7 @@
                             $('#status-field').val(data.status);
                             $('#add-btn').text('Update FY');
                             $('#exampleModalLabel').text('Edit Financial Year').css('color', 'white');
-
-                            if (financialYearOffcanvas) {
-                                financialYearOffcanvas.show();
-                            }
+                            $('#financialYear').modal('show'); 
                         }
                     } else {
                         Swal.fire({

@@ -68,12 +68,12 @@ class CommonController extends Controller
                 //     abort(403);
                 // }
 
-                $data['groups'] = GroupMaster::orderBy('id', 'DESC')->get();
-                $lastNumber = GroupMaster::selectRaw("MAX(CAST(SUBSTRING(group_code, 3) AS UNSIGNED)) as max_no")->value('max_no');
-                $nextNumber = ($lastNumber ?? 0) + 1;
-                $next = 'GR' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
-                $data['groupCode'] = $next;
-                return view('portal.masters.Group.index', $data);
+                // $data['groups'] = GroupMaster::orderBy('id', 'DESC')->get();
+                // $lastNumber = GroupMaster::selectRaw("MAX(CAST(SUBSTRING(group_code, 3) AS UNSIGNED)) as max_no")->value('max_no');
+                // $nextNumber = ($lastNumber ?? 0) + 1;
+                // $next = 'GR' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+                // $data['groupCode'] = $next;
+                return view('portal.masters.Group.index');
             break;
 
             case 'createledger':
@@ -146,6 +146,13 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
+            case 'GroupMaster':
+                $post['table']      = '\App\Models\GroupMaster';
+                $post['searchdata'] = ['group_name'];
+                $post['select']     = ['id','group_name','group_type','group_nature','can_change','status'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+            break;
             default:
                 break;
         }
@@ -255,6 +262,9 @@ class CommonController extends Controller
             break;
             case 'FinancialYearMaster':
                 $data->select('id','fy_name','start_date','end_date','audit_performed','status','created_at');
+            break;
+            case 'GroupMaster':
+                $data->select('id','serialNo','group_name','group_type','group_nature','can_change','status','created_at','updated_at');
             break;
         }
 

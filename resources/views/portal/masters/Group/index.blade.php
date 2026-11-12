@@ -1,13 +1,13 @@
 @extends('portal.layouts.app')
 @section('title', 'Group Master')
 @section('content')
-     <div class="page-wrapper">
+    <div class="page-wrapper">
         <div class="content">
             <div class="page-header">
                 <div class="add-item d-flex">
                     <div class="page-title">
-                        <h4>Departments</h4>
-                        <h6>Manage your departments</h6>
+                        <h4>Group Master Management</h4>
+                        <h6>Manage Your Groups</h6>
                     </div>
                 </div>
                 <ul class="table-top-head">
@@ -17,8 +17,8 @@
                     </li>
                 </ul>
                 <div class="page-btn">
-                    <button class="btn btn-primary" onclick="addDepart()"><i class="ti ti-circle-plus me-1"></i>Add
-                        Department</button>
+                    <button class="btn btn-primary" onclick="addGroup()"><i class="ti ti-circle-plus me-1"></i>Add
+                        Groups</button>
                 </div>
             </div>
             <div class="card">
@@ -27,11 +27,13 @@
                         <table class="table" id="datatable">
                             <thead class="thead-light">
                                 <tr>
-                                    <th>id</th>
-                                    <th>Department</th>
-                                    <th>Description</th>
+                                    <th>Sr. No</th>
+                                    <th>Group Name</th>
+                                    {{--  <th>Group Code</th>  --}}
+                                    <th>Type</th>
+                                    <th>Group Nature</th>
                                     <th>Status</th>
-                                    <th class="no-sort">Action</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -41,73 +43,100 @@
                 </div>
             </div>
         </div>
-
-        <div class="modal fade" id="add-department">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="page-wrapper-new p-0">
-                        <div class="content">
-                            <div class="modal-header">
-                                <div class="page-title">
-                                    <h4>Add Department</h4>
-                                </div>
-                                <button type="button" class="close" onclick="closeModal()">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
+    </div>
+    <div class="modal fade" id="groupOffcanvas">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="page-wrapper-new p-0">
+                    <div class="content">
+                        <div class="modal-header">
+                            <div class="page-title">
+                                <h4 id="page-title">Add Financial Year</h4>
                             </div>
-                            <form id="departForm" action="{{ route('department') }}" method="post"
-                                enctype="multipart/form-data">
-                                {{ csrf_field() }}
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <input type="hidden" id="id" name="id">
-                                        <div class="col-lg-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Department <span class="text-danger">
-                                                        *</span></label>
-                                                <input type="text" name="department" id="department"
-                                                    class="form-control">
-                                                <div class="text-danger" id="department_errors"></div>
-                                            </div>
+                            <button type="button" class="close" onclick="closeOffcanvas()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <form id="groupForm" action="{{ route('groups') }}" method="post"
+                            enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            <div class="modal-body">
+                                <div class="row">
+                                    <input type="hidden" id="group_id" name="group_id">
+                                    <div class="col-lg-6">
+
+                                        <label class="form-label">Type<span class="text-danger">
+                                                *</span></label>
+                                        <select class="select" id="group_type" name="group_type">
+                                            <option value="Select" selected>Select Type</option>
+                                            <option value="Asset">Asset</option>
+                                            <option value="Liability">Liability</option>
+                                            <option value="Capital">Capital</option>
+                                            <option value="Trading">Trading</option>
+                                            <option value="Expenses">Expenses</option>
+                                            <option value="Income">Income</option>
+                                        </select>
+                                        <div class="is-invalid text-danger" id="group_type_errors"></div>
+
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Group Name<span class="text-danger">
+                                                *</span></label>
+                                        <input type="text" id="group_name" name="group_name" class="form-control"
+                                        placeholder="Enter Name">
+                                        <div class="text-danger" id="group_name_errors"></div>
+                                    </div>
+                                    {{--  <div class="col-lg-6">
+                                        <label class="form-label">Group Code</label>
+                                        <input type="text" id="groupCode" name="groupCode" value="{{ $groupCode }}"
+                                        class="form-control form-control-sm" placeholder="Enter Group Code" readonly>
+                                        <div class="text-danger" id="groupCode_errors">
                                         </div>
-                                        <div class="col-lg-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">Description</label>
-                                                <textarea name="description" class="form-control" id="description" cols="60" rows="2"></textarea>
-                                                <div class="text-danger" id="description_errors"></div>
-                                            </div>
-                                            <div class="col-lg-12">
-                                                <div class="mb-3 ">
-                                                    <label class="form-label">Status</label>
-                                                    <select name="status" id="status" class="select">
-                                                        <option class="active" selected>Active</option>
-                                                        <option class="closed">Inactive</option>
-                                                    </select>
-                                                    <div class="text-danger" id="status_errors">
-                                                    </div>
-                                                </div>
-                                            </div>
+                                    </div>  --}}
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Dr/Cr</label>
+                                        <select class="select" id="group_nature" name="group_nature">
+                                            <option value="Select" selected>Select Nature</option>
+                                            <option value="Dr">Dr</option>
+                                            <option value="Cr">Cr</option>
+                                         </select>
+                                        <div class="text-danger" id="group_nature_errors">
                                         </div>
                                     </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary me-2"
-                                            data-bs-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <div class="col-lg-6">
+                                        <label class="form-label">Status</label>
+                                        <select class="select" id="groupStatus" name="groupStatus">
+                                            <option value="Select" selected>Select Status</option>
+                                            <option value="1">Active</option>
+                                            <option value="0">Inactive</option>
+                                         </select>
+                                        <div class="text-danger" id="groupStatus_errors">
+                                        </div>
                                     </div>
                                 </div>
-                            </form>
-                        </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary me-2"
+                                        onclick="closeOffcanvas()">Cancel</button>
+                                    <button type="submit" id="add-btn" class="btn btn-primary">Submit</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-@push('scripts')
-    <script>
+@push('script')
+    <script type="text/javascript">
         $(document).ready(function() {
-            {{--  $('#groupType').select2();  --}}
-            var url = "{{ url('masters/master/fetch') }}/GroupMaster/0";
+            $('#group_nature','#group_type','#groupStatus').on('change', function () {
+                if ($(this).val() === 'Select') {
+                    $(this).val('');
+                }
+            });
+
+            var url = "{{ url('admin/master/fetch') }}/GroupMaster/0";
             var options = [{
                     data: null,
                     render: function(data, type, row, meta) {
@@ -135,6 +164,22 @@
                     }
                 },
                 {
+                    "data": "id",
+                    render: function(data, type, full, meta) {
+                         if (full.can_change === 'Yes') {
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="editGroup(${full.id})">
+                                    <i class="ti ti-edit"></i>
+                                </a>
+							</div>`;
+                         }
+                         return '';
+                    }
+                }
+
+                {{--  {
                     data: "id",
                     className: "text-center",
                     render: function(data, type, row) {
@@ -164,91 +209,29 @@
                         }
                         return '';
                     }
-                }
+                }  --}}
             ];
             datatableSetup(url, options);
         });
 
-        let groupOffcanvas = null;
         function addGroup() {
-            if (!groupOffcanvas) {
-                groupOffcanvas = new bootstrap.Offcanvas(document.getElementById('groupOffcanvas'));
-            }
-            groupOffcanvas.show();
             $('#groupForm')[0].reset();
             $('#group_id').val('');
             $('#exampleModalLabel').text('Add Group').css('color', '#fff');
+            $('#groupOffcanvas').modal('show');
         }
 
         function closeOffcanvas() {
-            if (groupOffcanvas) {
-                groupOffcanvas.hide();
-            }
-
-            const backdrops = document.querySelectorAll('.offcanvas-backdrop');
-            backdrops.forEach(backdrop => {
-                backdrop.remove();
-            });
             $('#groupForm')[0].reset();
+            $('#groupOffcanvas').modal('hide');
         }
 
-
-
-        {{--  function insertGroupCode(ele) {
-            let groupName = $(ele).val();
-            let actionType = 'groupCodeGenerate'
-
-            $.ajax({
-                url: "{{ route('masters') }}",
-                type: 'post',
-                data: {
-                    groupName: groupName,
-                    actionType: actionType
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                dataType: 'json',
-                success: function(res) {
-                    if (res.status === true) {
-                        console.log(res.data);
-                        $('#groupCode').val(res.data);
-                    } else {
-                        // Clear previous errors
-                        $('.validation-error').remove();
-                        $('.is-invalid').removeClass('is-invalid');
-
-                        // Show new errors
-                        $.each(res.errors, function(field, error) {
-                            let input = $('[name="' + field + '"]');
-                            input.addClass('is-invalid');
-
-                            if (input.next('.validation-error').length === 0) {
-                                input.after('<p class="text-danger validation-error">' + error[0] +
-                                    '</p>');
-                            }
-                        });
-
-
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Validation Failed',
-                            text: 'Group Already Exists.',
-                            confirmButtonText: 'OK'
-                        });
-                    }
-                },
-                error: function(xhr, status, error) {
-                    console.error("AJAX Error: ", xhr.responseText);
-                }
-            });
-        }  --}}
 
         function editGroup(id) {
             let actionType = "editGroup";
 
             $.ajax({
-                url: "{{ route('masters') }}",
+                url: "{{ route('groups') }}",
                 type: 'post',
                 data: {
                     id: id,
@@ -279,10 +262,10 @@
 
                         if (data) {
                             $('#group_id').val(data.id);
-                            $('#groupType').val(data.group_type);
-                            $('#groupname').val(data.group_name);
+                            $('#group_type').val(data.group_type);
+                            $('#group_name').val(data.group_name);
                             $('#groupCode').val(data.group_code);
-                            $('#nature').val(data.group_nature);
+                            $('#group_nature').val(data.group_group_nature);
                             $('#groupStatus').val(data.status);
                             $('#exampleModalLabel').text('Edit Group').css('color', '#fff');
 
@@ -293,10 +276,10 @@
                             groupOffcanvas.show();
                         } else {
                             $('#group_id').val('');
-                            $('#groupType').val('');
-                            $('#groupname').val('');
+                            $('#group_type').val('');
+                            $('#group_name').val('');
                             $('#groupCode').val('');
-                            $('#nature').val('');
+                            $('#group_nature').val('');
                             $('#groupStatus').val('');
 
                             if (groupOffcanvas) {
@@ -341,7 +324,7 @@
                 if (result.isConfirmed) {
                     let actionType = 'deleteGroup';
                     $.ajax({
-                        url: "{{ route('masters') }}",
+                        url: "{{ route('groups') }}",
                         type: 'post',
                         data: {
                             id: id,
@@ -397,37 +380,34 @@
         }
 
 
-
-
-
         $(document).ready(function() {
-            $('#groupForm').validate({
+             $('#groupForm').validate({
                 rules: {
-                    groupname: {
+                    group_name: {
                         required: true
                     },
-                    groupType: {
+                    group_type: {
                         required: true
                     },
                     groupStatus: {
                         required: true
                     },
-                    nature: {
+                    group_nature: {
                         required: true
                     }
                 },
                 messages: {
-                    groupname: {
+                    group_name: {
                         required: "Enter Group Name"
                     },
-                    groupType: {
+                    group_type: {
                         required: "Select Group Type"
                     },
                     groupStatus: {
                         required: "Select Group Status"
                     },
-                    nature: {
-                        required: "Select Nature Dr or Cr"
+                    group_nature: {
+                        required: "Select group_nature Dr or Cr"
                     }
                 },
                 errorElement: 'p',
@@ -438,64 +418,37 @@
                     } else {
                         error.insertAfter(element);
                     }
-                }
-            });
-
-            $(document).on('submit', '#groupForm', function(e) {
-                e.preventDefault();
-                if ($(this).valid()) {
-                    let form = new FormData(this);
-                    let group_id = $('#group_id').val();
-                    let actionType = group_id ? 'groupUpdate' : 'groupInsert';
-                    form.append('actionType', actionType);
-
-                    $.ajax({
-                        url: "{{ route('masters') }}",
-                        type: 'POST',
-                        data: form,
-                        processData: false,
-                        contentType: false,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        beforeSend: function() {
-                            $('#groupForm').find('button[type="submit"]')
-                                .html('Loading...')
-                                .attr('disabled', true)
-                                .addClass('btn-secondary');
-
-                            Swal.fire({
-                                title: 'Please wait...',
-                                text: 'Processing request...',
-                                allowOutsideClick: false,
-                                showConfirmButton: false,
-                                didOpen: () => {
-                                    Swal.showLoading();
-                                }
-                            });
-
-                            $('.validation-error').remove();
-                            $('input, select').removeClass('is-invalid');
-                        },
+                },
+                submitHandler: function() {
+                    var actionType = $('group_id').val() ? "groupUpdate" : "groupInsert";
+                    $('#groupForm').append(
+                        '<input type="hidden" name="actionType" value="">');
+                    $('input[name="actionType"]').val(actionType);
+                    var form = $('#groupForm');
+                    form.ajaxSubmit({
                         dataType: 'json',
+                        beforeSubmit: function() {
+                            form.find('button[type="submit"]').html('Please wait...').attr(
+                                'disabled', true).addClass('btn-secondary');
+                        },
+                        complete: function() {
+                            form.find('button[type="submit"]').html('Add FY').attr(
+                                'disabled', false).removeClass('btn-secondary');
+                        },
                         success: function(res) {
-                            Swal.close();
-                            if (res.status === true) {
-                                $('#groupForm').find('button[type="submit"]').html('Submit')
-                                    .attr(
-                                        'disabled', false).removeClass('btn-secondary');
-
+                            if (res.statuscode == "0x200" || res.status == "Success") {
+                                form[0].reset();
                                 Swal.fire({
                                     icon: 'success',
                                     title: 'Success',
-                                    text: res.messages,
+                                    text: res.message,
                                     timer: 1000,
-                                    showConfirmButton: false,
-                                    timerProgressBar: true
+                                    showConfirmButton: false
                                 }).then(() => {
                                     closeOffcanvas();
                                     $('#datatable').dataTable().api().ajax.reload();
                                 });
+
                             } else {
                                 $(res.errors, function(field, error) {
                                     let input = $('name="' + field + '"');
@@ -507,22 +460,14 @@
                                             error[0] + '</p>');
                                     }
                                 });
-
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: res.messages || 'Validation Failed',
-                                    text: 'Please fix the highlighted errors.',
-                                    confirmButtonText: 'OK'
-                                });
                             }
                         },
-                        error: function(xhr) {
+                        error: function(xhr, status, error) {
                             Swal.fire({
-                                icon: 'error',
-                                title: 'Server Error',
-                                text:  xhr.responseJSON?.messages || 'Something went wrong. Please try again.'
+                                title: "Technical Error",
+                                text: xhr.responseJSON?.message || "Unable to process your request. Please try again later.",
+                                icon: "error"
                             });
-                            console.error(xhr.responseText);
                         }
                     });
                 }

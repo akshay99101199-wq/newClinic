@@ -3,17 +3,23 @@
 namespace App\Http\Controllers\Admin\Master;
 
 use App\DTOs\FinancialYearDTO;
+use App\DTOs\GroupMasterDTO;
 use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Master\FinancialYearRequest;
-use App\Services\FinancialYearService;
-use Illuminate\Support\Facades\Log;
+use App\Http\Requests\Master\GroupMasterRequest;
 // use Illuminate\Http\Request;
+use App\Services\FinancialYearService;
+use App\Services\GroupService;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class MastersController extends Controller
 {
-    public function __construct(protected FinancialYearService $service){}
+    public function __construct(
+        protected FinancialYearService $service,
+        protected GroupService $groupService
+    ){}
 
     public function financialYearMasters(FinancialYearRequest $post){
         $actionType = $post->actionType;
@@ -22,7 +28,6 @@ class MastersController extends Controller
                 try{
                     $dto = FinancialYearDTO::fromArray($post->validated());
                     $finacialYear = $this->service->saveFinancialYear($dto);
-                    dd($finacialYear);
                     if($finacialYear){
                         $message = $dto->id? 'Financial Year Updated Successfully!': 'Financial Year Created Successfully!';
                         return ResponseHelper::success($message);
@@ -55,6 +60,48 @@ class MastersController extends Controller
                     return ResponseHelper::failed('Unable to update Financial Year status.');
                 }
             break;
+        }
+    }
+
+    public function groupMasters(GroupMasterRequest $post){
+        $actionType = $post->actionType;
+        switch($actionType){
+            case 'groupInsert' :
+                try{
+                    $data = $post->validated();
+                    Log::info('Group Request Debug', [
+                        'all_data' => $post->all(),
+                        'validated_data' => $data,
+                    ]);
+
+                    $dto = GroupMasterDTO::fromArray($post->validated());
+
+                    $group = $this->groupService->save($dto);
+                    if($group){
+                        $message = $dto->id? 'Group Updated Successfully!': 'Group Created Successfully!';
+                        return ResponseHelper::success($message);
+                    }else{
+                        return ResponseHelper::failed('Some Thing Went Wrong');
+                    }
+                }catch(Throwable $e){
+                    Log::error('Group operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
+
+                break;
+
+            case 'editGroup' :
+                
+
+                break;
+
+            case 'groupUpdate':
+               
+                break;
+
+            case 'deleteGroup':
+               
+                break;
         }
     }
 }
