@@ -17,12 +17,12 @@ class GroupMasterDTO
     public static function fromArray(array $data): self
     {
         return new self(
-            id: isset($data['group_id']) ? (int) $data['group_id'] : null,
+            id: isset($data['id']) ? (int) $data['id'] : null,
             group_type: $data['group_type'],
             group_name: $data['group_name'],
             group_code: $data['group_code'] ?? '',
             group_nature: $data['group_nature'],
-            status: $data['status'] ?? '1',
+            status: $data['groupStatus'] ?? '1',
             can_change: $data['can_change'] ?? 'Yes',
         );
     }

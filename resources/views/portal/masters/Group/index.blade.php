@@ -62,12 +62,12 @@
                             {{ csrf_field() }}
                             <div class="modal-body">
                                 <div class="row">
-                                    <input type="hidden" id="group_id" name="group_id">
+                                    <input type="hidden" id="id" name="id">
                                     <div class="col-lg-6">
 
                                         <label class="form-label">Type<span class="text-danger">
                                                 *</span></label>
-                                        <select class="select" id="group_type" name="group_type">
+                                        <select class="form-select" id="group_type" name="group_type">
                                             <option value="Select" selected>Select Type</option>
                                             <option value="Asset">Asset</option>
                                             <option value="Liability">Liability</option>
@@ -95,8 +95,8 @@
                                     </div>  --}}
                                     <div class="col-lg-6">
                                         <label class="form-label">Dr/Cr</label>
-                                        <select class="select" id="group_nature" name="group_nature">
-                                            <option value="Select" selected>Select Nature</option>
+                                        <select class="form-select" id="group_nature" name="group_nature">
+                                            <option value="" selected>Select Nature</option>
                                             <option value="Dr">Dr</option>
                                             <option value="Cr">Cr</option>
                                          </select>
@@ -105,7 +105,7 @@
                                     </div>
                                     <div class="col-lg-6">
                                         <label class="form-label">Status</label>
-                                        <select class="select" id="groupStatus" name="groupStatus">
+                                        <select class="form-select" id="groupStatus" name="groupStatus">
                                             <option value="Select" selected>Select Status</option>
                                             <option value="1">Active</option>
                                             <option value="0">Inactive</option>
@@ -130,11 +130,11 @@
 @push('script')
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#group_nature','#group_type','#groupStatus').on('change', function () {
+            {{--  $('#group_nature, #group_type, #groupStatus').on('change', function () {
                 if ($(this).val() === 'Select') {
-                    $(this).val('');
+                    $(this).val('').trigger('change.select2');
                 }
-            });
+            });  --}}
 
             var url = "{{ url('admin/master/fetch') }}/GroupMaster/0";
             var options = [{
@@ -171,7 +171,12 @@
                             <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
                                 onclick="editGroup(${full.id})">
-                                    <i class="ti ti-edit"></i>
+                                    <i class="ti ti-edit text-info"></i>
+                                </a>
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="deleteGroup(${full.id})">
+                                    <i class="ti ti-trash text-danger"></i>
                                 </a>
 							</div>`;
                          }
@@ -216,8 +221,8 @@
 
         function addGroup() {
             $('#groupForm')[0].reset();
-            $('#group_id').val('');
-            $('#exampleModalLabel').text('Add Group').css('color', '#fff');
+            $('#id').val('');
+            $('#page-title').text('Add Group').css('color', '#fff');
             $('#groupOffcanvas').modal('show');
         }
 
@@ -226,20 +231,14 @@
             $('#groupOffcanvas').modal('hide');
         }
 
-
         function editGroup(id) {
             let actionType = "editGroup";
 
             $.ajax({
                 url: "{{ route('groups') }}",
                 type: 'post',
-                data: {
-                    id: id,
-                    actionType: actionType
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                data: {id: id,actionType: actionType},
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 beforeSend: function() {
                     Swal.fire({
                         title: 'Please wait...',
@@ -257,44 +256,32 @@
                 dataType: 'json',
                 success: function(res) {
                     Swal.close();
-                    if (res.status === true) {
+                    if (res.statuscode == "0x200" || res.status == "Success") {
                         let data = res.data;
-
                         if (data) {
-                            $('#group_id').val(data.id);
-                            $('#group_type').val(data.group_type);
+                            $('#id').val(data.id);
                             $('#group_name').val(data.group_name);
-                            $('#groupCode').val(data.group_code);
-                            $('#group_nature').val(data.group_group_nature);
+                            $('#group_type').val(data.group_type);
+                            $('#group_nature').val(data.group_nature);
                             $('#groupStatus').val(data.status);
-                            $('#exampleModalLabel').text('Edit Group').css('color', '#fff');
-
-                            if (!groupOffcanvas) {
-                                groupOffcanvas = new bootstrap.Offcanvas(document.getElementById(
-                                    'groupOffcanvas'));
-                            }
-                            groupOffcanvas.show();
+                            $('#page-title').text('Edit Group').css('color', '#fff');
+                            $('#group_type, #group_nature, #groupStatus').trigger('change');
+                            $('#groupOffcanvas').modal('show');
                         } else {
-                            $('#group_id').val('');
+                            $('#id').val('');
                             $('#group_type').val('');
                             $('#group_name').val('');
-                            $('#groupCode').val('');
                             $('#group_nature').val('');
                             $('#groupStatus').val('');
-
-                            if (groupOffcanvas) {
-                                groupOffcanvas.hide();
-                            }
+                            $('#groupOffcanvas').modal('hide');
                         }
                     } else {
                         Swal.close();
                         $.each(res.errors, function(field, error) {
                             let input = $('name="' + field + '');
                             input.addClass('validation-error');
-
                             if (input.next('.validation-error').length === 0) {
-                                input.after('<p class="validation-error text-danger">' + error[0] +
-                                    '</p>');
+                                input.after('<p class="validation-error text-danger">' + error[0] +'</p>');
                             }
                         });
                     }
@@ -335,11 +322,11 @@
                         },
                         dataType: 'json',
                         success: function(res) {
-                            if (res.status === true) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
                                 Swal.fire({
                                     icon: 'success',
                                     title: 'Deleted',
-                                    text: res.messages,
+                                    text: res.message,
                                     timer: 1000,
                                     showConfirmButton: false
                                 }).then(() => {
@@ -370,7 +357,7 @@
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Server Error',
-                                text: xhr.responseJSON?.messages || 'Something went wrong. Please try again.'
+                                text: xhr.responseJSON?.message || 'Something went wrong. Please try again.'
                             });
                             console.error(xhr.responseText);
                         }
@@ -420,7 +407,7 @@
                     }
                 },
                 submitHandler: function() {
-                    var actionType = $('group_id').val() ? "groupUpdate" : "groupInsert";
+                    var actionType = "groupInsert";
                     $('#groupForm').append(
                         '<input type="hidden" name="actionType" value="">');
                     $('input[name="actionType"]').val(actionType);

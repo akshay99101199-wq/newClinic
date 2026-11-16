@@ -75,7 +75,6 @@ class MastersController extends Controller
                     ]);
 
                     $dto = GroupMasterDTO::fromArray($post->validated());
-
                     $group = $this->groupService->save($dto);
                     if($group){
                         $message = $dto->id? 'Group Updated Successfully!': 'Group Created Successfully!';
@@ -91,16 +90,25 @@ class MastersController extends Controller
                 break;
 
             case 'editGroup' :
-                
+                try{
+                    $validated = $post->validated();
+                    $result = $this->groupService->editGroupMaster($validated['id']);
+                    return ResponseHelper::success('Group Year Fatched Successfully!',$result);
+                }catch(Throwable $e){
+                    Log::error('Group Year operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
 
                 break;
-
-            case 'groupUpdate':
-               
-                break;
-
             case 'deleteGroup':
-               
+                try{
+                    $validated = $post->validated();
+                    $result = $this->groupService->deleteGroupMaster($validated['id']);
+                    return ResponseHelper::success('Group Deleted Successfully!',$result);
+                }catch(Throwable $e){
+                    Log::error('Group operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
                 break;
         }
     }
