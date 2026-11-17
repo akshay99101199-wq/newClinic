@@ -153,6 +153,13 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
             break;
+            case "LedgerMaster":
+                $post['table']      = '\App\Models\LedgerMaster';
+                $post['searchdata'] = ['ledger_name'];
+                $post['select']     = ['id','ledger_name','opening_amount','ledger_type','can_change','status'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+            break;
             default:
                 break;
         }
@@ -231,6 +238,8 @@ class CommonController extends Controller
         if (
             $post->type != 'roles' &&
             $post->type != 'permissions' &&
+            $post->type != 'LedgerMaster' &&
+
 
             // $post->type != 'tso' &&
             // ! in_array($post->type, ['whitelable', 'md', 'distributor', 'retailer', 'nsm', 'zsm', 'shm', 'tso', 'asm', 'tsm', 'customer', 'apiuser', 'other', 'employee', 'tr']) &&

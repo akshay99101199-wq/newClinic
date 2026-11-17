@@ -51,7 +51,7 @@
                     <div class="content">
                         <div class="modal-header">
                             <div class="page-title">
-                                <h4 id="page-title">Add Financial Year</h4>
+                                <h4 id="page-title">Add Group</h4>
                             </div>
                             <button type="button" class="close" onclick="closeOffcanvas()">
                                 <span aria-hidden="true">&times;</span>
@@ -419,7 +419,7 @@
                                 'disabled', true).addClass('btn-secondary');
                         },
                         complete: function() {
-                            form.find('button[type="submit"]').html('Add FY').attr(
+                            form.find('button[type="submit"]').html('Submit').attr(
                                 'disabled', false).removeClass('btn-secondary');
                         },
                         success: function(res) {
