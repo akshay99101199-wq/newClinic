@@ -82,10 +82,19 @@ class CommonController extends Controller
                 // }
                 // ____________Not Create There Ledger in Ledger Master There Ledger Creation From Scheme Master
                 $exits_group = array(
-                    'GR001','GR006','GR007','GR008','GR009','GR010',
-                    'GR0011','GR0012','GR0013','GR0014','GR0015','GR0016',
-                    'GR0017','GR0018','GR0019','GR0020','GR0021','GR0022',
-                    'GR0023','GR0024',
+                    'LR001','LR002','LR003','LR004','LR005',
+                    'LR006','LR007','LR008','LR009','LR010',
+                    'LR011','LR012','LR013','LR014','LR015',
+                    'LR016','LR017','LR018','LR019','LR020',
+                    'LR021','LR022','LR023','LR024','LR025',
+                    'LR026','LR027','LR028','LR029','LR030',
+                    'LR031','LR032','LR033','LR034','LR035',
+                    'LR036','LR037','LR038','LR039','LR040',
+                    'LR041','LR042','LR043','LR044','LR045',
+                    'LR046','LR047','LR048','LR049','LR050',
+                    'LR051','LR052','LR053','LR054','LR055',
+                    'LR056','LR057','LR058','LR059','LR060',
+                    'LR061','LR062','LR063','LR064','LR065',
                 );
 
                 $groups = GroupMaster::where('status', '1')
@@ -94,7 +103,7 @@ class CommonController extends Controller
                     ->get();
 
                 $data['groups'] = $groups;
-                // Ledger Code Generate
+                
                 $lastNumber = LedgerMaster::withTrashed()
                     ->selectRaw("MAX(CAST(SUBSTRING(ledger_code, 3) AS UNSIGNED)) as max_no")
                     ->value('max_no');
@@ -239,9 +248,8 @@ class CommonController extends Controller
             $post->type != 'roles' &&
             $post->type != 'permissions' &&
             $post->type != 'LedgerMaster' &&
-
-
-            // $post->type != 'tso' &&
+            $post->type != 'company' &&
+            $post->type != 'departmentStatement' &&
             // ! in_array($post->type, ['whitelable', 'md', 'distributor', 'retailer', 'nsm', 'zsm', 'shm', 'tso', 'asm', 'tsm', 'customer', 'apiuser', 'other', 'employee', 'tr']) &&
             $post->where != 1
         ) {
@@ -257,15 +265,15 @@ class CommonController extends Controller
         }
 
         switch ($post->type) {
-            case 'company':
-                $data->select(['id','company_name','email_id','created_at','status']);
-            break;
-            case 'roles':
-                $data->select(['id','name','slug']);
-            break;
-            case 'departmentStatement':
-                $data->select(['id','department','description','status']);
-            break;
+            // case 'company':
+            //     $data->select(['id','company_name','email_id','created_at','status']);
+            // break;
+            // case 'roles':
+            //     $data->select(['id','name','slug']);
+            // break;
+            // case 'departmentStatement':
+            //     $data->select(['id','department','description','status']);
+            // break;
             case 'emloyees':
                 $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
             break;

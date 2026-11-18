@@ -296,12 +296,12 @@
                 dataType: 'json',
                 success: function(res) {
                     Swal.close();
-                    if (res.status === true) {
+                    if (res.statuscode == "0x200" || res.status == "Success") {
                         let data = res.data;
 
                         if (data) {
                             $('#id').val(data.id);
-                            $('#Ledger_code').val(data.Ledger_code);
+                            $('#group_code').val(data.group_code);
                             $('#ledger_name').val(data.ledger_name);
                             $('#ledger_code').val(data.ledger_code);
                             $('#openingAmount').val(data.opening_amount);
@@ -414,7 +414,104 @@
         }
 
         $(document).ready(function() {
-            $('#ledgerFrom').validate({
+             $('#ledgerFrom').validate({
+                rules: {
+                    Ledger_code: {
+                        required: true
+                    },
+                    ledger_name: {
+                        required: true
+                    },
+                    openingAmount: {
+                        required: true,
+                        digits: true
+                    },
+                    legderStatus: {
+                        required: true
+                    }
+                },
+                messages: {
+                    Ledger_code: {
+                        required: 'Select Ledger Name'
+                    },
+                    ledger_name: {
+                        required: 'Enter Ledger Name'
+                    },
+                    openingAmount: {
+                        required: 'Enter Opening Amount',
+                        digits: 'Opening Amount Should Be Entered in Numeric Values'
+                    },
+                    legderStatus: {
+                        required: 'Select Ledger Status'
+                    }
+                },
+                errorElement: 'p',
+                errorPlacement: function(error, element) {
+                    error.addClass("text-danger validation-error");
+                    if (element.closest('.input-group').length) {
+                        error.insertAfter(element.closest('.input-group'));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                },
+                submitHandler: function() {
+                    var actionType = "ledgerInsert";
+                    $('#ledgerFrom').append(
+                        '<input type="hidden" name="actionType" value="">');
+                    $('input[name="actionType"]').val(actionType);
+                    var form = $('#ledgerFrom');
+                    form.ajaxSubmit({
+                        dataType: 'json',
+                        beforeSubmit: function() {
+                            form.find('button[type="submit"]').html('Please wait...').attr(
+                                'disabled', true).addClass('btn-secondary');
+                        },
+                        complete: function() {
+                            form.find('button[type="submit"]').html('Submit').attr(
+                                'disabled', false).removeClass('btn-secondary');
+                        },
+                        success: function(res) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
+                                form[0].reset();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: res.message,
+                                    timer: 1000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    closeOffcanvas();
+                                    $('#datatable').dataTable().api().ajax.reload();
+                                });
+
+                            } else {
+                                $(res.errors, function(field, error) {
+                                    let input = $('name="' + field + '"');
+                                    input.addClass('.is-invalid');
+
+                                    if (input.next('validation-error').length === 0) {
+                                        input.after(
+                                            '<p class="text-danger validation-error">' +
+                                            error[0] + '</p>');
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                title: "Technical Error",
+                                text: xhr.responseJSON?.message || "Unable to process your request. Please try again later.",
+                                icon: "error"
+                            });
+                        }
+                    });
+                }
+            });
+
+
+
+
+            {{--  $('#ledgerFrom').validate({
                 rules: {
                     Ledger_code: {
                         required: true
@@ -537,7 +634,7 @@
                         }
                     });
                 }
-            });
+            });  --}}
         });
     </script>
 @endpush

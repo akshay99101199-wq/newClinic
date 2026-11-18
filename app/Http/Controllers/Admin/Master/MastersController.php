@@ -4,13 +4,16 @@ namespace App\Http\Controllers\Admin\Master;
 
 use App\DTOs\FinancialYearDTO;
 use App\DTOs\GroupMasterDTO;
+use App\DTOs\LedgerMasterDTO;
 use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Master\FinancialYearRequest;
 use App\Http\Requests\Master\GroupMasterRequest;
+use App\Http\Requests\Master\LedgerRequest;
 // use Illuminate\Http\Request;
 use App\Services\FinancialYearService;
 use App\Services\GroupService;
+use App\Services\LedgerMasterService;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -18,7 +21,8 @@ class MastersController extends Controller
 {
     public function __construct(
         protected FinancialYearService $service,
-        protected GroupService $groupService
+        protected GroupService $groupService,
+        protected LedgerMasterService $legderservice
     ){}
 
     public function financialYearMasters(FinancialYearRequest $post){
@@ -110,6 +114,55 @@ class MastersController extends Controller
                     return ResponseHelper::failed('Unable to process your request.');
                 }
                 break;
+        }
+    }
+
+    public function ledgerMasters(LedgerRequest $post){
+        $actionType = $post->actionType;
+        switch($actionType){
+            case 'ledgerInsert' :
+                try{
+                    $data = $post->validated();
+                    Log::info('Ledger Request Debug', [
+                        'all_data' => $post->all(),
+                        'validated_data' => $data,
+                    ]);
+
+                    $dto = LedgerMasterDTO::fromArray($post->validated());
+                    $ledger = $this->legderservice->save($dto);
+                    if($ledger){
+                        $message = $dto->id? 'Ledger Updated Successfully!': 'Ledger Created Successfully!';
+                        return ResponseHelper::success($message);
+                    }else{
+                        return ResponseHelper::failed('Some Thing Went Wrong');
+                    }
+                }catch(Throwable $e){
+                    Log::error('Ledger operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
+
+                break;
+            case 'editLegders' :
+                try{
+                    $validated = $post->validated();
+                    $result = $this->legderservice->editLegders($validated['id']);
+                    return ResponseHelper::success('Ledger Year Fatched Successfully!',$result);
+                }catch(Throwable $e){
+                    Log::error('Ledger Year operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
+
+                break;
+            // case 'deleteLedgers':
+            //     try{
+            //         $validated = $post->validated();
+            //         $result = $this->legderservice->deleteLedgers($validated['id']);
+            //         return ResponseHelper::success('LEdger Deleted Successfully!',$result);
+            //     }catch(Throwable $e){
+            //         Log::error('LEdger operation failed', ['error' => $e->getMessage(),]);
+            //         return ResponseHelper::failed('Unable to process your request.');
+            //     }
+            //     break;
         }
     }
 }
