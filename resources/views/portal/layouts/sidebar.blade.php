@@ -143,7 +143,7 @@
                             </a>
 
                             <ul
-                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger']) ? 'display: block;' : '' }}">
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger','taxmaster']) ? 'display: block;' : '' }}">
                                 <li>
                                     <a href="{{ route('pages', ['type' => 'financialYear']) }}"
                                         class="{{ request()->routeIs('pages') && request('type') == 'financialYear' ? 'active' : '' }}">
@@ -163,6 +163,49 @@
                                         Ledgers
                                     </a>
                                 </li>
+                                {{--  <li>
+                                    <a href="{{ route('pages', ['type' => 'taxmaster']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'taxmaster' ? 'active' : '' }}">
+                                        Gst Master
+                                    </a>
+                                </li>  --}}
+
+                                
+                            </ul>
+                        </li>
+
+                        <li
+                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'active subdrop' : '' }}">
+
+                            <a href="javascript:void(0);"
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'subdrop' : '' }}">
+
+                                <i class="ti ti-user-edit fs-16 me-2"></i>
+                                <span>Medical</span>
+                                <span class="menu-arrow"></span>
+                            </a>
+
+                            <ul
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['opddashboard', 'opdappointment', 'opdbillings']) ? 'display: block;' : '' }}">
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'opddashboard']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'opddashboard' ? 'active' : '' }}">
+                                        OPD Dashboard
+                                    </a>
+                                </li>
+                                {{--  <li>
+                                    <a href="{{ route('pages', ['type' => 'opdappointment']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'opdappointment' ? 'active' : '' }}">
+                                        Appointment
+                                    </a>
+                                </li>  --}}
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'opdbillings']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'opdbillings' ? 'active' : '' }}">
+                                        Bilings
+                                    </a>
+                                </li>
+
                             </ul>
                         </li>
 

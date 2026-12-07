@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('emp_code');
             $table->string('name');
             $table->string('last_name')->nullable();
+            $table->string('father_name')->nullable();
             $table->date('date_of_birth')->nullable();
             $table->string('branchId')->nullable();
             $table->date('joining_date')->nullable();
@@ -24,6 +25,7 @@ return new class extends Migration
             $table->string('about')->nullable();
             $table->string('country')->nullable();
             $table->string('eng_first')->nullable();
+            $table->string('relation')->nullable();
             $table->string('relation_first')->nullable();
             $table->string('relation_first_name')->nullable();
             $table->string('emg_scnd_number')->nullable();
@@ -31,7 +33,7 @@ return new class extends Migration
             $table->string('emg_scnd_name')->nullable();
             $table->string('branch')->nullable();
             $table->string('mobile');
-            $table->string('email')->unique();
+            $table->string('email')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->bigInteger('role_id');

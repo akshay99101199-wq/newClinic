@@ -15,5 +15,9 @@ class EmployeeService
     public function employeeUpdateOrCreate($post){
         return $this->interface->employeeUpdateOrCreate($post);
     }
+
+    public function editEmployee($post){
+        return $this->interface->editEmployee($post);
+    }
 }
 

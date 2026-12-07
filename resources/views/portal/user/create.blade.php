@@ -24,7 +24,7 @@
                             class="me-2"></i>Back to List</a>
                 </div>
             </div>
-            <form action="{{ route('employeeUpdateOrCreate') }}" id="employeeForm" method="Post"
+            <form action="{{ route('employee') }}" id="employeeForm" method="Post"
                 enctype="multipart/form-data">
                 {{ csrf_field() }}
                 <div class="accordions-items-seperate" id="accordionExample">
@@ -84,8 +84,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Relation<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select name="relation" id="relation" class="select">
-                                                    <option value="Select" selected>Select Relation</option>
+                                                <select name="relation" id="relation" class="form-select">
+                                                    <option value="" selected>Select Relation</option>
                                                     <option value="father">Father</option>
                                                     <option value="mother">Mother</option>
                                                     <option value="husband">Husband</option>
@@ -137,8 +137,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Gender<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select class="select" name="gender" id="gender">
-                                                    <option value="Select" selected>Select Gender</option>
+                                                <select class="form-select" name="gender" id="gender">
+                                                    <option value="" selected>Select Gender</option>
                                                     <option value="Male">Male</option>
                                                     <option value="Female">Female</option>
                                                     <option value="Other">Other</option>
@@ -149,8 +149,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Branch<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select class="select" name="branchId" id="branchId">
-                                                    <option value="Select" selected>Select Branch</option>
+                                                <select class="form-select" name="branchId" id="branchId">
+                                                    <option value="" selected>Select Branch</option>
                                                     @if(!empty($branches))
                                                         @foreach ($branches as $branch)
                                                             <option value="{{ $branch->id }}">{{ $branch->company_name }}</option>
@@ -178,7 +178,7 @@
                                                         data-bs-target="#add_customer"><span><i data-feather="plus-circle"
                                                                 class="plus-down-add"></i>Add new</span></a>
                                                 </div>
-                                                <select class="select">
+                                                <select class="form-select">
                                                     <option>Select</option>
                                                     <option>Regular</option>
                                                 </select>
@@ -188,9 +188,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Department<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select class="select" name="department" id="department">
-                                                    <option value="" selected>Select</option>
-                                                    <option value="Select" selected>Select Department</option>
+                                                <select class="form-select" name="department" id="department">
+                                                    <option value="" selected>Select Department</option>
                                                     @if(!empty($departments))
                                                         @foreach ($departments as $depart)
                                                             <option value="{{ $depart->id }}">{{ $depart->department }}</option>
@@ -204,8 +203,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Designation<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select class="select" name="designation" id="designation">
-                                                    <option value="Select" selected>Select Designation</option>
+                                                <select class="form-select" name="designation" id="designation">
+                                                    <option value="" selected>Select Designation</option>
                                                     @if(!empty($roles))
                                                         @foreach ($roles as $role)
                                                             <option value="{{ $role->id }}">{{ $role->name }}</option>
@@ -218,8 +217,8 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Blood Group<span
                                                         class="text-danger ms-1">*</span></label>
-                                                <select class="select" name="blood_group" id="blood_group">
-                                                    <option value="Select" selected>Select Blood Group</option>
+                                                <select class="form-select" name="blood_group" id="blood_group">
+                                                    <option value="" selected>Select Blood Group</option>
                                                     <option value="A+">A+</option>
                                                     <option value="A-">A-</option>
                                                     <option value="B+">B+</option>
@@ -286,8 +285,8 @@
                                         <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Country</label>
-                                                <select class="select" name="country" id="country">
-                                                    <option value="Select" selected>Select Country</option>
+                                                <select class="form-select" name="country" id="country">
+                                                    <option value="" selected>Select Country</option>
                                                     @if(!empty($countries))
                                                         @foreach ($countries as $row)
                                                             <option value="{{ $row->id }}">{{ $row->name }}</option>
@@ -299,8 +298,8 @@
                                         {{--  <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">State</label>
-                                                <select class="select" name="state" id="state">
-                                                    <option value="Select" selected>Select State</option>
+                                                <select class="form-select" name="state" id="state">
+                                                    <option value="" selected>Select State</option>
                                                     @if(!empty($states))
                                                         @foreach ($states as $row)
                                                             <option value="{{ $row->id }}">{{ $row->name }}</option>
@@ -312,8 +311,8 @@
                                         {{--  <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">City</label>
-                                                <select class="select" name="city" id="city">
-                                                    <option value="Select" selected>Select City</option>
+                                                <select class="form-select" name="city" id="city">
+                                                    <option value="" selected>Select City</option>
                                                     @if(!empty($cities))
                                                         @foreach ($cities as $row)
                                                             <option value="{{ $row->id }}">{{ $row->name }}</option>
@@ -504,15 +503,7 @@
             window.location.reload();
         }
         $(document).ready(function() {
-            $('#relation',
-                '#gender','#branchId','#department',
-                '#designation','#blood_group','#country',
-                '#state','#city')
-            .on('change', function () {
-                if ($(this).val() === 'Select') {
-                    $(this).val('');
-                }
-            });
+
 
             $(document).on('change', '#image-sign', function() {
                 const file = this.files[0];

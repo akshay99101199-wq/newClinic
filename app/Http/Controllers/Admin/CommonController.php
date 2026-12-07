@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CommonController extends Controller
 {
-    public function viewPages($type)
+    public function viewPages($type,$id=null    )
     {
         switch ($type) {
             case 'company':
@@ -56,6 +56,35 @@ class CommonController extends Controller
                 // dd($data);
                 return view('portal.user.create',$data);
                 break;
+                case 'editEmployee':
+                    if (!$id) {
+                        abort(404, 'Employee ID is required');
+                    }
+
+                    $employee = User::where('id', $id)->where('role_id', '!=', 1)->first();
+                    if (!$employee) {
+                        abort(404, 'Employee not found');
+                    }
+
+                    $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
+                    $data['countries'] = Country::orderBy('id', 'ASC')->get();
+                    $data['states'] = State::orderBy('id', 'ASC')->get();
+                    $data['cities'] = City::orderBy('id', 'ASC')->get();
+                    $data['roles'] = Role::where('id', '!=', 1)->get();
+                    $data['departments'] = Department::orderBy('id', 'ASC')->get();
+                    $data['users'] = User::with('clinic')->where('role_id', '!=', 1)->orderBy('id', 'DESC')->get();
+                    $data['data'] = $employee;
+                    return view('portal.user.edituser', $data);
+                    break;
+            case 'opddashboard':
+                    return view('portal.opd.index');
+                break;
+            case 'opdappointment':
+                $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
+                $data['users'] = User::with('clinic')->where('role_id', '!=', "2")->orderBy('id', 'DESC')->get();
+                return view('portal.opd.appointment',$data);
+            break;
+                    
             case 'financialYear':
                 // if (! auth()->user()->hasPermission('FinacialYear', 'read')) {
                 //     abort(403);
@@ -103,13 +132,13 @@ class CommonController extends Controller
                     ->get();
 
                 $data['groups'] = $groups;
-                
-                $lastNumber = LedgerMaster::withTrashed()
-                    ->selectRaw("MAX(CAST(SUBSTRING(ledger_code, 3) AS UNSIGNED)) as max_no")
-                    ->value('max_no');
 
-                $nextNumber = ($lastNumber ?? 0) + 1;
-                $data['ledgerCode'] = 'LR' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+                // $lastNumber = LedgerMaster::withTrashed()
+                //     ->selectRaw("MAX(CAST(SUBSTRING(ledger_code, 3) AS UNSIGNED)) as max_no")
+                //     ->value('max_no');
+
+                // $nextNumber = ($lastNumber ?? 0) + 1;
+                // $data['ledgerCode'] = 'LR' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
                 return view('portal.masters.Ledger.index', $data);
             break;
         }
@@ -144,7 +173,7 @@ class CommonController extends Controller
             case 'emloyees':
                 $post['table']      = '\App\Models\User';
                 $post['searchdata'] = ['name'];
-                $post['select']     = ['emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc',];
+                $post['select']     = ['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc',];
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
                 break;
@@ -275,7 +304,7 @@ class CommonController extends Controller
             //     $data->select(['id','department','description','status']);
             // break;
             case 'emloyees':
-                $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc']);
+                $data->select(['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc'])->whereNot('role_id','2');
             break;
             case 'FinancialYearMaster':
                 $data->select('id','fy_name','start_date','end_date','audit_performed','status','created_at');

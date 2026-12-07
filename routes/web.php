@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CommonController;
+use App\Http\Controllers\Admin\Customer\OpdAppointmentController;
 use App\Http\Controllers\Admin\HRM\CompanyController;
 use App\Http\Controllers\Admin\HRM\DepartmentController;
 use App\Http\Controllers\Admin\HRM\EmployeeController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Admin\HRM\RoleController;
 use App\Http\Controllers\Admin\Master\MastersController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+
 
 
 Route::get('login',[UserController::class,'index'])->name('login');
@@ -23,7 +25,8 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::get('profile',[UserController::class,'userProfile'])->name('profile');
     Route::get('logout',[UserController::class,'logout'])->name('logout');
 
-    Route::get('pages/{type}',[CommonController::class,'viewPages'])->name('pages');
+    Route::get('pages/{type}/{id?}', [CommonController::class, 'viewPages'])->name('pages');
+    // Route::get('pages/{type}/{id?}',[CommonController::class,'viewPages'])->name('pages');
     Route::post('master/fetch/{type}/{id?}/{returntype?}', [CommonController::class, 'fetchData'])->name('master');
 
     //_____Company Routes
@@ -36,12 +39,15 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::post('department',[DepartmentController::class,'departmentUpdateCreate'])->name('department');
 
     //________Employee
-    Route::post('employeeUpdateOrCreate',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employeeUpdateOrCreate');
+    Route::post('employee',[EmployeeController::class,'employeeUpdateOrCreate'])->name('employee');
 
     //________Masters
     Route::post('financialyear', [MastersController::class, 'financialYearMasters'])->name('financialyear');
     Route::post('groups', [MastersController::class, 'groupMasters'])->name('groups');
     Route::post('ledgers', [MastersController::class, 'ledgerMasters'])->name('ledgers');
+
+    //____Appointments // OPD
+    Route::post('appointments',[OpdAppointmentController::class,'opdAppointments'])->name('appointments');
 
 
 });

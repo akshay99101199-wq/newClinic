@@ -153,16 +153,16 @@ class MastersController extends Controller
                 }
 
                 break;
-            // case 'deleteLedgers':
-            //     try{
-            //         $validated = $post->validated();
-            //         $result = $this->legderservice->deleteLedgers($validated['id']);
-            //         return ResponseHelper::success('LEdger Deleted Successfully!',$result);
-            //     }catch(Throwable $e){
-            //         Log::error('LEdger operation failed', ['error' => $e->getMessage(),]);
-            //         return ResponseHelper::failed('Unable to process your request.');
-            //     }
-            //     break;
+            case 'deleteLedgers':
+                try{
+                    $validated = $post->validated();
+                    $result = $this->legderservice->deleteLedgers($validated['id']);
+                    return ResponseHelper::success('Ledger Deleted Successfully!',$result);
+                }catch(Throwable $e){
+                    Log::error('Ledger operation failed', ['error' => $e->getMessage(),]);
+                    return ResponseHelper::failed('Unable to process your request.');
+                }
+                break;
         }
     }
 }

@@ -197,7 +197,7 @@
                 {
                     "data": "id",
                     render: function(data, type, full, meta) {
-                        if(full.id == 1){
+                        if(full.id == 1 && full.id == 2){
                             return "";
                         }else{
                             return `<div class="action-icon d-inline-flex">

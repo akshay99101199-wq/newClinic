@@ -9,4 +9,5 @@ interface LedgerRepositoryInterface
 {
     public function save(LedgerMasterDTO $dto): LedgerMaster;
     public function editLegders(int $id):?LedgerMaster;
+    public function deleteLedgers(int $id):?LedgerMaster;
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Country extends Model
 {
-       protected $table = 'countries';
+    protected $table = 'countries';
     protected $primaryKey = 'id';
 
     public static function allgetCountries(){

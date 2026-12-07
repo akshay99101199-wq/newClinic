@@ -4,10 +4,19 @@ namespace App\Http\Controllers\Admin\HRM;
 
 use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Employee\EmployeeRequest;
+use App\Models\City;
+use App\Models\Company;
+use App\Models\Country;
+use App\Models\Department;
+use App\Models\Role;
+use App\Models\State;
 use App\Services\EmployeeService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use App\Models\User;
 
 class EmployeeController extends Controller
 {
@@ -17,65 +26,16 @@ class EmployeeController extends Controller
         $this->service = $service;
     }
 
-    public function employeeUpdateOrCreate(Request $post){
+    public function employeeUpdateOrCreate(EmployeeRequest $post){
         $actionType = $post->actionType;
         switch($actionType){
             case 'InsertEmployee':
-
                 try{
-
-                    $rules = [
-                        'image-sign' => 'nullable|image|max:2048',
-                        'first_name' => 'required|string',
-                        'last_name' => 'nullable|string',
-                        'email' => 'required|email|unique:users,email',
-                        'mobile' => 'required|digits:10',
-                        'relation' => "required|string",
-                        'father_name' => "required|string",
-                        // 'emp_code' => 'required|unique:users,emp_code',
-
-                        'date_of_birth' => 'required|date_format:d-m-Y',
-                        'gender' => 'required|in:Male,Female,Other',
-                        'branchId' => 'required|exists:companies,id',
-                        'joining_date' => 'required|date_format:d-m-Y',
-                        'department' => 'required|string',
-                        'designation' => 'required',
-                        'blood_group' => 'required|string',
-
-                        'about' => 'nullable|string',
-                        'address' => 'required|string',
-                        'country' => 'required',
-                        'state' => 'required',
-                        'city' => 'required',
-                        'pincode' => 'required|digits:6',
-
-                        'eng_first' => 'nullable|string',
-                        'relation_first' => 'nullable|string',
-                        'relation_first_name' => 'nullable|string',
-                        'emg_scnd_number' => 'nullable|string',
-                        'emg_scd_relation' => 'nullable|string',
-                        'emg_scnd_name' => 'nullable|string',
-
-                        'bank_name' => 'nullable|string',
-                        'account' => 'nullable|string',
-                        'ifsc' => 'nullable|string',
-                        'branch' => 'nullable|string',
-
-                        'password' => 'required|min:6|max:8',
-                        'confirm_password' => 'required|same:password',
-                        'aadhar_no' => 'required|unique:users,aadharcard',
-                        'pan_no' => 'required|unique:users,pancard',
-                    ];
-
-                    $validator = Validator::make($post->all(), $rules);
-
-                    if ($validator->fails()) {
-                        return response()->json([
-                            'status' => 'failed',
-                            'errors' => $validator->errors(),
-                        ], 422);
-                    }
-
+                    $data = $post->validated();
+                    Log::info('Ledger Request Debug', [
+                        'all_data' => $post->all(),
+                        'validated_data' => $data,
+                    ]);
 
                     $data = $this->service->employeeUpdateOrCreate($post);
                     $msg = $post->id ? "Record Updated Successfull...!" : "Record Created Successfull...!";
@@ -89,6 +49,20 @@ class EmployeeController extends Controller
                     return ResponseHelper::failed($e->getMessage(),$e->getLine());
                 }
             break;
+            // case 'editEmployee':
+            //     // dd($post->all());
+            //     try{
+            //         $data = $post->validated();
+            //         Log::info('Ledger Request Debug', [
+            //             'all_data' => $post->all(),
+            //             'validated_data' => $data,
+            //         ]);
+
+                    
+            //     }catch(Exception $e){
+            //         return ResponseHelper::failed($e->getMessage(),$e->getLine());
+            //     }
+            // break;
             default :
                 return view('errors::404');
         }

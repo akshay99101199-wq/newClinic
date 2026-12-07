@@ -12,10 +12,11 @@ use Illuminate\Support\Facades\Hash;
 class EmployeeRepo implements EmployeeInterface
 {
     public function employeeUpdateOrCreate($post){
+        // dd($post->all());
         $old_img = null;
         if ($post->id) {
             $user = User::find($post->id);
-            $old_img = $user->image ?? null;
+            $old_img = $user->profile ?? null;
         }
 
         $upload = null;
@@ -27,22 +28,27 @@ class EmployeeRepo implements EmployeeInterface
             }
         }
 
-        $lastEmpCode = User::orderBy('id', 'DESC')->value('emp_code');
+        // $lastEmpCode = User::orderBy('id', 'DESC')->value('emp_code');
+        // $number = $lastEmpCode ? (int) substr($lastEmpCode, 3) + 1 : 1;
+        // $post['emp_code'] = 'EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
+        $prefix = 'EMP'; 
+        $lastEmpCode = User::where('emp_code', 'like', $prefix . '%')->orderBy('id', 'DESC')->value('emp_code');
         $number = $lastEmpCode ? (int) substr($lastEmpCode, 3) + 1 : 1;
-        $post['emp_code'] = 'EMP' . str_pad($number, 3, '0', STR_PAD_LEFT);
+        $post['emp_code'] = $prefix . str_pad($number, 3, '0', STR_PAD_LEFT);
 
         $insert = [
             "name" => ucwords($post->first_name),
             "last_name" => ucwords($post->last_name),
             "email" => $post->email,
             "mobile" => $post->mobile,
-            "emp_code" => $post->emp_code,
             "date_of_birth" => CommonHelper::dateFormatter($post->date_of_birth),
             "gender" => $post->gender,
             "branchId" => $post->branchId,
             "joining_date" => CommonHelper::dateFormatter($post->joining_date),
             "department" => $post->department,
             "role_id" => $post->designation,
+            "parent_id" => 1,
+            "clinic_id" => $post->branchId,
             "blood_group" => $post->blood_group,
             "relation" => $post->relation,
             "father_name" => $post->father_name,
@@ -68,6 +74,10 @@ class EmployeeRepo implements EmployeeInterface
             "profile" => $upload['filename'] ?? $old_img,
         ];
 
+        if(!$post->id){
+            $insert["emp_code"] = $post->emp_code;
+        }
+
         if ($post->id) {
             $insert["closed_date"] = !empty($post->closed_date)? CommonHelper::dateFormatter($post->closed_date): null;
         }
@@ -79,5 +89,9 @@ class EmployeeRepo implements EmployeeInterface
         }else{
             ResponseHelper::failed('Some Technical Issue');
         }
+    }
+
+    public function editEmployee($post){
+        return User::find($post->id);
     }
 }

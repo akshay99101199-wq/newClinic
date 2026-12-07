@@ -1,0 +1,516 @@
+<?php
+
+// @formatter:off
+// phpcs:ignoreFile
+/**
+ * A helper file for your Eloquent Models
+ * Copy the phpDocs from this file to the correct Model,
+ * And remove them from this file, to prevent double declarations.
+ *
+ * @author Barry vd. Heuvel <barryvdh@gmail.com>
+ */
+
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int|null $userId
+ * @property string|null $ipAddress
+ * @property string|null $userAgent
+ * @property string|null $geoLocation
+ * @property string|null $url
+ * @property string|null $parameters
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereGeoLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereIpAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereParameters($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereUrl($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereUserAgent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Activitylog whereUserId($value)
+ */
+	class Activitylog extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name
+ * @property int $state_id
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $employees
+ * @property-read int|null $employees_count
+ * @property-read \App\Models\State|null $states
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|City whereStateId($value)
+ */
+	class City extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $company_name
+ * @property string $reg_no
+ * @property string $reg_date
+ * @property string $phone_no
+ * @property string $email_id
+ * @property string $address
+ * @property string|null $pan_no
+ * @property string|null $gst_no
+ * @property string|null $logo
+ * @property string|null $closed_date
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereClosedDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereCompanyName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereEmailId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereGstNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereLogo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company wherePanNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company wherePhoneNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereRegDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereRegNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Company whereUpdatedAt($value)
+ */
+	class Company extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $sortname
+ * @property string $name
+ * @property int $phonecode
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $employees
+ * @property-read int|null $employees_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\State> $states
+ * @property-read int|null $states_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country wherePhonecode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Country whereSortname($value)
+ */
+	class Country extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $department
+ * @property string $description
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereDepartment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Department whereUpdatedAt($value)
+ */
+	class Department extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string|null $fy_name
+ * @property string $start_date
+ * @property string $end_date
+ * @property string $audit_performed
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereAuditPerformed($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereFyName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|FinancialYear whereUpdatedAt($value)
+ */
+	class FinancialYear extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $txn_Date
+ * @property string $serialNo
+ * @property string $voucher_no
+ * @property string $vou_id
+ * @property string|null $member_type
+ * @property string|null $membership_no
+ * @property string|null $account_no
+ * @property string|null $account_name
+ * @property string $group_code
+ * @property string $legder_code
+ * @property string $reference_id
+ * @property string|null $form_name
+ * @property string $transcaion_type
+ * @property int|null $dr_amount
+ * @property int|null $cr_amount
+ * @property string $txnType
+ * @property string|null $narration
+ * @property string|null $vouchar
+ * @property string|null $status
+ * @property int|null $fyear_Id
+ * @property int|null $created_Id
+ * @property int|null $updated_Id
+ * @property int|null $approved_Id
+ * @property int|null $branch_id
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\GroupMaster|null $groups
+ * @property-read \App\Models\LedgerMaster|null $ledgers
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereAccountName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereAccountNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereApprovedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereCrAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereCreatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereDrAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereFormName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereFyearId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereGroupCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereLegderCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMemberType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMembershipNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereNarration($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereReferenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereSerialNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereTranscaionType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereTxnDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereTxnType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereUpdatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereVouId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereVouchar($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereVoucherNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger withoutTrashed()
+ */
+	class GerenalLedger extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $type
+ * @property string $value
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalSetting whereValue($value)
+ */
+	class GerenalSetting extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $serialNo
+ * @property string $group_name
+ * @property string $group_code
+ * @property string $group_type
+ * @property string $group_nature
+ * @property string $can_change
+ * @property string $status
+ * @property int|null $updateBy
+ * @property string|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereCanChange($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereGroupCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereGroupName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereGroupNature($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereGroupType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereSerialNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereUpdateBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GroupMaster whereUpdatedAt($value)
+ */
+	class GroupMaster extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $serialNo
+ * @property string $group_code
+ * @property string $ledger_code
+ * @property string $ledger_name
+ * @property int|null $reference_id
+ * @property int|null $group_id
+ * @property string|null $rd_sch_id
+ * @property string $form_name
+ * @property float $opening_amount
+ * @property string $ledger_type
+ * @property string $status
+ * @property string $can_change
+ * @property string|null $created_id
+ * @property string|null $updated_id
+ * @property string|null $approved_id
+ * @property string|null $deleted_id
+ * @property string|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereApprovedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereCanChange($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereCreatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereDeletedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereFormName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereGroupCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereLedgerCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereLedgerName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereLedgerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereOpeningAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereRdSchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereReferenceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereSerialNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LedgerMaster whereUpdatedId($value)
+ */
+	class LedgerMaster extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read mixed $created_at
+ * @property-read mixed $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient withoutTrashed()
+ */
+	class Patient extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereSlug($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereUpdatedAt($value)
+ */
+	class Role extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name
+ * @property int $country_id
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\City> $city
+ * @property-read int|null $city_count
+ * @property-read \App\Models\Country|null $country
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $employees
+ * @property-read int|null $employees_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State whereCountryId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|State whereName($value)
+ */
+	class State extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $emp_code
+ * @property string $name
+ * @property string|null $last_name
+ * @property string|null $date_of_birth
+ * @property string|null $branchId
+ * @property string|null $joining_date
+ * @property string|null $department
+ * @property string|null $blood_group
+ * @property string|null $about
+ * @property string|null $country
+ * @property string|null $eng_first
+ * @property string|null $relation_first
+ * @property string|null $relation_first_name
+ * @property string|null $emg_scnd_number
+ * @property string|null $emg_scd_relation
+ * @property string|null $emg_scnd_name
+ * @property string|null $branch
+ * @property string $mobile
+ * @property string $email
+ * @property \Illuminate\Support\Carbon|null $email_verified_at
+ * @property string $password
+ * @property int $role_id
+ * @property int $parent_id
+ * @property int $clinic_id
+ * @property string $status
+ * @property string|null $address
+ * @property string|null $gender
+ * @property string|null $city
+ * @property string|null $state
+ * @property string|null $pincode
+ * @property string|null $pancard
+ * @property string|null $aadharcard
+ * @property string|null $pancardpic
+ * @property string|null $aadharcardpic
+ * @property string|null $aadharcardbackpic
+ * @property string|null $profile
+ * @property string|null $signature
+ * @property string|null $remark
+ * @property string|null $resetpwd
+ * @property string|null $account
+ * @property string|null $bank
+ * @property string|null $ifsc
+ * @property string|null $passwordold
+ * @property string|null $otpdate
+ * @property int|null $otpresend
+ * @property string|null $otpverify
+ * @property \Illuminate\Support\Carbon|null $otp_expire
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string|null $remember_token
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $relation
+ * @property string|null $father_name
+ * @property-read \App\Models\Company|null $clinic
+ * @property-read mixed $clinicname
+ * @property-read mixed $rolename
+ * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
+ * @property-read int|null $notifications_count
+ * @property-read \App\Models\Role|null $role
+ * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAadharcard($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAadharcardbackpic($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAadharcardpic($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAbout($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAccount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBank($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBloodGroup($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBranch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCity($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereClinicId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCountry($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDateOfBirth($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDepartment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmailVerifiedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmgScdRelation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmgScndName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmgScndNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmpCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEngFirst($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereFatherName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereGender($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereIfsc($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereJoiningDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLastName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereMobile($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereOtpExpire($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereOtpdate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereOtpresend($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereOtpverify($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePancard($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePancardpic($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereParentId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePassword($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePasswordold($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePincode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereProfile($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRelation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRelationFirst($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRelationFirstName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRemark($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRememberToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereResetpwd($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRoleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereSignature($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereState($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
+ */
+	class User extends \Eloquent {}
+}
+

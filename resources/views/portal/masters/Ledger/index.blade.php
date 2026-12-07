@@ -174,35 +174,24 @@
                         }
                     }
                 },  --}}
-                {
-                    data: "id",
-                    className: "text-center",
-                    render: function(data, type, row) {
-                        if (row.can_change === 'Yes') {
-                            return `
-                                <div class="dropdown d-inline-block">
-                                    <button class="btn btn-soft-secondary btn-sm dropdown"
-                                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="ri-more-fill align-middle"></i>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end">
-                                        <li><a class="dropdown-item edit-item-btn"
-                                                onclick="editLedger(${data})">
-                                                <i class="ri-pencil-fill align-bottom me-2 text-success "></i>
-                                                Update</a></li>
-                                        <li>
-                                            <a class="dropdown-item remove-item-btn"
-                                                onclick="deleteLedger(${data})">
-                                                <i
-                                                    class="ri-delete-bin-fill align-bottom me-2 text-danger "></i>
-                                                Delete
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            `;
-                        }
-                        return '';
+                 {
+                    "data": "id",
+                    render: function(data, type, full, meta) {
+                         if (full.can_change === 'Yes') {
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="editLedger(${full.id})">
+                                    <i class="ti ti-edit text-info"></i>
+                                </a>
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                onclick="deleteLedger(${full.id})">
+                                    <i class="ti ti-trash text-danger"></i>
+                                </a>
+							</div>`;
+                         }
+                         return '';
                     }
                 }
             ];
@@ -369,7 +358,7 @@
                         },
                         dataType: 'json',
                         success: function(res) {
-                            if (res.status === true) {
+                           if (res.statuscode == "0x200" || res.status == "Success") {
                                 Swal.fire({
                                     icon: 'success',
                                     title: 'Deleted',

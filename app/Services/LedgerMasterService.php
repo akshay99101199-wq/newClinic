@@ -55,4 +55,11 @@ class LedgerMasterService
     {
         return LedgerMaster::findOrfail($id);
     }
+
+    public function deleteLedgers(int $id): LedgerMaster
+    {
+        return $this->repository->deleteLedgers($id);
+    }
+
+
 }
