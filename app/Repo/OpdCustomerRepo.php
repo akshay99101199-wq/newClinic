@@ -30,12 +30,12 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 }
             }
 
-            $prefix = 'CUS'; 
+            $prefix = 'CUS';
             $lastEmpCode = User::where('emp_code', 'like', $prefix . '%')->orderBy('id', 'DESC')->value('emp_code');
             $number = $lastEmpCode ? (int) substr($lastEmpCode, 3) + 1 : 1;
             $post['emp_code'] = $prefix . str_pad($number, 3, '0', STR_PAD_LEFT);
 
-            $txnNo = 'TOKEN'.time(); 
+            $txnNo = 'TOKEN'.time();
 
             $insert = [
                 "joining_date" => CommonHelper::dateFormatter($post->joining_date),
@@ -67,7 +67,7 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 "medical_history" => $post->medical_history,
                 "status" => "pending",
                 "notes" => $post->note,
-                "type" => $post->type,
+                "type" => $post->type, 
                 "visit_count" => 1,
                 "fees" => $post->fee_amount,
                 "gst_percentage" => $post->get_pecentage,
@@ -75,10 +75,10 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 "total_amount" => $post->total_amount,
             ];
 
-            
+
             $patient = Patient::updateOrCreate(['patient_id',$data->id],$insert2);
 
-            // $gerenalLedger = 
+            // $gerenalLedger =
 
         }catch(Throwable $e){
             DB::rollback();
