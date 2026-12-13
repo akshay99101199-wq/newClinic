@@ -203,7 +203,22 @@
                             <div class="accordion-body border-top">
                                 <div class="pass-info">
                                     <div class="row">
-                                        <div class="col-lg-3 col-md-6">
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="mb-3 input-blocks mb-md-0 mb-sm-3">
+                                                <label class="form-label">Payment Type<span
+                                                        class="text-danger ms-1">*</span></label>
+                                                <select class="form-select" name="paymenttype" id="paymenttype">
+                                                    <option value="" selected>Select Type</option>
+                                                    <option value="LR001">Cash</option>
+                                                  @if(!empty($banks))
+                                                  @foreach($banks as $row)
+                                                    <option value="{{$row->ledger_code}}">{{$row->ledger_namw}}</opt>
+                                                    @endforeach
+                                                  @endif
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6">
                                             <div class="input-blocks mb-md-0 mb-sm-3">
                                                 <label>Fee<span class="text-danger ms-1">*</span></label>
                                                 <div class="pass-group">
@@ -212,7 +227,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-3 col-md-6">
+                                        {{--  <div class="col-lg-2 col-md-6">
                                             <div class="input-blocks mb-0">
                                                 <label>Gst(%) if Applicable</label>
                                                 <div class="pass-group">
@@ -221,20 +236,20 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-3 col-md-6">
+                                        <div class="col-lg-2 col-md-6">
                                             <div class="input-blocks mb-0">
-                                                <label>Gst Amount (if Applicable)</label>
+                                                <label>Gst Amount</label>
                                                 <div class="pass-group">
                                                     <input type="text" class="pass-inputa form-control" value=""
                                                         name="gst_amount" id="gst_amount">
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-6">
+                                        </div>  --}}
+                                        <div class="col-lg-4 col-md-6">
                                             <div class="input-blocks mb-0">
-                                                <label>Total Amount (if Applicable)</label>
+                                                <label>Total Amount</label>
                                                 <div class="pass-group">
-                                                    <input type="text" class="pass-inputa form-control" value=""
+                                                    <input type="text" readonly class="pass-inputa form-control" value=""
                                                         name="total_amount" id="total_amount">
                                                 </div>
                                             </div>
@@ -259,7 +274,23 @@
             window.location.reload();
         }
         $(document).ready(function() {
-
+            $('#fee_amount,#get_pecentage').on('input',function(event){
+                event.preventDefault();
+                let feeAmount = $('#fee_amount').val();
+                {{--  let gstPercentage = $('#get_pecentage').val();
+               
+                if(gstPercentage > 0){
+                    let gstAmount = (parseFloat(feeAmount) * parseFloat(gstPercentage) / 100);
+                    total = parseFloat(feeAmount);
+                    $('#gst_amount').val(gstAmount);
+                    $('#total_amount').val(total);
+                }else{
+                    total = feeAmount;
+                    $('#gst_amount').val();
+                    $('#get_pecentage').val(0);  --}}
+                    $('#total_amount').val(feeAmount);
+                {{--  }   --}}
+            });
 
             $(document).on('change', '#image-sign', function() {
                 const file = this.files[0];

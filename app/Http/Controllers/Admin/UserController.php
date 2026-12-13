@@ -123,12 +123,6 @@ class UserController extends Controller
                     return response()->json(['status' => 'Please contact your service provider'], 400);
                 }
 
-                if (Auth::attempt(['mobile' => $post->mobile, 'password' => $post->password, 'otpverify' => CommonHelper::encrypt($post->otp, "sdsada7657hgfh$$&7678"), 'status' => "active"])) {
-                    return response()->json(['status' => 'Login'], 200);
-                } else {
-                    return response()->json(['status' => 'Please provide correct otp'], 400);
-                }
-
             } else {
                 if (Auth::attempt(['mobile' => $post->mobile, 'password' => $post->password, 'status' => "active"])) {
                     return response()->json(['status' => 'Login'], 200);
@@ -383,85 +377,4 @@ class UserController extends Controller
             return ResponseHelper::failed($e->getMessage());
         }
     }
-
-    // public function resetPassword(Request $post){
-    //     try{
-    //         $rules = [
-    //         'type'   => 'required',
-    //         'email' => 'required',
-    //     ];
-
-    //     $validator = Validator::make($post->all(), $rules);
-    //     if ($validator->fails()) {
-    //         return response()->json([
-    //             'status' => false,
-    //             'errors' => $validator->errors(),
-    //         ], 422);
-    //     }
-
-    //     $user          = User::where('email', $post->email)->first();
-    //     $company       = Company::where('id', $user->clinic_id)->first();
-    //     $otprequired   = GerenalSetting::where('type', 'loginotp')->first();
-    //     $sendname = env('MAIL_USERNAME');
-    //     $sendmail = env('MAIL_FROM_NAME');
-
-    //     if ($post->type == "request") {
-    //         $user = User::where('email', $post->email)->first();
-
-    //         if ($user) {
-    //             if(!empty($post->has('otp'))){
-    //                 $user = User::where('email', $post->email)->first();
-    //             }elseif(!empty($post->has('otp')) && !empty($post->has('verfiy'))){
-    //                 dd($post->all());
-    //             }else{
-    //                 $otp = rand(111111, 999999);
-
-    //                 try {
-    //                     $mail = CommonHelper::mail('portal.mail.forgetpassword',["otp" => $otp,"name" => $user->name,"subhead" => "Reset Password","clinicname" => $sendname,"clinicemail"=> $sendmail,"clinicno"   => $company->phone_no],$user->email,$user->name,$sendname,$sendmail,"Reset Password");
-    //                 } catch (Throwable $e) {
-    //                     Log::error('OTP Mail Error', [
-    //                         'message' => $e->getMessage(),
-    //                     ]);
-    //                     $mail = "fail";
-    //                 }
-
-    //                 if ($mail == "success") {
-    //                     return response()->json(['status' => 'otpsent', 'message' => "Password reset token sent successfully"], 200);
-    //                 } else {
-    //                     return response()->json(['status' => 'Something went wrong2'], 400);
-    //                 }
-    //             }
-
-    //         } else {
-    //             return response()->json(['status' => 'ERR', 'message' => "You aren't registered with us"], 400);
-    //         }
-    //     } else {
-    //         $user = User::where('email', $post->email)->get();
-    //         if ($user->count() == 1) {
-    //             $update = User::where('email', $post->email)->update(['password' => bcrypt($post->password), 'passwordold' => bcrypt($post->password)]);
-    //             if ($update) {
-    //                 return response()->json(['status' => "TXN", 'message' => "Password reset successfully"], 200);
-    //             } else {
-    //                 return response()->json(['status' => 'ERR', 'message' => "Something went wrong"], 400);
-    //             }
-    //         } else {
-    //             return response()->json(['status' => 'ERR', 'message' => "Please enter valid token"], 400);
-    //         }
-    //     }
-    //     }catch(Exception $e){
-    //         return response()->json(['status' => 'failed','message' > $e->getMessage(),'line' => $e->getLine()]);
-    //     }
-    // }
-    // public function
-    // public function{return 'portal.home';}
-    // function public dashboard()view()logout(Request $post) {
-
-    // }
-
-    // public function
-    // {return 'portal.mail.loginotp';}public function
-    // {return 'portal.auth.forgetpassword';}public function
-    // {return 'portal.auth.resetpassword';}public function
-    // {return 'portal.404';}public function
-    // {return 'portal.500';}
 }

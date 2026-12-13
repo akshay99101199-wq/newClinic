@@ -6,6 +6,7 @@ use App\Contracts\DepartmentRepositoryInterface;
 use App\Contracts\FinancialYearRepositoryInterface;
 use App\Contracts\GroupRepositoryInterface;
 use App\Contracts\LedgerRepositoryInterface;
+use App\Contracts\OpdCustomerRepositoryInterface;
 use App\interface\CompanyInterface;
 use App\interface\EmployeeInterface;
 use App\interface\RoleInterface;
@@ -15,6 +16,7 @@ use App\Repo\EmployeeRepo;
 use App\Repo\FinancialYearRepo;
 use App\Repo\GroupMasterRepo;
 use App\Repo\LedgerRepo;
+use App\Repo\OpdCustomerRepo;
 use App\Repo\RoleRepo;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -33,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(FinancialYearRepositoryInterface::class,FinancialYearRepo::class);
         $this->app->bind(GroupRepositoryInterface::class,GroupMasterRepo::class);
         $this->app->bind(LedgerRepositoryInterface::class,LedgerRepo::class);
+        $this->app->bind(OpdCustomerRepositoryInterface::class,OpdCustomerRepo::class);
     }
 
     /**

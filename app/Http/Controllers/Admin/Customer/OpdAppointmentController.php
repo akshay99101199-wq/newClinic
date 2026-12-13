@@ -11,7 +11,7 @@ use Exception;
 class OpdAppointmentController extends Controller
 {
     protected $service;
-    public function __contruct(OpdCustomerService $service)
+    public function __construct(OpdCustomerService $service)
     {
         $this->service = $service;
     }
@@ -22,6 +22,11 @@ class OpdAppointmentController extends Controller
             case "patientInsertUpdate":
                 try{
                     $data = $this->service->patientInsertUpdate($post);
+                    if($data){
+                        return ResponseHelper::success("Data Patient Record Insert");
+                    }else{
+                        return ResponseHelper::failed("Some Technical Error");
+                    }
                 }catch(Exception $e){
                     return ResponseHelper::failed($e->getMessage());
                 }

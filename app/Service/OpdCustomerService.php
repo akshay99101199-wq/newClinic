@@ -13,6 +13,6 @@ class OpdCustomerService
     }
 
     public function patientInsertUpdate($post){
-
+        return $this->interface->patientInsertUpdate($post);
     }
 }

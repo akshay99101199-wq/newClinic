@@ -82,9 +82,10 @@ class CommonController extends Controller
             case 'opdappointment':
                 $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
                 $data['users'] = User::with('clinic')->where('role_id', '!=', "2")->orderBy('id', 'DESC')->get();
+                $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
                 return view('portal.opd.appointment',$data);
             break;
-                    
+
             case 'financialYear':
                 // if (! auth()->user()->hasPermission('FinacialYear', 'read')) {
                 //     abort(403);
@@ -212,11 +213,7 @@ class CommonController extends Controller
         }
 
         if (
-            (isset($post->searchtext) && ! empty($post->searchtext)) ||
-            (isset($post->todate) && ! empty($post->todate)) ||
-            (isset($post->product) && ! empty($post->product)) ||
-            (isset($post->status) && $post->status != '') ||
-            (isset($post->agent) && ! empty($post->agent))
+            (isset($post->status) && $post->status != '') 
         ) {
             $post['where'] = 1;
         }
@@ -279,7 +276,6 @@ class CommonController extends Controller
             $post->type != 'LedgerMaster' &&
             $post->type != 'company' &&
             $post->type != 'departmentStatement' &&
-            // ! in_array($post->type, ['whitelable', 'md', 'distributor', 'retailer', 'nsm', 'zsm', 'shm', 'tso', 'asm', 'tsm', 'customer', 'apiuser', 'other', 'employee', 'tr']) &&
             $post->where != 1
         ) {
             if (! empty($post->fromdate)) {
@@ -288,9 +284,7 @@ class CommonController extends Controller
 
             if (! empty($post->todate)) {
                 $data->whereDate('created_at', Carbon::createFromFormat('m-d-Y', $post->todate)->format('Y-m-d'));
-            } // else {
-              // 	$data->whereDate('created_at', Carbon::createFromFormat('m/d/Y', date('m/d/Y'))->format('Y-m-d'));
-              // }
+            } 
         }
 
         switch ($post->type) {
@@ -320,56 +314,18 @@ class CommonController extends Controller
                 && (isset($post->todate) && ! empty($post->todate))
             ) {
                 if ($post->fromdate == $post->todate) {
-                    // Carbon::createFromFormat('d/m/Y', $post->fromdate)->format('Y-m-d')
                     $data->whereDate('created_at', '=', Carbon::createFromFormat('m/d/Y', $post->fromdate)->format('Y-m-d'));
                 } else {
                     $data->whereBetween('created_at', [Carbon::createFromFormat('m/d/Y', $post->fromdate)->format('Y-m-d'), Carbon::createFromFormat('m/d/Y', $post->todate)->addDay(1)->format('Y-m-d')]);
                 }
             }
 
-            if (isset($post->product) && ! empty($post->product)) {
-                switch ($post->type) {
-                    case 'complaints':
-                        $data->where('product', $post->product);
-                        break;
-                }
-            }
+          
 
             if (isset($post->status) && $post->status != '' && $post->status != null) {
-                switch ($post->type) {
-                    case 'kycpending':
-                    case 'kycsubmitted':
-                    case 'kycrejected':
-                        $data->where('kyc', $post->status);
-                        break;
-
-                    default:
-                        $data->where('status', $post->status);
-                        break;
-                }
+                
             }
-
-            if (isset($post->agent) && ! empty($post->agent)) {
-                switch ($post->type) {
-
-                    case 'raepsagentstatement':
-                        $data->where('user_id', $post->agent);
-                        break;
-                    default:
-                        // $data->whereIn('user_id', $this->agentFilter($post));
-                        break;
-                }
-            }
-
-            if (! empty($post->searchtext)) {
-                $data->where(function ($q) use ($post) {
-                    foreach ($post->searchdata as $value) {
-                        $q->orWhere($value, 'like', $post->searchtext . '%');
-                        $q->orWhere($value, 'like', '%' . $post->searchtext . '%');
-                        $q->orWhere($value, 'like', '%' . $post->searchtext);
-                    }
-                });
-            }
+            
         }
 
         if ($post->return == 'all' || $post->returntype == 'all') {

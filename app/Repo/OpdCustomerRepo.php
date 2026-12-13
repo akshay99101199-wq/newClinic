@@ -3,9 +3,13 @@
 namespace App\Repo;
 use App\Contracts\OpdCustomerRepositoryInterface;
 use App\Helper\CommonHelper;
+use App\Helper\GerenalLedgerEntryHelper;
 use App\Helper\ResponseHelper;
+use App\Helper\VoucherEntryHelder;
+use App\Models\LedgerMaster;
 use App\Models\Patient;
 use App\Models\User;
+use App\Models\VoucherNo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -35,7 +39,6 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
             $number = $lastEmpCode ? (int) substr($lastEmpCode, 3) + 1 : 1;
             $post['emp_code'] = $prefix . str_pad($number, 3, '0', STR_PAD_LEFT);
 
-            $txnNo = 'TOKEN'.time();
 
             $insert = [
                 "joining_date" => CommonHelper::dateFormatter($post->joining_date),
@@ -56,7 +59,9 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
 
 
             $data = User::updateOrCreate(["id" => $post->id],$insert);
-            $token = '';
+
+            $token = 'TOKEN'.time();
+            $txnNo = 'ADMFEEOPD'.time();
             $insert2 = [
                 "token_id" => $token,
                 "txnNo" => $txnNo,
@@ -67,7 +72,7 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 "medical_history" => $post->medical_history,
                 "status" => "pending",
                 "notes" => $post->note,
-                "type" => $post->type, 
+                "type" => $post->type,
                 "visit_count" => 1,
                 "fees" => $post->fee_amount,
                 "gst_percentage" => $post->get_pecentage,
@@ -78,7 +83,81 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
 
             $patient = Patient::updateOrCreate(['patient_id',$data->id],$insert2);
 
-            // $gerenalLedger =
+            $paymentType = $post->paymenttype;
+            if ($paymentType === 'LR001') {
+                $voucherType = 'Cash';
+            } else{
+                $voucherType = 'Bank';
+            }
+
+            $branchId = Auth::user()->clinic_id;
+            $financialYearId = session('fYId');
+            $userId = Auth::id();
+
+            $legders = LedgerMaster::where('ledger_code',$post->paymentType)->first();
+            $generatedVoucherNo = VoucherNo::generateVoucherNo($voucherType);
+
+            $vId = VoucherEntryHelder::voucherEntry(
+                $txnNo,
+                $generatedVoucherNo,
+                $post->joining_date,
+                $voucherType,
+                $legders->ledger_name,
+                'Deposit',
+                $legders->ledger_name .'- '. $token,
+                $financialYearId,
+                $branchId,
+                $userId,
+                null,
+                null
+            );
+
+            GerenalLedgerEntryHelper::gerenalLedgerEntry($post->joining_date,
+                $txnNo,1,
+                $user->id,
+                $patient->id,
+                $post->first_name .' '. $post->last_name,
+                $legders->group_code,
+                $legders->ledger_code,
+                $user->id,
+                $legders->ledger_name,
+                'Dr',
+                $post->total_amount,
+                0,
+                'manual',
+                $legders->ledger_name .'- '. $token,
+                $generatedVoucherNo,
+                $vId->id,
+                $branchId,
+                $financialYearId,
+                $userId
+            );
+            
+            GerenalLedgerEntryHelper::gerenalLedgerEntry($post->joining_date,
+                $txnNo,1,
+                $user->id,
+                $patient->id,
+                $post->first_name .' '. $post->last_name,
+                'INC001',
+                'LR009',
+                $patient->id,
+                $legders->ledger_name,
+                'Cr',
+                0,
+                $post->total_amount,
+                'manual',
+                $legders->ledger_name .'- '. $token,
+                $generatedVoucherNo,
+                $vId->id,
+                $branchId,
+                $financialYearId,
+                $userId
+            );
+
+
+            DB::commit();
+
+            return true;
 
         }catch(Throwable $e){
             DB::rollback();
