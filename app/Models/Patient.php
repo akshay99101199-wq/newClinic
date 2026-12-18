@@ -10,6 +10,7 @@ class Patient extends Model
     use SoftDeletes;
     protected $fillable = [
         'token_id',
+        'txnNo',
         'appointment_date',
         'patient_id',
         'doctor_id',
@@ -23,6 +24,8 @@ class Patient extends Model
         'gst_percentage',
         'gst_amount',
         'total_amount',
+        "old_diseases",
+        
     ];
     protected $dates = ['deleted_at'];
 
@@ -32,5 +35,15 @@ class Patient extends Model
 
     public function getCreatedAtAttribute($value){
         return date('d M y - h:i A', strtotime($value));
+    }
+
+    public function doctors()
+    {
+        return $this->belongsTo(User::class,'doctor_id','id');
+    }
+
+    public function patients()
+    {
+        return $this->belongsTo(User::class,'patient_id','id');
     }
 }

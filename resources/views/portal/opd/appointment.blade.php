@@ -140,6 +140,17 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-md-6">
+                                            <div class="input-blocks">
+                                                <label class="form-label">Age</label>
+                                                <div class="input-groupicon calender-input">
+                                                    <i data-feather="calendar" class="info-img"></i>
+                                                    <input type="text" name="age" id="age"
+                                                        class="datetimepicker form-control" placeholder="Select Date">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-4 col-md-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Gender<span
                                                         class="text-danger ms-1">*</span></label>
@@ -251,6 +262,44 @@
                                                 <div class="pass-group">
                                                     <input type="text" readonly class="pass-inputa form-control" value=""
                                                         name="total_amount" id="total_amount">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border mb-4">
+                        <div class="accordion-header" id="heading6">
+                            <div class="accordion-button bg-white" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo" aria-controls="collapseTwo">
+                                <div class="d-flex align-items-center justify-content-between flex-fill">
+                                    <h5 class="d-inline-flex align-items-center"><i data-feather="info"
+                                            class="feather-edit text-primary me-2"></i><span>Medical History</span></h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="heading6"
+                            data-bs-parent="#accordionExample">
+                            <div class="accordion-body border-top">
+                                <div class="pass-info">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6">
+                                            <div class="input-blocks mb-md-0 mb-sm-3">
+                                                <label>Chief Complaints / Symptoms<span class="text-danger ms-1">*</span></label>
+                                                <div class="pass-group">
+                                                    <input type="text" name="symptoms" id="symptoms"
+                                                        class="pass-input form-control" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6">
+                                            <div class="input-blocks mb-md-0 mb-sm-3">
+                                                <label>Existing Medical Conditions<span class="text-danger ms-1">*</span></label>
+                                                <div class="pass-group">
+                                                    <input type="text" name="old_diseases" id="old_diseases"
+                                                        class="pass-input form-control" value="">
                                                 </div>
                                             </div>
                                         </div>

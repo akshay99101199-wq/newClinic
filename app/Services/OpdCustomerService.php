@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service;
+namespace App\Services;
 
 use App\Contracts\OpdCustomerRepositoryInterface;
 
@@ -14,5 +14,13 @@ class OpdCustomerService
 
     public function patientInsertUpdate($post){
         return $this->interface->patientInsertUpdate($post);
+    }
+
+    // public function deleteCustomer($post){
+    //     return $this->interface->deleteCustomer($post);
+    // }
+
+    public function getCustomerData($post){
+        return $this->interface->getCustomerData($post);
     }
 }

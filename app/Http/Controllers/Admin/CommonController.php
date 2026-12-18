@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\Department;
 use App\Models\GroupMaster;
 use App\Models\LedgerMaster;
+use App\Models\Patient;
 use App\Models\Role;
 use App\Models\State;
 use App\Models\User;
@@ -85,7 +86,32 @@ class CommonController extends Controller
                 $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
                 return view('portal.opd.appointment',$data);
             break;
+            
+            case 'editCustomer':
+                if (!$id) {
+                        abort(404, 'Employee ID is required');
+                    }
 
+                    $employee = User::where('id', $id)->first();
+                    if (!$employee) {
+                        abort(404, 'Employee not found');
+                    }
+
+                    if($employee->status == "success"){
+                        abort(403, 'Customer Has Status Completed');
+                    }
+
+                    $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
+                    $data['users'] = User::with(['clinic','patients'])->first();
+                    $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
+                    
+                        return view('portal.opd.appointment', $data);
+                    
+                break;
+            case "pdfSlipOpd":
+                $data['patient'] = Patient::with(['doctors','patients'])->where('id',$id)->first();
+                return view('portal.opd.slip', $data);
+                break;
             case 'financialYear':
                 // if (! auth()->user()->hasPermission('FinacialYear', 'read')) {
                 //     abort(403);
@@ -199,6 +225,14 @@ class CommonController extends Controller
                 $post['order']      = ['id', 'desc'];
                 $post['parentData'] = 'all';
             break;
+            case 'opdPatientsStatement':
+                $post['table']      = '\App\Models\User';
+                $post['searchdata'] = ['name'];
+                $post['select']     = ['id','emp_code','name','mobile','email','email_verified_at','password','role_id','parent_id','clinic_id','status','address','age','gender','city','state','pincode','pancard','aadharcard','pancardpic','aadharcardpic','aadharcardbackpic','profile','signature','remark','resetpwd','account','bank','ifsc',];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+                $post['with'] = 'patients';
+            break;
             default:
                 break;
         }
@@ -213,7 +247,7 @@ class CommonController extends Controller
         }
 
         if (
-            (isset($post->status) && $post->status != '') 
+            (isset($post->status) && $post->status != '')
         ) {
             $post['where'] = 1;
         }
@@ -284,7 +318,7 @@ class CommonController extends Controller
 
             if (! empty($post->todate)) {
                 $data->whereDate('created_at', Carbon::createFromFormat('m-d-Y', $post->todate)->format('Y-m-d'));
-            } 
+            }
         }
 
         switch ($post->type) {
@@ -306,6 +340,9 @@ class CommonController extends Controller
             case 'GroupMaster':
                 $data->select('id','serialNo','group_name','group_type','group_nature','can_change','status','created_at','updated_at');
             break;
+            case 'opdPatientsStatement':
+                $data->where('role_id',2);
+            break;
         }
 
         if ($post->where) {
@@ -320,12 +357,12 @@ class CommonController extends Controller
                 }
             }
 
-          
+
 
             if (isset($post->status) && $post->status != '' && $post->status != null) {
-                
+
             }
-            
+
         }
 
         if ($post->return == 'all' || $post->returntype == 'all') {

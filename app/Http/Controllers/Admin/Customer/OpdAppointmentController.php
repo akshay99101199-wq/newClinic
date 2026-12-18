@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Customer;
 use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomerRequest;
-use App\Service\OpdCustomerService;
+use App\Services\OpdCustomerService;
 use Exception;
 
 class OpdAppointmentController extends Controller
@@ -24,6 +24,30 @@ class OpdAppointmentController extends Controller
                     $data = $this->service->patientInsertUpdate($post);
                     if($data){
                         return ResponseHelper::success("Data Patient Record Insert");
+                    }else{
+                        return ResponseHelper::failed("Some Technical Error");
+                    }
+                }catch(Exception $e){
+                    return ResponseHelper::failed($e->getMessage());
+                }
+            break;
+            // case 'deleteCustomer':
+            //     try{
+            //         $data = $this->service->deleteCustomer($post);
+            //         if($data){
+            //             return ResponseHelper::success("Data Patient Record Insert");
+            //         }else{
+            //             return ResponseHelper::failed("Some Technical Error");
+            //         }
+            //     }catch(Exception $e){
+            //         return ResponseHelper::failed($e->getMessage());
+            //     }
+            // break;
+            case 'getCustomerData':
+                try{
+                    $data = $this->service->getCustomerData($post);
+                    if($data){
+                        return ResponseHelper::success("Patient Record Fetched Successfully...!",$data);
                     }else{
                         return ResponseHelper::failed("Some Technical Error");
                     }

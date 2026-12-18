@@ -32,10 +32,18 @@ class CustomerRequest extends FormRequest
                 "gst_amount"    => "nullable|numeric",
                 "total_amount"  => "required|numeric",
                 'image-sign'    => 'nullable|image|max:2048',
+                'old_diseases' => 'nullable|string',
+                'age'          => 'requied|string'
             ];
         }
 
-        return ['actionType' => "required|in:patientInsertUpdate"];
+        if($actionType == "deleteCustomer" || $actionType == "getCustomerData"){
+            return [
+                "id" => "required|exists:users,id"
+            ];
+        }
+
+        return ['actionType' => "required|in:patientInsertUpdate,deleteCustomer,getCustomerData"];
     }
 
     public function messages(): array
@@ -69,6 +77,7 @@ class CustomerRequest extends FormRequest
             'total_amount.numeric'      => 'Total amount must be a valid number.',
             'image-sign.image'          => 'Please upload a valid patient image.',
             'image-sign.max'            => 'Patient image size must not exceed 2 MB.',
+            'age'                       => 'Patient Age Required'
         ];
     }
 }

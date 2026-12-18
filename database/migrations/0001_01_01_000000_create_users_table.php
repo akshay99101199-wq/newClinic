@@ -20,6 +20,7 @@ return new class extends Migration
             $table->date('date_of_birth')->nullable();
             $table->string('branchId')->nullable();
             $table->date('joining_date')->nullable();
+            $table->string('age')->nullable();
             $table->string('department')->nullable();
             $table->string('blood_group')->nullable();
             $table->string('about')->nullable();
@@ -62,6 +63,7 @@ return new class extends Migration
             $table->bigInteger('otpresend')->nullable();
             $table->string('otpverify')->nullable();
             $table->dateTime('otp_expire')->nullable();
+            $table->unsignedBigInteger('created_by');
             $table->softDeletes();
             $table->rememberToken();
             $table->timestamps();

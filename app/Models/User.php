@@ -62,7 +62,9 @@ class User extends Authenticatable
         'branchId',
         'branch',
         'relation',
-        'father_name'
+        'father_name',
+        'created_by',
+        'age'
     ];
 
     protected $hidden = [
@@ -70,7 +72,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public $with = ['role', 'clinic'];
+    public $with = ['role', 'clinic','patients'];
     public $appends = ['rolename', 'clinicname'];
 
     public function getRolenameAttribute()
@@ -112,5 +114,15 @@ class User extends Authenticatable
     public function clinic()
     {
         return $this->belongsTo(Company::class, 'clinic_id', 'id');
+    }
+
+    public function patients()
+    {
+        return $this->hasMany(Patient::class,'patient_id','id');
+    }
+
+    public function doctors()
+    {
+        return $this->hasMany(User::class,'doctor_id','id');
     }
 }

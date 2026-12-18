@@ -336,12 +336,48 @@ namespace App\Models{
 
 namespace App\Models{
 /**
- * @property-read mixed $created_at
- * @property-read mixed $updated_at
+ * @property int $id
+ * @property string|null $token_id
+ * @property string|null $txnNo
+ * @property string $appointment_date
+ * @property int $patient_id
+ * @property int $doctor_id
+ * @property int|null $branch_id
+ * @property string|null $medical_history
+ * @property string $status
+ * @property string|null $notes
+ * @property string $type
+ * @property int $visit_count
+ * @property numeric $fees
+ * @property numeric|null $gst_percentage
+ * @property numeric|null $gst_amount
+ * @property numeric|null $total_amount
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereAppointmentDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereDoctorId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereFees($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereGstAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereGstPercentage($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereMedicalHistory($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient wherePatientId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTokenId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTotalAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTxnNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereVisitCount($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient withoutTrashed()
  */
@@ -408,7 +444,7 @@ namespace App\Models{
  * @property string|null $emg_scnd_name
  * @property string|null $branch
  * @property string $mobile
- * @property string $email
+ * @property string|null $email
  * @property \Illuminate\Support\Carbon|null $email_verified_at
  * @property string $password
  * @property int $role_id
@@ -512,5 +548,142 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
  */
 	class User extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string|null $vouchar_no
+ * @property string|null $txnNo
+ * @property string|null $txn_date
+ * @property string|null $debit_amt
+ * @property string|null $credit_amt
+ * @property string|null $narration
+ * @property string|null $branchId
+ * @property string|null $fyear_Id
+ * @property string|null $created_Id
+ * @property string|null $updated_Id
+ * @property string|null $approved_Id
+ * @property string|null $branch_id
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereApprovedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereCreatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereCreditAmt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereDebitAmt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereFyearId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereNarration($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereTxnDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereTxnNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereUpdatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher whereVoucharNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Voucher withoutTrashed()
+ */
+	class Voucher extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string|null $vouchar_no
+ * @property string|null $txnNo
+ * @property string|null $vou_Id
+ * @property string|null $group_code
+ * @property string|null $ledger_code
+ * @property string|null $txn_type
+ * @property string|null $debit_amt
+ * @property string|null $credit_amt
+ * @property string|null $fyear_Id
+ * @property string|null $created_Id
+ * @property string|null $updated_Id
+ * @property string|null $approved_Id
+ * @property string|null $branch_id
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereApprovedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereCreatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereCreditAmt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereDebitAmt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereFyearId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereGroupCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereLedgerCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereTxnNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereTxnType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereUpdatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereVouId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail whereVoucharNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherDetail withoutTrashed()
+ */
+	class VoucherDetail extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string|null $txnNo
+ * @property string|null $vNo
+ * @property string|null $txn_date
+ * @property string|null $txnType Cash|Bank|Transfer
+ * @property string|null $module RD|FD|Saving|Sahre|DDS|Loan
+ * @property string|null $type Deposit|Withdraw|Transfer
+ * @property string|null $narration
+ * @property string|null $fyear_id
+ * @property string|null $branch_id
+ * @property string|null $created_id
+ * @property string|null $updated_id
+ * @property string|null $approved_id
+ * @property string|null $deleted_id
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\VoucherDetail> $voucherDetails
+ * @property-read int|null $voucher_details_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereApprovedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereCreatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereDeletedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereFyearId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereModule($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereNarration($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereTxnDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereTxnNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereTxnType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereUpdatedId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo whereVNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VoucherNo withoutTrashed()
+ */
+	class VoucherNo extends \Eloquent {}
 }
 

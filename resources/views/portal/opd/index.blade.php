@@ -6,28 +6,13 @@
             <div class="d-lg-flex align-items-center justify-content-between mb-4">
                 <div>
                     <h2 class="mb-1">Welcome, {{ Auth::user()->name }}</h3>
-                        {{--  <p>You have <span class="text-primary fw-bold">200+</span> Orders, Today</p>  --}}
                 </div>
                 <div>
-                    <a href="{{ route('pages',['type' => 'opdappointment']) }}" class="btn btn-primary"><i class="ti ti-circle-plus me-1"></i>Add Appointment</a>
+                    <a href="{{ route('pages', ['type' => 'opdappointment']) }}" class="btn btn-primary"><i
+                            class="ti ti-circle-plus me-1"></i>Add Appointment</a>
                 </div>
-                {{--  <ul class="table-top-head">
-                    <li>
-                        <div class="input-icon-start position-relative">
-                            <span class="input-icon-addon fs-16 text-gray-9">
-                                <i class="ti ti-calendar"></i>
-                            </span>
-                            <input type="text" class="form-control date-range bookingrange" placeholder="Search Product">
-                        </div>
-                    </li>
-                    <li>
-                        <a data-bs-toggle="tooltip" data-bs-placement="top" id="collapse-header" aria-label="Collapse"
-                            data-bs-original-title="Collapse" class=""><i data-feather="chevron-up"
-                                class="feather-16"></i></a>
-                    </li>
-                </ul>  --}}
             </div>
-           
+
 
             <div class="row">
 
@@ -128,265 +113,304 @@
                 <!-- /Total Earnings -->
 
             </div>
-            <div class="row">
 
-				<!-- Recent Transactions -->
-				<div class="col-xxl-4 col-xl-12 d-flex">
-					<div class="card flex-fill">
-						<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-							<h5 class="mb-2">Recent Transactions</h5>
-							<a href="purchase-transaction.html" class="btn btn-light btn-sm mb-2">View All</a>
-						</div>
-						<div class="card-body pb-2">
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/company/company-02.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Stellar Dynamics</a></h6>
-										<p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#12457</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6 class="mb-1">+$245</h6>
-									<p class="fs-13">Basic</p>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/company/company-03.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Quantum Nexus</a></h6>
-										<p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#65974</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6 class="mb-1">+$395</h6>
-									<p class="fs-13">Enterprise</p>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/company/company-05.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Aurora Technologies</a></h6>
-										<p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#22457</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6 class="mb-1">+$145</h6>
-									<p class="fs-13">Advanced</p>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/company/company-07.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">TerraFusion Energy</a></h6>
-										<p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#43412</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6 class="mb-1">+$145</h6>
-									<p class="fs-13">Enterprise</p>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-1">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/company/company-08.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Epicurean Delights</a></h6>
-										<p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#43567</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6 class="mb-1">+$977</h6>
-									<p class="fs-13">Premium</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- /Recent Transactions -->
-
-				<!-- Recently Registered -->
-				<div class="col-xxl-4 col-xl-6 d-flex">
-					<div class="card flex-fill">
-						<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-							<h5 class="mb-2">Recently Registered</h5>
-							<a href="purchase-transaction.html" class="btn btn-light btn-sm mb-2">View All</a>
-						</div>
-						<div class="card-body pb-2">
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/icons/company-icon-11.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Pitch</a></h6>
-										<p class="fs-13">Basic (Monthly)</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6>150 Users</h6>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/icons/company-icon-12.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Initech</a></h6>
-										<p class="fs-13">Enterprise (Yearly)</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6>200 Users</h6>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/icons/company-icon-13.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Umbrella Corp</a></h6>
-										<p class="fs-13">Advanced (Monthly)</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6>129 Users</h6>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-3">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/icons/company-icon-14.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Capital Partners</a></h6>
-										<p class="fs-13">Enterprise (Monthly)</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6>103 Users</h6>
-								</div>
-							</div>
-							<div class="d-sm-flex justify-content-between flex-wrap mb-1">
-								<div class="d-flex align-items-center mb-2">
-									<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-										<img src="{{ asset('public') }}/assets/img/icons/company-icon-15.svg" class="img-fluid w-auto h-auto" alt="img">
-									</a>
-									<div class="ms-2 flex-fill">
-										<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Massive Dynamic</a></h6>
-										<p class="fs-13">Premium (Yearly)</p>
-									</div>
-								</div>
-								<div class="text-sm-end mb-2">
-									<h6>108 Users</h6>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- /Recent Registered -->
-
-				<!-- Recent Plan Expired -->
-				<div class="col-xxl-4 col-xl-6 d-flex">
-					<div class="card flex-fill">
-						<div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-							<h5 class="mb-2">Recent Plan Expired</h5>
-							<a href="purchase-transaction.html" class="btn btn-light btn-sm mb-2">View All</a>
-						</div>
-						<div class="card-body pb-2">
-							<div>
-								<div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-									<div class="d-flex align-items-center mb-2">
-										<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-											<img src="{{ asset('public') }}/assets/img/icons/company-icon-16.svg" class="img-fluid w-auto h-auto" alt="img">
-										</a>
-										<div class="ms-2 flex-fill">
-											<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Silicon Corp</a></h6>
-											<p class="fs-13">Expired : 10 Apr 2026</p>
-										</div>
-									</div>
-									<div class="text-sm-end mb-2">
-										<a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-									</div>
-								</div>
-								<div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-									<div class="d-flex align-items-center mb-2">
-										<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-											<img src="{{ asset('public') }}/assets/img/icons/company-icon-14.svg" class="img-fluid w-auto h-auto" alt="img">
-										</a>
-										<div class="ms-2 flex-fill">
-											<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Hubspot</a></h6>
-											<p class="fs-13">Expired : 12 Jun 2026</p>
-										</div>
-									</div>
-									<div class="text-sm-end mb-2">
-										<a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-									</div>
-								</div>
-								<div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-									<div class="d-flex align-items-center mb-2">
-										<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-											<img src="{{ asset('public') }}/assets/img/icons/company-icon-18.svg" class="img-fluid w-auto h-auto" alt="img">
-										</a>
-										<div class="ms-2 flex-fill">
-											<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Licon Industries</a></h6>
-											<p class="fs-13">Expired : 16 Jun 2026</p>
-										</div>
-									</div>
-									<div class="text-sm-end mb-2">
-										<a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-									</div>
-								</div>
-								<div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-									<div class="d-flex align-items-center mb-2">
-										<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-											<img src="{{ asset('public') }}/assets/img/company/company-07.svg" class="img-fluid w-auto h-auto" alt="img">
-										</a>
-										<div class="ms-2 flex-fill">
-											<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">TerraFusion Energy</a></h6>
-											<p class="fs-13">Expired : 12 May 2026</p>
-										</div>
-									</div>
-									<div class="text-sm-end mb-2">
-										<a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-									</div>
-								</div>
-								<div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-1">
-									<div class="d-flex align-items-center mb-2">
-										<a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-											<img src="{{ asset('public') }}/assets/img/company/company-08.svg" class="img-fluid w-auto h-auto" alt="img">
-										</a>
-										<div class="ms-2 flex-fill">
-											<h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Epicurean Delights</a></h6>
-											<p class="fs-13">Expired : 15 May 2026</p>
-										</div>
-									</div>
-									<div class="text-sm-end mb-2">
-										<a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- /Recent Plan Expired -->
-			</div>
-
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table" id="datatable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer No</th>
+                                    <th>Token No</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Gender</th>
+                                    <th>Age</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="patientDetails">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="page-wrapper-new p-0">
+                    <div class="content">
+                        <div class="modal-header">
+                            <div class="page-title">
+                                <h4 id="page-title">Add Ledger</h4>
+                            </div>
+                            <button type="button" class="close" onclick="closeOffcanvas()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <table class="table">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Appointment Date</th>
+                                            <th>Token No</th>
+                                            <th>Age</th>
+                                            <th>Doctor</th>
+                                            <th>Mobile</th>
+                                            <th>Symptoms History</th>
+                                            <th>Doctor Prescription</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="patientTBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
+@push('script')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var url = "{{ url('admin/master/fetch') }}/opdPatientsStatement/0";
+            var onDraw = function() {};
+            var options = [{
+                    "data": null,
+                    render: function(data, type, full, meta) {
+                        return `<span style="font-size:11px; font-weight:600; color:#475569;">${meta.row + meta.settings._iDisplayStart + 1}</span>`;
+                    }
+                },
+                {
+                    "data": "emp_code",
+                },
+                {
+                    "data": "patients",
+                    render: function(data, type, full, meta) {
+                        return full.patients && full.patients.length > 0 ?
+                            full.patients[0].token_id :
+                            '';
+                    }
+                },
+                {
+                    "data": "name",
+                },
+                {
+                    "data": "mobile",
+                },
+                {
+                    "data": "gender"
+                },
+                {
+                    "data": "age"
+                },
+                {
+                    "data": "status"
+                },
+                {
+                    "data": "id",
+                    render: function(data, type, full, meta) {
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="{{ url('admin/pages/editCustomer') }}/${full.id}" class="p-2 d-flex align-items-center border rounded me-2"
+                                title="Edit">
+                                <i class="ti ti-edit text-success"></i>
+                            </a>
+                            
+                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2"
+                            onclick="getCustomerData(${full.id})" title="Cancel">
+                                <i class="ti ti-x text-danger"></i>
+                            </a>
+                            
+                            </div>`;
+
+                    }
+                }
+            ];
+
+            datatableSetup(url, options, onDraw);
+            $(document).on('input', '#role', function() {
+                let role = $(this).val();
+                if (role) {
+                    let slug = role.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+                    $('#slug').val(slug);
+                } else {
+                    $('#slug').val('');
+                }
+            });
+        });
+
+        function addRoles() {
+            $('#roleForm')[0].reset();
+            $('#role_id').val('');
+            $('#roleModal').modal('show');
+            $('#modal-title').text('Add New Role');
+        }
+
+        function closeModal() {
+            $('#roleForm')[0].reset();
+            $('#roleModal').modal('hide');
+        }
+
+         function closeOffcanvas() {
+            $('#patientDetails').modal('hide');
+        }
+
+        function getCustomerData(id) {
+            let actionType = 'getCustomerData';
+
+            $.ajax({
+                url: "{{ route('appointments') }}",
+                type: 'post',
+                data: {
+                    id: id,
+                    actionType: actionType
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    Swal.fire({
+                        title: "Loading...",
+                        text: "Fetching role details.",
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                dataType: 'json',
+                success: function(res) {
+                    Swal.close();
+                    if (res.statuscode == "0x200" || res.status == "Success") {
+                        $('#patientTBody').empty();
+                        let patientDetails = res.data || [];
+
+                        if (Array.isArray(patientDetails) && patientDetails.length > 0) {
+                            let rows = '';
+
+                            patientDetails.forEach((data, index) => {
+                                rows += `
+                                    <tr>
+                                        <td>${index + 1}</td>
+                                        <td>${data.appointment_date ?? ''}</td>
+                                        <td>${data.token_id ?? ''}</td>
+                                        <td>${data.patients.age ?? ''}</td>
+                                        <td>${data.doctors.name + data.doctors.last_name ?? ''}</td>
+                                        <td>${data.patients.mobile ?? ''}</td>
+                                        <td>${data.medical_history ?? ''}</td>
+                                        <td>${data.note ?? ''}</td>
+                                        <td>${data.status ?? ''}</td>
+                                        <td>
+                                            <div class="action-icon d-inline-flex">
+                                            <a href="{{ url('admin/pages/pdfSlipOpd') }}/${data.id}"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="p-2 d-flex align-items-center border rounded me-2"
+                                                title="Print">
+                                                    <i class="ti ti-printer text-success"></i>
+                                            </a>
+                                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2"
+                                                onclick="approveRole(${data.id})" title="Approve">
+                                                <i class="ti ti-check text-warning"></i>
+                                            </a>
+                                            <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2"
+                                                onclick="deleteCustomer(${data.id})" title="Delete">
+                                                <i class="ti ti-trash text-danger"></i>
+                                            </a> 
+                                        </div>
+                                        </td>
+                                    </tr>
+                                `;
+                            });
+
+                            $('#patientTBody').html(rows);
+                            $('#patientDetails').modal('show');
+                        }
+
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to fetch role details.',
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#FF7A00'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: 'Failed to load role details.',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#059669'
+                    });
+                }
+            });
+        }
+
+        function deleteCustomer(id) {
+            let actionType = 'deleteCustomer';
+
+            $.ajax({
+                url: "{{ route('appointments') }}",
+                type: 'post',
+                data: {
+                    id: id,
+                    actionType: actionType
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    Swal.fire({
+                        title: "Loading...",
+                        text: "Fetching role details.",
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                dataType: 'json',
+                success: function(res) {
+                    Swal.close();
+                    if (res.statuscode == "0x200" || res.status == "Success") {
+
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to fetch role details.',
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#FF7A00'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: 'Failed to load role details.',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#059669'
+                    });
+                }
+            });
+        }
+    </script>
+@endpush
