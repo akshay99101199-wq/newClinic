@@ -41,6 +41,16 @@ namespace App\Models{
 
 namespace App\Models{
 /**
+ * @property-read \App\Models\User|null $users
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission query()
+ */
+	class AssignPerimission extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
  * @property int $id
  * @property string $name
  * @property int $state_id
@@ -191,6 +201,7 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $old_diseases
  * @property-read \App\Models\GroupMaster|null $groups
  * @property-read \App\Models\LedgerMaster|null $ledgers
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger newModelQuery()
@@ -214,6 +225,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMemberType($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMembershipNo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereNarration($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereOldDiseases($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereReferenceId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereSerialNo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereStatus($value)
@@ -337,6 +349,7 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
+ * @property string|null $uhid
  * @property string|null $token_id
  * @property string|null $txnNo
  * @property string $appointment_date
@@ -355,6 +368,9 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $old_diseases
+ * @property-read \App\Models\User|null $doctors
+ * @property-read \App\Models\User|null $patients
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient onlyTrashed()
@@ -370,12 +386,14 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereMedicalHistory($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereOldDiseases($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient wherePatientId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTokenId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTotalAmount($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereTxnNo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereUhid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient whereVisitCount($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient withTrashed(bool $withTrashed = true)
@@ -479,11 +497,18 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string|null $relation
  * @property string|null $father_name
+ * @property string|null $created_by
+ * @property string|null $age
+ * @property string|null $uhid
  * @property-read \App\Models\Company|null $clinic
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $doctors
+ * @property-read int|null $doctors_count
  * @property-read mixed $clinicname
  * @property-read mixed $rolename
  * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Patient> $patients
+ * @property-read int|null $patients_count
  * @property-read \App\Models\Role|null $role
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
@@ -496,6 +521,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAbout($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAccount($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAge($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBank($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBloodGroup($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBranch($value)
@@ -504,6 +530,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereClinicId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCountry($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedBy($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDateOfBirth($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDeletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDepartment($value)
@@ -543,11 +570,34 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereSignature($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUhid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
  */
 	class User extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read mixed $created_at
+ * @property-read mixed $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\AssignPerimission> $permissions
+ * @property-read int|null $permissions_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission query()
+ */
+	class UserPermission extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail query()
+ */
+	class UserPermissionDetail extends \Eloquent {}
 }
 
 namespace App\Models{

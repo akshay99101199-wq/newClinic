@@ -25,7 +25,7 @@ class Patient extends Model
         'gst_amount',
         'total_amount',
         "old_diseases",
-        
+        "uhid"
     ];
     protected $dates = ['deleted_at'];
 

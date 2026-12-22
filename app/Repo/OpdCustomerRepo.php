@@ -65,11 +65,22 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 $insert["emp_code"] = $post->emp_code;
             }
 
+            // $data = User::updateOrCreate(["id" => $post->id],$insert);
+            if (!$post->id && $userAlreadyExits) {
+                $data = $userAlreadyExits;
+            } else {
+                if (!$post->id) {
+                    $lastId = User::max('id') + 1;
+                    $uhid = 'UHID-' . str_pad($lastId, 6, '0', STR_PAD_LEFT);
+                    $insert['uhid'] = $uhid;
+                }
+                $data = User::updateOrCreate(['id' => $post->id],$insert);
+            }
 
-            $data = User::updateOrCreate(["id" => $post->id],$insert);
             $tid = Patient::value('id') + 1;
             $token = 'TOKEN'.'-'.$tid;
             $txnNo = 'ADMFEEOPD'.time();
+
             $insert2 = [
                 "token_id" => $token,
                 "txnNo" => $txnNo,
@@ -89,7 +100,8 @@ class OpdCustomerRepo implements OpdCustomerRepositoryInterface
                 "old_diseases" => $post->old_diseases,
             ];
 
-            $patient = Patient::updateOrCreate(['patient_id' => $data->id],$insert2);
+            // $patient = Patient::updateOrCreate(['patient_id' => $data->id],$insert2);
+            $patient = Patient::create($insert2);
 
             $paymentType = $post->paymenttype;
             if ($paymentType === 'LR001') {

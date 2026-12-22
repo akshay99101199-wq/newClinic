@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,9 +37,11 @@
             body {
                 background: #fff;
             }
+
             .no-print {
                 display: none !important;
             }
+
             .slip-container {
                 margin: 0;
                 padding: 10px 15px;
@@ -151,8 +154,13 @@
             text-transform: uppercase;
         }
 
-        .bg-primary { background: #0d6efd; }
-        .bg-success { background: #198754; }
+        .bg-primary {
+            background: #0d6efd;
+        }
+
+        .bg-success {
+            background: #198754;
+        }
 
         /* Main Prescription Area */
         .rx-layout-table {
@@ -264,16 +272,12 @@
         }
     </style>
 </head>
-<body>
-    <button class="print-btn no-print" onclick="window.print()">
-        PRINT SLIP
-    </button>
 
+<body>
+    <button class="print-btn no-print" onclick="window.print()">PRINT SLIP</button>
     <div class="slip-container">
-        <!-- Clinic & Doctor Header -->
         <table class="header-table">
             <tr>
-               
                 <td style="width: 60%; vertical-align: top;">
                     <h1 class="clinic-name">{{ Auth::user()->clinic->company_name }}</h1>
                     <div class="clinic-tagline">Your Health, Our Priority</div>
@@ -283,7 +287,7 @@
                     </div>
                 </td>
                 <td class="doctor-box" style="width: 40%;">
-                    <div class="doctor-name">{{ $patient->doctors->name .'  '. $patient->doctors->last_name }}</div>
+                    <div class="doctor-name">{{ $patient->doctors->name . '  ' . $patient->doctors->last_name }}</div>
                     <div class="doctor-dept">General Physician (MBBS, MD)</div>
                     <div class="token-badge">
                         {{ $patient->token_id }}
@@ -291,13 +295,11 @@
                 </td>
             </tr>
         </table>
-
-        <!-- Patient Details Bar -->
         <table class="patient-table">
             <tr>
                 <td style="width: 40%;">
                     <span class="label">Patient Name:</span>
-                    {{ $patient->patients->name  .'  '.  $patient->patients->last_name}}
+                    {{ $patient->patients->name . '  ' . $patient->patients->last_name }}
                 </td>
                 <td style="width: 28%;">
                     <span class="label">Age / Gender:</span>
@@ -325,8 +327,6 @@
                 </td>
             </tr>
         </table>
-
-        <!-- Main Rx Writing Area -->
         <table class="rx-layout-table">
             <tr>
                 <!-- Left Column: Vitals / Symptoms -->
@@ -379,8 +379,6 @@
                 </td>
             </tr>
         </table>
-
-        <!-- Follow-up & Doctor Signature -->
         <table class="signature-table">
             <tr>
                 <td style="vertical-align: bottom; font-size: 12px;">
@@ -388,18 +386,18 @@
                 </td>
                 <td class="sig-box">
                     <div class="sig-line">
-                        Dr. Rajesh Sharma's Signature
+                        {{ $patient->doctors->name . '  ' . $patient->doctors->last_name }} 's Signature
                     </div>
                 </td>
             </tr>
         </table>
-
-        <!-- Footer Instructions -->
         <div class="footer-note">
             <strong style="color: #14347A;">Instructions:</strong>
             <ul>
-                <li>Please arrive 15 minutes before your scheduled appointment time and bring previous medical records (if any).</li>
-                <li>For any queries or cancellation, please contact the clinic reception at the number mentioned above.</li>
+                <li>Please arrive 15 minutes before your scheduled appointment time and bring previous medical records
+                    (if any).</li>
+                <li>For any queries or cancellation, please contact the clinic reception at the number mentioned above.
+                </li>
             </ul>
             <div style="text-align: center; margin-top: 8px; font-style: italic; color: #14347A; font-weight: bold;">
                 Thank you for choosing us. We wish you a speedy recovery!
@@ -407,4 +405,5 @@
         </div>
     </div>
 </body>
+
 </html>

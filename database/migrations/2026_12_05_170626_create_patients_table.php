@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
+            $table->string('uhid')->nullable();
             $table->string('token_id')->nullable();
             $table->string('txnNo')->nullable();
             $table->dateTime('appointment_date');
