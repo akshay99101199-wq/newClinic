@@ -13,26 +13,22 @@ class AssignPerimissionTableSeeder extends Seeder
     public function run(): void
     {
         $modules = [
-
-            'RoleMaster' => ['create','read','edit','delete'],
-            'BranchMaster' => ['create','read','edit','delete'],
-            'Employee' => ['create','read','edit','delete'],
+            'Role' => ['create','read','edit','delete'],
+            'Company' => ['create','read','edit','delete'],
             'GroupMaster' => ['create','read','edit','delete'],
             'LedgerMaster' => ['create','read','edit','delete'],
             'FinacialYear' => ['create','read','edit','delete'],
-            'EmployeeMaster' => ['create','read','edit','delete'],
+            'Department' => ['create','read','edit','delete'],
+            'Patient' => ['create','read','edit','delete'],
             'AssignPermission' => ['create','read','edit','delete'],
-
+            'Employee' => ['create','read','edit','delete'],
         ];
 
         Schema::disableForeignKeyConstraints();
-
         DB::table('user_permissions')->truncate();
         DB::table('assign_perimissions')->truncate();
 
         Schema::enableForeignKeyConstraints();
-
-
         AssignPerimission::truncate();
         foreach ($modules as $module => $actions) {
             foreach ($actions as $action) {

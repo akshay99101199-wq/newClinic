@@ -170,7 +170,7 @@
                                     </a>
                                 </li>  --}}
 
-                                
+
                             </ul>
                         </li>
 
@@ -209,6 +209,27 @@
                             </ul>
                         </li>
 
+                         <li
+                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'active subdrop' : '' }}">
+
+                            <a href="javascript:void(0);"
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'subdrop' : '' }}">
+
+                                <i class="ti ti-user-edit fs-16 me-2"></i>
+                                <span>Lab</span>
+                                <span class="menu-arrow"></span>
+                            </a>
+
+                            <ul
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['labdashbaord']) ? 'display: block;' : '' }}">
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'labdashbaord']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'labdashbaord' ? 'active' : '' }}">
+                                        Lab Dashboard
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
                         {{--  <li class="submenu">
                             <a href="javascript:void(0);"><i
@@ -264,8 +285,8 @@
                     </ul>
                 </li>
 
-               
-                
+
+
                 {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Inventory</h6>
                     <ul>

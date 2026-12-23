@@ -168,6 +168,9 @@ class CommonController extends Controller
                 // $data['ledgerCode'] = 'LR' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
                 return view('portal.masters.Ledger.index', $data);
             break;
+            case 'labdashbaord':
+                return view('portal.lab.dashboard');
+            break;
         }
     }
 
