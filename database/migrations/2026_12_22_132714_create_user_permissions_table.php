@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('user_permissions', function (Blueprint $table) {
             $table->id();
+             $table->unsignedBigInteger('role_Id');
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('assign_perimission_id');
+            // $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            // $table->foreign('assign_perimission_id')->references('id')->on('assign_perimissions')->onDelete('cascade');
             $table->timestamps();
         });
     }

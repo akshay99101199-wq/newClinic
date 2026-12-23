@@ -29,7 +29,25 @@ class CommonController extends Controller
                 return view('portal.role.index');
                 break;
             case 'employee':
-                return view('portal.user.index');
+                 $data['branches'] = Company::where('status', 'active')->where('id','!=','1')->get();
+                $data['countries'] = Country::orderBy('id','ASC')->get();
+                $data['states'] = State::orderBy('id','ASC')->get();
+                $data['cities'] = City::orderBy('id','ASC')->get();
+                $data['roles'] = Role::whereNotIn('id', [1, 2])->get();
+                $data['departments'] = Department::orderBy('id','ASC')->get();
+                $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
+                 // Group permissions by module
+                $allPerms = DB::table('assign_perimissions')->get();
+                
+                $grouped = [];
+                foreach ($allPerms as $p) {
+                    if (strpos($p->module_name, '.') !== false) {
+                        [$module, $action] = explode('.', $p->module_name);
+                        $grouped[$module][] = $action;
+                    }
+                }
+                $data['groupedPermissions'] = $grouped;
+                return view('portal.user.index',$data);
                 break;
             case 'department':
                  return view('portal.department.index');
@@ -40,20 +58,9 @@ class CommonController extends Controller
                 $data['countries'] = Country::orderBy('id','ASC')->get();
                 $data['states'] = State::orderBy('id','ASC')->get();
                 $data['cities'] = City::orderBy('id','ASC')->get();
-                $data['roles'] = Role::where('id','!=','1')->get();
+                $data['roles'] = Role::whereNotIn('id', [1, 2])->get();
                 $data['departments'] = Department::orderBy('id','ASC')->get();
                 $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
-
-                // Group permissions by module
-                // $allPerms = DB::table('assign_perimissions')->get();
-                // $grouped = [];
-                // foreach ($allPerms as $p) {
-                //     if (strpos($p->module_name, '.') !== false) {
-                //         [$module, $action] = explode('.', $p->module_name);
-                //         $grouped[$module][] = $action;
-                //     }
-                // }
-                // $data['groupedPermissions'] = $grouped;
                 // dd($data);
                 return view('portal.user.create',$data);
                 break;

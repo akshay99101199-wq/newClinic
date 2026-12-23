@@ -194,30 +194,26 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title" id="modal-title">Add New Role</h4>
-                        <button type="button" class="btn-close custom-btn-close p-0" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button" class="btn-close custom-btn-close p-0" onclick="closeModal()">
                             <i class="ti ti-x"></i>
                         </button>
                     </div>
-                    <form id="testCategoryForm" enctype="multipart/form-data">
+                    <form id="testCategoryForm" action="{{ route('laboratory') }}" method="Post" enctype="multipart/form-data">
+                        {{ csrf_field() }}
                         <div class="modal-body pb-0">
                             <div class="row">
                                 <input type="text" hidden name="role_id" id="role_id">
                                 <div class="mb-3">
                                     <label class="form-label">Category Name</label>
-                                    <input type="text" class="form-control" placeholder="Enter category name">
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Category Code</label>
-                                    <input type="text" class="form-control" placeholder="Enter category code">
+                                    <input type="text" class="form-control" name="testcategory" id="testcategory" placeholder="Enter category name">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Description</label>
-                                    <textarea class="form-control" rows="2"></textarea>
+                                    <textarea class="form-control" name="description" id="description" rows="2"></textarea>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Status</label>
-                                    <select class="form-select">
+                                    <select class="form-select" name="status" id="status">
                                         <option value="active">Active</option>
                                         <option value="inactive">Inactive</option>
                                     </select>
@@ -232,34 +228,19 @@
                 </div>
             </div>
         </div>
-
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <!-- DataTables core -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-
-    <!-- Bootstrap 5 integration -->
     <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
-
-    <!-- DataTables Buttons -->
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <!-- Excel -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-    <!-- PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-
-    <!-- Excel + PDF buttons -->
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
-
     <script src="{{ asset('public') }}/assets/js/datatable.js"></script>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/fontawesome.min.js"></script>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
     {{--  <script src="{{ asset('public') }}/assets/js/datatable.js"></script>  --}}
     {{--  <script src="{{ asset('public') }}/assets/js/bootstrap.bundle.min.js"></script>  --}}
@@ -290,7 +271,95 @@
             $('#testCategoryForm')[0].reset();
             $('#testCategoryModal').modal('show');
         }
+
+        function closeModal() {
+            $('#testCategoryForm')[0].reset();
+            $('#testCategoryModal').modal('hide');
+        }
+
         $(document).ready(function() {
+            $('#testCategoryForm').validate({
+                rules: {
+                    testcategory: {
+                        required: true
+                    },
+                    description :{
+                        required : true
+                    },
+                    status :{
+                        required : true
+                    }
+                },
+                messages: {
+                    testcategory: {
+                        required: "Please Enter Category"
+                    },
+                    description :{
+                        required : "Please Enter Description"
+                    },
+                    status :{
+                        required : "Please Select Status"
+                    }
+                },
+                errorElement: 'p',
+                errorPlacement: function(error, element) {
+                    error.addClass('text-danger', 'red');
+                    error.insertAfter(element);
+                },
+                submitHandler: function() {
+                    $('#testCategoryForm').append(
+                        '<input type="hidden" name="actionType" value="testCategoryInsertUpdate">');
+                    var form = $('#testCategoryForm');
+                    form.ajaxSubmit({
+                        dataType: 'json',
+                        beforeSubmit: function() {
+                            form.find('button[type="submit"]').html('Please wait...').attr(
+                                'disabled', true).addClass('btn-secondary');
+                        },
+                        complete: function() {
+                            form.find('button[type="submit"]').html('Add Category').attr(
+                                'disabled', false).removeClass('btn-secondary');
+                        },
+                        success: function(res) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
+                                form[0].reset();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: res.message,
+                                    timer: 1000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    $('#testCategoryModal').modal('hide');
+                                    $('#datatable').dataTable().api().ajax.reload();
+                                });
+
+                            } else {
+                                $(res.errors, function(field, error) {
+                                    let input = $('[name="' + field + '"]');
+                                    input.addClass('.is-invalid');
+
+                                    if (input.next('.validation-errors').length ===
+                                        0) {
+                                        input.after(
+                                            '<p class="text-danger validation-errors">' +
+                                            error[0] + '</p>');
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                title: "Technical Error",
+                                text: xhr.responseJSON?.message ||
+                                    "Unable to process your request. Please try again later.",
+                                icon: "error"
+                            });
+                        }
+                    });
+                }
+            });
+
             // Initialize Datepicker
             $(".customdate").datepicker({
                 dateFormat: "dd-mm-yy",

@@ -40,7 +40,7 @@
         </div>
     </div>
 
-    
+
 
     <div class="modal fade" id="delete_modal">
         <div class="modal-dialog modal-dialog-centered modal-sm">
@@ -181,10 +181,7 @@
             $('#modal-title').text('Add New Role');
         }
 
-        function closeModal() {
-            $('#roleForm')[0].reset();
-            $('#roleModal').modal('hide');
-        }
+        
 
         function editRole(id) {
             let actionType = 'editRole';

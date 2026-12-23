@@ -18,7 +18,8 @@ class DatabaseSeeder extends Seeder
             GerenalSettingSeeder::class,
             CompanySeeder::class,
             GroupMasterTableSeeder::class,
-            LedgerMasterSeeder::class
+            LedgerMasterSeeder::class,
+            AssignPerimissionTableSeeder::class
         ]);
     }
 }
