@@ -221,11 +221,17 @@
                             </a>
 
                             <ul
-                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['labdashbaord']) ? 'display: block;' : '' }}">
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['labdashbaord','labCategory']) ? 'display: block;' : '' }}">
                                 <li>
                                     <a href="{{ route('pages', ['type' => 'labdashbaord']) }}"
                                         class="{{ request()->routeIs('pages') && request('type') == 'labdashbaord' ? 'active' : '' }}">
                                         Lab Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('pages', ['type' => 'labCategory']) }}"
+                                        class="{{ request()->routeIs('pages') && request('type') == 'labCategory' ? 'active' : '' }}">
+                                        Test Category
                                     </a>
                                 </li>
                             </ul>

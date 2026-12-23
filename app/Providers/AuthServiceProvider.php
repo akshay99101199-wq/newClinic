@@ -16,7 +16,6 @@ class AuthServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-
         if (Schema::hasTable('assign_perimissions')) {
             AssignPerimission::all()->each(function ($permission) {
                 Gate::define($permission->module_name, function ($user) use ($permission) {

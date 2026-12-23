@@ -8,7 +8,7 @@
                     {{--  <h2 class="mb-1">Welcome, {{ Auth::user()->name }}</h3>  --}}
                 </div>
                 <div>
-                    <button class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#testCategoryModal">
+                    <button class="btn btn-primary mb-2" data-bs-toggle="modal" onclick="addTestCategories()">
                         <i class="ti ti-plus me-1"></i>Test Category
                     </button>
 
@@ -180,45 +180,9 @@
             </div>  --}}
         </div>
     </div>
-   
- 
-    {{-- 1. TEST CATEGORY MODAL --}}
-    <div class="modal fade" id="testCategoryModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Test Category</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Category Name</label>
-                        <input type="text" class="form-control" placeholder="Enter category name">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Category Code</label>
-                        <input type="text" class="form-control" placeholder="Enter category code">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Description</label>
-                        <textarea class="form-control" rows="2"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Status</label>
-                        <select class="form-select">
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                    <button class="btn btn-primary">Save Category</button>
-                </div>
-            </div>
-        </div>
-    </div>
 
+
+   
 
     {{-- 2. TEST MASTER MODAL --}}
     <div class="modal fade" id="testMasterModal" tabindex="-1">
@@ -881,8 +845,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 @push('script')
-  
 @endpush

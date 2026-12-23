@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/animate.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/tabler-icons/tabler-icons.min.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/css/style.css">
     <link rel="stylesheet" href="{{ asset('public') }}/assets/plugins/flatpickr/flatpickr.min.css">
@@ -189,6 +189,50 @@
         @yield('content')
         @include('portal.layouts.footer')
 
+        <div class="modal fade" id="testCategoryModal">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="modal-title">Add New Role</h4>
+                        <button type="button" class="btn-close custom-btn-close p-0" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <i class="ti ti-x"></i>
+                        </button>
+                    </div>
+                    <form id="testCategoryForm" enctype="multipart/form-data">
+                        <div class="modal-body pb-0">
+                            <div class="row">
+                                <input type="text" hidden name="role_id" id="role_id">
+                                <div class="mb-3">
+                                    <label class="form-label">Category Name</label>
+                                    <input type="text" class="form-control" placeholder="Enter category name">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Category Code</label>
+                                    <input type="text" class="form-control" placeholder="Enter category code">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-select">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary me-2" onclick="closeModal()">Cancel</button>
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Add Role</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
@@ -214,9 +258,9 @@
 
     <script src="{{ asset('public') }}/assets/js/datatable.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/fontawesome.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
     {{--  <script src="{{ asset('public') }}/assets/js/datatable.js"></script>  --}}
     {{--  <script src="{{ asset('public') }}/assets/js/bootstrap.bundle.min.js"></script>  --}}
     <script src="{{ asset('public') }}/assets/js/feather.min.js"></script>
@@ -241,6 +285,11 @@
     <script src="{{ asset('public') }}/assets/plugins/quill/quill.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
     <script>
+        function addTestCategories()
+        {
+            $('#testCategoryForm')[0].reset();
+            $('#testCategoryModal').modal('show');
+        }
         $(document).ready(function() {
             // Initialize Datepicker
             $(".customdate").datepicker({
@@ -315,7 +364,6 @@
 
 
         function datatableSetup(urls, datas, onDraw = function() {}, ele = "#datatable", element = {}) {
-
             var options = {
                 processing: true,
                 serverSide: true,
@@ -389,11 +437,13 @@
                     },
 
                     beforeSubmit: function() {
-                        $('#searchForm').find('button:submit').html('Loading').attr("disabled", true).addClass('btn-secondary');
+                        $('#searchForm').find('button:submit').html('Loading').attr("disabled", true).addClass(
+                            'btn-secondary');
                     },
 
                     complete: function() {
-                        $('#searchForm')    .find('button:submit')  .html('Search')   .attr("disabled", false)   .removeClass('btn-secondary');
+                        $('#searchForm').find('button:submit').html('Search').attr("disabled", false).removeClass(
+                            'btn-secondary');
                     },
 
                     error: function(response) {}
@@ -412,45 +462,45 @@
 
             return DT;
         }
-
-
     </script>
     <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const editorElement = document.getElementById('employeeAboutEditor');
+        document.addEventListener('DOMContentLoaded', function() {
+            const editorElement = document.getElementById('employeeAboutEditor');
 
-    if (!editorElement) {
-        console.error('Employee About editor element not found');
-        return;
-    }
+            if (!editorElement) {
+                console.error('Employee About editor element not found');
+                return;
+            }
 
-    // Avoid initializing the same editor twice
-    if (editorElement.classList.contains('ql-container')) {
-        return;
-    }
+            // Avoid initializing the same editor twice
+            if (editorElement.classList.contains('ql-container')) {
+                return;
+            }
 
-    const quill = new Quill(editorElement, {
-        theme: 'snow',
-        modules: {
-            toolbar: [
-                [{ header: [1, 2, 3, false] }],
-                ['bold', 'italic', 'underline'],
-                ['clean']
-            ]
-        },
-        formats: ['header', 'bold', 'italic', 'underline']
-    });
+            const quill = new Quill(editorElement, {
+                theme: 'snow',
+                modules: {
+                    toolbar: [
+                        [{
+                            header: [1, 2, 3, false]
+                        }],
+                        ['bold', 'italic', 'underline'],
+                        ['clean']
+                    ]
+                },
+                formats: ['header', 'bold', 'italic', 'underline']
+            });
 
-    const form = editorElement.closest('form');
+            const form = editorElement.closest('form');
 
-    if (form) {
-        form.addEventListener('submit', function () {
-            document.getElementById('employeeAbout').value =
-                quill.getText().trim().slice(0, 60);
+            if (form) {
+                form.addEventListener('submit', function() {
+                    document.getElementById('employeeAbout').value =
+                        quill.getText().trim().slice(0, 60);
+                });
+            }
         });
-    }
-});
-</script>
+    </script>
 
     @stack('script')
 </body>

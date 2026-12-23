@@ -171,6 +171,10 @@ class CommonController extends Controller
             case 'labdashbaord':
                 return view('portal.lab.dashboard');
             break;
+            case 'labCategory':
+                return view('portal.lab.category.index');
+            break;
+            
         }
     }
 
