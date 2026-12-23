@@ -1,98 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-
-	<!-- Meta Tags -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Dreams POS is a powerful Bootstrap based Inventory Management Admin Template designed for businesses, offering seamless invoicing, project tracking, and estimates.">
-	<meta name="keywords" content="inventory management, admin dashboard, bootstrap template, invoicing, estimates, business management, responsive admin, POS system">
-	<meta name="author" content="Dreams Technologies">
-	<meta name="robots" content="index, follow">
-	<title>Dreams POS - Inventory Management & Admin Dashboard Template</title>
+	<title>Coming Soon Hospital</title>
 
-	<!-- Favicon -->
-	<link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png">
+	<!-- Bootstrap 5 -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-	<!-- Apple Touch Icon -->
-	<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-	
-	<!-- Bootstrap CSS -->
-	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-	
-	<!-- animation CSS -->
-	<link rel="stylesheet" href="assets/css/animate.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-	<!-- Datatable CSS -->
-	<link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
-	
-	<!-- Fontawesome CSS -->
-	<link rel="stylesheet" href="assets/plugins/fontawesome/css/fontawesome.min.css">
-	<link rel="stylesheet" href="assets/plugins/fontawesome/css/all.min.css">
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			font-family: 'Segoe UI', sans-serif;
+			background: #f8fbff;
+		}
 
-	<!-- Main CSS -->
-	<link rel="stylesheet" href="assets/css/style.css">
-	
+		.error-section {
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 40px 0;
+			overflow: hidden;
+			background: linear-gradient(135deg, #f8fbff, #eef7ff);
+		}
+
+		.error-image img {
+			width: 100%;
+			max-width: 600px;
+			height: auto;
+			object-fit: contain;
+		}
+
+
+		.coming-content {
+			width: 100%;
+			text-align: center;
+			padding: 30px 20px;
+		}
+
+		/* Coming Soon Heading */
+		.coming-title {
+			font-size: clamp(45px, 5vw, 76px);
+			font-weight: 800;
+			color: #103b70;
+			letter-spacing: 0px;
+			margin-bottom: 22px;
+			line-height: 1.15;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		.coming-title span {
+			color: #0879e8;
+		}
+
+		/* Description */
+		.coming-description {
+			font-size: 19px;
+			line-height: 1.6;
+			color: #526582;
+			max-width: 550px;
+			margin: 0 auto 35px;
+		}
+
+		/* Be Ready Button */
+		.coming-ready {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 15px;
+			min-width: 260px;
+			padding: 18px 35px;
+			border-radius: 50px;
+			background: #dceaff;
+			color: #064a99;
+			font-size: 21px;
+			font-weight: 700;
+		}
+
+		.coming-ready i {
+			font-size: 25px;
+		}
+
+		/* Footer */
+		.coming-footer {
+			margin-top: 30px;
+		}
+
+		.coming-divider {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 20px;
+			margin-bottom: 18px;
+		}
+
+		.coming-divider span {
+			width: 150px;
+			height: 2px;
+			background: #c9dcf4;
+		}
+
+		.coming-divider i {
+			color: #103b70;
+			font-size: 17px;
+		}
+
+		.coming-footer p {
+			color: #103b70;
+			font-size: 20px;
+			font-style: italic;
+			font-weight: 500;
+		}
+
+		.error-actions {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.error-home-btn,
+		.error-service-btn {
+			width: 280px;
+			max-width: 100%;
+			padding: 15px 20px;
+			border-radius: 50px;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			gap: 12px;
+			text-decoration: none;
+			font-size: 16px;
+			font-weight: 700;
+			transition: all .3s ease;
+		}
+
+		.error-home-btn {
+			background: linear-gradient(135deg, #168ce5, #0755a5);
+			color: #fff;
+			box-shadow: 0 7px 18px rgba(15, 110, 195, .2);
+		}
+
+		.error-home-btn:hover {
+			background: #103b70;
+			color: #fff;
+			transform: translateY(-3px);
+		}
+
+		/* Tablet */
+		@media (max-width: 991px) {
+			.coming-title {
+				font-size: 55px;
+			}
+
+			.coming-footer {
+				margin-top: 50px;
+			}
+		}
+
+		/* Mobile */
+		@media (max-width: 767px) {
+			.coming-content {
+				padding: 15px 5px;
+			}
+
+			.coming-title {
+				font-size: 45px;
+				letter-spacing: -2px;
+			}
+
+			.coming-description {
+				font-size: 15px;
+			}
+
+			.coming-ready {
+				min-width: 220px;
+				font-size: 18px;
+				padding: 15px 25px;
+			}
+
+			.coming-footer {
+				margin-top: 40px;
+			}
+
+			.coming-divider span {
+				width: 75px;
+			}
+
+			.coming-footer p {
+				font-size: 17px;
+			}
+		}
+	</style>
 </head>
 
-<body class="error-page">
-	<div id="global-loader" >
-		<div class="whirly-loader"> </div>
-	</div>
-	<!-- Main Wrapper -->
-	<div class="main-wrapper">
-		<div class="comming-soon-pg w-100">
-			<div class="coming-soon-box">
-				<div class="pos-logo">
-					<img src="assets/img/logo-small.png" alt="Img">
-				</div>
-				<span>Our Website is</span>
-				<h1><span> COMING </span> SOON </h1>
-				<p>Please check back later, We are working hard  to get everything  just  right.</p>
-				<ul class="coming-soon-timer">
-					<li><span class="days">54</span>days</li>
-					<li class="seperate-dot">:</li>
-					<li><span class="hours">10</span>Hrs</li>
-					<li class="seperate-dot">:</li>
-					<li><span class="minutes">47</span>Min</li>
-					<li class="seperate-dot">:</li>
-					<li><span class="seconds">00</span>Sec</li>
-				</ul>
-				<div class="subscribe-form">
-					<div class="mb-3">
-						<label class="form-label">Subscribe to get notified!</label>
-						<input type="email" class="form-control" placeholder="Enter Your Email">
-						<a href="#" class="btn btn-primary subscribe-btn">Subscribe</a>
+<body>
+
+	<section class="error-section">
+		<div class="container">
+			<div class="row align-items-center justify-content-center g-4">
+
+				<!-- Left Side Image -->
+				<div class="col-lg-6 col-md-6 col-12">
+					<div class="error-image text-center">
+						<img src="{{asset('public/assets/images/comingsoon.png')}}"
+							alt="Illustration">
 					</div>
 				</div>
-				<ul class="social-media-icons">
-					<li><a href="javascript:void(0);"><i class="fab fa-facebook-f"></i></a></li>
-					<li><a href="javascript:void(0);"><i class="fab fa-instagram"></i></a></li>
-					<li><a href="javascript:void(0);"><i class="fab fa-twitter"></i></a></li>
-					<li><a href="javascript:void(0);"><i class="fab fa-pinterest-p"></i></a></li>
-					<li><a href="javascript:void(0);"><i class="fab fa-linkedin"></i></a></li>
-				</ul>
+
+				<!-- Right Side Content -->
+				<div class="col-lg-6 col-md-6 col-12">
+					<div class="coming-content">
+
+						<h1 class="coming-title">
+							Coming <span>Soon</span>
+						</h1>
+
+
+						<p class="coming-description">
+							We're building something exceptional to make healthcare
+							management smarter, simpler, and more efficient.
+							Stay tuned for an enhanced experience!
+						</p>
+						<div class="coming-ready">
+							<i class="fa-solid fa-rocket"></i>
+							<span>Be Ready!</span>
+						</div>
+
+						 <div class="error-actions mt-5">
+
+                            <a href="{{ route('home') }}" class="error-home-btn">
+                                <i class="fa-solid fa-house"></i>
+                                Go Back to Dashboard
+                            </a>
+
+                        </div>
+
+						<div class="coming-footer">
+							<div class="coming-divider">
+								<span></span>
+								<i class="fa-solid fa-heart"></i>
+								<span></span>
+							</div>
+
+							<p>Thanks for your patience!</p>
+						</div>
+
+					</div>
+				</div>
+
 			</div>
 		</div>
-	</div>
-	<!-- /Main Wrapper -->
-	  
+	</section>
 
-
-	<!-- Feather Icon JS -->
-	<script src="assets/js/feather.min.js"></script>
-
-	<!-- Slimscroll JS -->
-	<script src="assets/plugins/simplebar/simplebar.min.js"></script>
-
-	
-	<!-- Bootstrap Core JS -->
-	<script src="assets/js/bootstrap.bundle.min.js"></script>
-	
-	<!-- Custom JS -->
-	<script src="assets/js/script.js"></script>
-	
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

@@ -252,9 +252,9 @@
                             $isIpdPage = request()->routeIs('ipd.pages')
                                 && in_array(request('type'), array_keys($ipdPages), true);
                         @endphp
-                        <li class="submenu {{ $isIpdPage ? 'active subdrop' : '' }}">
+                        <li class="submenu">
                             <a href="javascript:void(0);" class="{{ $isIpdPage ? 'subdrop' : '' }}">
-                                <i class="ti ti-user-edit fs-16 me-2"></i>
+                                <i class="ti ti-hospital fs-16 me-2"></i>
                                 <span>IPD</span>
                                 <span class="menu-arrow"></span>
                             </a>

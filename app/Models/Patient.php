@@ -46,4 +46,8 @@ class Patient extends Model
     {
         return $this->belongsTo(User::class,'patient_id','id');
     }
+    public function ipdAdmissions()
+    {
+        return $this->hasMany(IPDAdmission::class, 'patient_id');
+    }
 }
