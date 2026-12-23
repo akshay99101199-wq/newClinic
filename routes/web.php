@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\Customer\OpdAppointmentController;
+use App\Http\Controllers\Admin\Customer\IpdAppointmentController;
 use App\Http\Controllers\Admin\HRM\CompanyController;
 use App\Http\Controllers\Admin\HRM\DepartmentController;
 use App\Http\Controllers\Admin\HRM\EmployeeController;
@@ -56,6 +57,10 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     //____Laboratory
     Route::post('laboratory',[LaboratoryController::class,'allLabesData'])->name('laboratory');
 
+    
+    // IPD Routes
+    Route::get('ipd/{type}', [IpdAppointmentController::class, 'ipdPages'])->name('ipd.pages');
+    Route::post('ipdappointments',[IpdAppointmentController::class,'ipdAppointments'])->name('ipdappointments');
 
 });
 
