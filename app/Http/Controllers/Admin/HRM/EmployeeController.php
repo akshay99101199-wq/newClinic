@@ -1,16 +1,9 @@
 <?php
-
 namespace App\Http\Controllers\Admin\HRM;
 
 use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employee\EmployeeRequest;
-use App\Models\City;
-use App\Models\Company;
-use App\Models\Country;
-use App\Models\Department;
-use App\Models\Role;
-use App\Models\State;
 use App\Models\User;
 use App\Services\EmployeeService;
 use Exception;
@@ -18,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Throwable;
 
 class EmployeeController extends Controller
 {
@@ -27,29 +21,30 @@ class EmployeeController extends Controller
         $this->service = $service;
     }
 
-    public function employeeUpdateOrCreate(EmployeeRequest $post){
+    public function employeeUpdateOrCreate(EmployeeRequest $post)
+    {
         $actionType = $post->actionType;
-        switch($actionType){
+        switch ($actionType) {
             case 'InsertEmployee':
-                try{
+                try {
                     $data = $post->validated();
                     Log::info('Ledger Request Debug', [
-                        'all_data' => $post->all(),
+                        'all_data'       => $post->all(),
                         'validated_data' => $data,
                     ]);
 
                     $data = $this->service->employeeUpdateOrCreate($post);
-                    $msg = $post->id ? "Record Updated Successfull...!" : "Record Created Successfull...!";
-                    if($data == true){
+                    $msg  = $post->id ? "Record Updated Successfull...!" : "Record Created Successfull...!";
+                    if ($data == true) {
                         return ResponseHelper::success($msg);
-                    }else{
+                    } else {
                         return ResponseHelper::failed("Some Technical Issue");
                     }
 
-                }catch(Exception $e){
-                    return ResponseHelper::failed($e->getMessage(),$e->getLine());
+                } catch (Exception $e) {
+                    return ResponseHelper::failed($e->getMessage(), $e->getLine());
                 }
-            break;
+                break;
             // case 'editEmployee':
             //     // dd($post->all());
             //     try{
@@ -59,12 +54,11 @@ class EmployeeController extends Controller
             //             'validated_data' => $data,
             //         ]);
 
-                    
             //     }catch(Exception $e){
             //         return ResponseHelper::failed($e->getMessage(),$e->getLine());
             //     }
             // break;
-            default :
+            default:
                 return view('errors::404');
         }
     }
@@ -72,218 +66,140 @@ class EmployeeController extends Controller
     public function assignPermissions(Request $post)
     {
         $actionType = $post->actionType;
-
         switch ($actionType) {
-
-            // GET EMPLOYEE + ALL PERMISSIONS
             case 'getEmployeeData':
-
                 try {
-
-                    $validator = Validator::make($post->all(), [
-                        'id' => 'required|exists:users,id',
-                    ]);
-
+                    $rules = array('id' => 'required|exists:users,id');
+                    $validator = Validator::make($post->all(),$rules);
                     if ($validator->fails()) {
-                        return response()->json([
-                            'status' => false,
-                            'errors' => $validator->errors(),
-                        ]);
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()], 422);
                     }
 
                     $user = User::where('id', $post->id)->first();
-
-                    // Get all available permissions
-                    $allPermissions = DB::table('assign_perimissions')
-                        ->orderBy('module_name')
-                        ->get();
-
-                    // Group permissions module-wise
+                    if(!$user){
+                        return response()->json(['status' => "failed",'messages' => "Record Not Found"], 422);
+                    }
+                    $allPermissions = DB::table('assign_perimissions')->orderBy('module_name')->get();
                     $permissionList = [];
-
                     foreach ($allPermissions as $permission) {
-
                         $parts = explode('.', $permission->module_name);
-
                         if (count($parts) != 2) {
                             continue;
                         }
 
                         $module = $parts[0];
                         $action = $parts[1];
-
                         $permissionList[$module][$action] = $permission->id;
                     }
 
-                    // Get assigned permissions
                     $assignedPermissions = [];
-
                     if ($user) {
-
                         $assignedPermissions = DB::table('user_permissions as up')
-                            ->join(
-                                'assign_perimissions as ap',
-                                'ap.id',
-                                '=',
-                                'up.assign_perimission_id'
-                            )
+                            ->join('assign_perimissions as ap','ap.id','=','up.assign_perimission_id')
                             ->where('up.user_id', $user->id)
                             ->pluck('ap.module_name')
                             ->toArray();
                     }
-
+                 
                     return response()->json([
-                        'status' => true,
-                        'user' => $user,
+                        'status'         => 'success',
+                        'user'           => $user,
                         'permissionList' => $permissionList,
-                        'permissions' => $assignedPermissions,
+                        'permissions'    => $assignedPermissions,
                     ]);
 
-                } catch (\Throwable $e) {
-
-                    return response()->json([
-                        'status' => false,
-                        'message' => $e->getMessage(),
-                    ]);
+                } catch (Throwable $e) {
+                    return response()->json(['status'  => "failed",'message' => $e->getMessage(),]);
                 }
 
                 break;
-
-            // CREATE / UPDATE USER PERMISSIONS
             case 'permissionSave':
-
-                $validator = Validator::make($post->all(), [
-                    'branchId' => 'required',
-                    'roleId' => 'required|exists:role_masters,id',
-                    'emp_id' => 'required|exists:employees,id',
-                    'username' => 'required|string',
-                    'password' => 'nullable|string|min:6',
-                    'permissions' => 'nullable|array',
-                ]);
-
-                if ($validator->fails()) {
-                    return response()->json([
-                        'status' => false,
-                        'errors' => $validator->errors(),
-                    ]);
-                }
-
                 DB::beginTransaction();
-
                 try {
-
-                    $employee = Employee::findOrFail($post->emp_id);
-
-                    $role = RoleMaster::findOrFail($post->roleId);
-
-                    // Existing user
-                    $existingUser = User::where('emp_id', $employee->id)->first();
-
-                    // Username unique validation
-                    $usernameExists = User::where('username', $post->username)
-                        ->when($existingUser, function ($query) use ($existingUser) {
-                            $query->where('id', '!=', $existingUser->id);
-                        })
-                        ->exists();
-
-                    if ($usernameExists) {
-
-                        DB::rollBack();
-
-                        return response()->json([
-                            'status' => false,
-                            'message' => 'Username already exists.',
-                        ]);
+                    $rules = array(
+                        'emp_id'        => 'required|exists:users,id',
+                        'permissions'   => 'nullable|array',
+                        'permissions.*' => 'nullable|array',
+                    );
+                    $validator = Validator::make($post->all(),$rules);
+                    if ($validator->fails()) {
+                        return response()->json(['status' => "failed",'errors' => $validator->errors()], 422);
                     }
 
-                    // Create / Update User
-                    $user = User::updateOrCreate(
-                        [
-                            'emp_id' => $employee->id,
-                        ],
-                        [
-                            'name' => $employee->name,
-                            'email' => $employee->email,
-                            'mobile' => $employee->mobile,
-                            'branchId' => $post->branchId,
-                            'role_id' => $post->roleId,
-                            'username' => $post->username,
-                            'userType' => $role->slug,
-                            'status' => '1',
+                    $user = User::find($post->emp_id);
+                    if(!$user){
+                        return response()->json(['status' => "failed",'messages' => "Record Not Found"], 422);
+                    }
 
-                            'password' => !empty($post->password)
-                                ? bcrypt($post->password)
-                                : ($existingUser->password ?? bcrypt('123456')),
-                        ]
-                    );
-
-                    // Delete old permissions
-                    DB::table('user_permissions')
+                    // Get existing permissions
+                    $existingPermissions = DB::table('user_permissions')
                         ->where('user_id', $user->id)
-                        ->delete();
+                        ->pluck('assign_perimission_id')
+                        ->toArray();
 
-                    // Save selected permissions
-                    $insertData = [];
-
-                    if (!empty($post->permissions)) {
-
+                    // Get selected permissions
+                    $selectedPermissions = [];
+                    if ($post->has('permissions')) {
                         foreach ($post->permissions as $module => $actions) {
-
                             foreach ($actions as $action => $value) {
+                                if (! empty($value)) {
+                                    $permission = DB::table('assign_perimissions')
+                                        ->where('module_name', $module . '.' . $action)
+                                        ->first();
 
-                                if (empty($value)) {
-                                    continue;
-                                }
-
-                                $moduleName = $module . '.' . $action;
-
-                                $permission = DB::table('assign_perimissions')
-                                    ->where('module_name', $moduleName)
-                                    ->first();
-
-                                if ($permission) {
-
-                                    $insertData[] = [
-                                        'role_Id' => $post->roleId,
-                                        'user_id' => $user->id,
-                                        'assign_perimission_id' => $permission->id,
-                                        'created_at' => now(),
-                                        'updated_at' => now(),
-                                    ];
+                                    if ($permission) {
+                                        $selectedPermissions[] = $permission->id;
+                                    }
                                 }
                             }
                         }
                     }
 
-                    if (!empty($insertData)) {
-                        DB::table('user_permissions')->insert($insertData);
+                    $selectedPermissions = array_unique($selectedPermissions);
+                    $newPermissions = array_diff($selectedPermissions,$existingPermissions);
+                    $removedPermissions = array_diff($existingPermissions,$selectedPermissions);
+
+                    // Delete removed permissions
+                    if (! empty($removedPermissions)) {
+                        DB::table('user_permissions')
+                            ->where('user_id', $user->id)
+                            ->whereIn('assign_perimission_id', $removedPermissions)
+                            ->delete();
+                    }
+
+                    // Insert new permissions
+                    $inserts = [];
+                    foreach ($newPermissions as $permissionId) {
+                        $inserts[] = [
+                            'role_Id'               => $user->role_id,
+                            'user_id'               => $user->id,
+                            'assign_perimission_id' => $permissionId,
+                            'created_at'            => now(),
+                            'updated_at'            => now(),
+                        ];
+                    }
+
+                    if (! empty($inserts)) {
+                        DB::table('user_permissions')->insert($inserts);
                     }
 
                     DB::commit();
-
                     return response()->json([
-                        'status' => true,
-                        'message' => 'Permission saved successfully.',
-                    ]);
+                        'status'  => 'success',
+                        'message' => 'Permissions assigned successfully.',
+                    ], 200);
 
-                } catch (\Throwable $e) {
-
+                } catch (Throwable $e) {
                     DB::rollBack();
-
                     return response()->json([
-                        'status' => false,
+                        'status'  => "failed",
                         'message' => $e->getMessage(),
-                    ]);
+                    ], 400);
                 }
-
-                break;
+            break;
 
             default:
-
-                return response()->json([
-                    'status' => false,
-                    'message' => 'Invalid action type.',
-                ]);
+                return response()->json(['status'  => "failed",'message' => 'Invalid action type.',]);
         }
     }
 }

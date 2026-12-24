@@ -110,144 +110,87 @@
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Member Permission</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true"></span>
-                    </button>
+                    <h5 class="modal-title">Employee Permission</h5>
                 </div>
                 <form id="permissionForm" class="flex-grow-1 d-flex flex-column h-100">
-                    <div class="p-4 flex-shrink-0">
+                    <div class="p-1 flex-shrink-0">
                         <input type="hidden" name="permission_id" id="permission_id">
                         <input type="hidden" name="emp_id" id="emp_id" />
-
-                        <div class="row">
-                            <div class="col-md-3 mb-3">
-                                <label for="branchId" class="form-label">Branch</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="ri-building-line"></i></span>
-                                    <select name="branchId" id="branchId" class="form-select">
-                                        <option value="">Select Branch</option>
-                                        @if (!empty($branches))
-                                            @foreach ($branches as $row)
-                                                <option value="{{ $row->id }}">{{ ucwords($row->branch_name) }}</option>
-                                            @endforeach
-                                        @else
-                                            <option value="">Branch Not Available</option>
-                                        @endif
-                                    </select>
-                                </div>
-                                <div class="text-danger" id="branchId_errors"></div>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label for="roleId" class="form-label">Role</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="ri-shield-user-line"></i></span>
-                                    <select name="roleId" id="roleId" class="form-select">
-                                        <option value="">Select Role</option>
-                                        @if (!empty($roles))
-                                            @foreach ($roles as $row)
-                                                <option value="{{ $row->id }}">{{ ucwords($row->role_name) }}</option>
-                                            @endforeach
-                                        @else
-                                            <option value="">Role Not Available</option>
-                                        @endif
-                                    </select>
-                                </div>
-                                <div class="text-danger" id="roleId_errors"></div>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label for="username" class="form-label">User Name</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="ri-user-settings-line"></i></span>
-                                    <input type="text" class="form-control" name="username" id="username">
-                                </div>
-                                <div class="text-danger" id="username_errors"></div>
-                            </div>
-
-                            <div class="col-md-3 mb-3">
-                                <label for="password" class="form-label">Password</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="ri-lock-line"></i></span>
-                                    <input type="password" class="form-control" name="password" id="password">
-                                </div>
-                                <div class="text-danger" id="password_errors"></div>
-                            </div>
-                        </div>
-
-                        <hr>
-                        <h5 class="section-title">Module-wise Permissions</h5>
                     </div>
-
-                    <div class="permission-container px-4 pb-4">
-                        <div class="row g-3">
-                            @php
-                                $moduleIcons = [
-                                    'RoleMaster' => 'ri-user-settings-line',
-                                    'Employee' => 'ri-user-line',
-                                    'GroupMaster' => 'ri-group-line',
-                                    'LedgerMaster' => 'ri-book-open-line',
-                                    'BranchMaster' => 'ri-building-line',
-                                    'FinacialYear' => 'ri-calendar-line',
-                                    'EmployeeMaster' => 'ri-user-star-line',
-                                    'AssignPermission' => 'ri-shield-keyhole-line',
-                                    'Loan Intt. Master' => 'ri-percent-line',
-                                    'Saving Plan' => 'ri-safe-2-line',
-                                    'RecurringDepPlan' => 'ri-time-line',
-                                    'FixedDepPlan' => 'ri-lock-2-line',
-                                    'DailyDepPlan' => 'ri-history-line',
-                                    'KYC' => 'ri-fingerprint-line',
-                                    'AccountOpen' => 'ri-folder-open-line',
-                                    'Share' => 'ri-share-line',
-                                ];
-                            @endphp
-
-                            @if(isset($groupedPermissions))
-                                @foreach($groupedPermissions as $module => $actions)
-                                    @php
-                                        $icon = $moduleIcons[$module] ?? 'ri-settings-4-line';
-                                        $displayName = preg_replace('/(?<!^)[A-Z]/', ' $0', $module);
-                                        $baseName = str_replace(' Master', '', $displayName);
-                                    @endphp
-                                    <div class="col-md-4">
-                                        <div class="card h-100 mb-0">
-                                            <div class="card-header border-bottom">
-                                                <h6 class="card-title">
-                                                    <i class="{{ $icon }}"></i>{{ $displayName }}
-                                                </h6>
+                    <div class="permission-container px-2 pb-2">
+                        <div class="table-responsive border rounded"
+                            style="max-height: 450px; overflow-y: auto; overflow-x: auto;">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead class="table-light"
+                                    style="position: sticky; top: 0; z-index: 2;">
+                                    <tr>
+                                        <th style="width: 230px;">Section Category</th>
+                                        <th>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span>Permissions</span>
+                                                <div class="form-check mb-0">
+                                                    <input type="checkbox" class="form-check-input" id="selectall">
+                                                    <label class="form-check-label fw-semibold" for="selectall">
+                                                        Select All
+                                                    </label>
+                                                </div>
                                             </div>
-                                            <div class="card-body">
-                                                @foreach($actions as $action)
-                                                    @php
-                                                        $cleanAction = ucfirst($action);
-                                                        $id = strtolower(str_replace([' ', '.'], '_', $module . '_' . $action));
-                                                    @endphp
-                                                    <div class="d-flex justify-content-between align-items-center mb-3">
-                                                        <label class="form-check-label fs-13 fw-medium text-secondary"
-                                                            for="{{ $id }}">{{ $cleanAction }} {{ $baseName }}</label>
-                                                        <div class="form-check form-switch mb-0">
-                                                            <input class="form-check-input" type="checkbox"
-                                                                name="permissions[{{ $module }}][{{ $action }}]" id="{{ $id }}">
-                                                        </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (isset($groupedPermissions))
+                                        @foreach ($groupedPermissions as $module => $actions)
+                                            @php
+                                                $displayName = preg_replace('/(?<!^)[A-Z]/', ' $0', $module);
+                                                $rowId = strtolower(preg_replace('/[^a-zA-Z0-9]/', '_', $module));
+                                            @endphp
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check mb-0">
+                                                        <input type="checkbox" class="form-check-input select-module"
+                                                            id="module_{{ $rowId }}"
+                                                            data-module="{{ $rowId }}">
+
+                                                        <label class="form-check-label fw-semibold"
+                                                            for="module_{{ $rowId }}">
+                                                            {{ $displayName }}
+                                                        </label>
                                                     </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            @endif
+                                                </td>
+
+                                                <td>
+                                                    <div class="row">
+                                                        @foreach ($actions as $action)
+                                                            @php
+                                                                $cleanAction = ucfirst($action);
+                                                                $id =$rowId .'_' .strtolower(    preg_replace('/[^a-zA-Z0-9]/', '_', $action),);
+                                                            @endphp
+
+                                                            <div class="col-md-3 col-sm-6 py-1">
+                                                                <div class="form-check mb-1">
+                                                                    <input type="checkbox"
+                                                                        class="form-check-input permission-checkbox"
+                                                                        name="permissions[{{ $module }}][{{ $action }}]"
+                                                                        id="{{ $id }}"
+                                                                        data-module="{{ $rowId }}">
+
+                                                                    <label class="form-check-label"for="{{ $id }}">{{ $cleanAction }} {{ $displayName }}</label>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-
-                    <div class="offcanvas-footer mt-auto">
-                        <div class="d-flex justify-content-end w-100">
-                            <button type="button" class="btn btn-light border me-2"
-                                onclick="closePermissionOffcanvas()">Cancel</button>
-                            <button type="submit" class="btn btn-primary px-4 fw-bold">
-                                <i class="ri-save-line me-1"></i>Assign Permissions
-                            </button>
-                        </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light border me-2" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Assign Permissions</button>
                     </div>
                 </form>
             </div>
@@ -256,13 +199,54 @@
 @endsection
 @push('script')
     <script type="text/javascript">
+        $(document).ready(function() {
+            $('#selectall').on('change', function() {
+                let checked = $(this).is(':checked');
+                $('.permission-checkbox, .select-module').prop('checked', checked);
+            });
+
+            // Module Wise Select All
+            $(document).on('change', '.select-module', function() {
+
+                let module = $(this).data('module');
+                let checked = $(this).is(':checked');
+
+                $('.permission-checkbox[data-module="' + module + '"]')
+                    .prop('checked', checked);
+
+                updateGlobalCheckbox();
+            });
+
+            // Individual Permission Checkbox
+            $(document).on('change', '.permission-checkbox', function() {
+                let module = $(this).data('module');
+                let total = $('.permission-checkbox[data-module="' + module + '"]').length;
+                let checked = $('.permission-checkbox[data-module="' + module + '"]:checked').length;
+                $('.select-module[data-module="' + module + '"]')
+                    .prop('checked', total === checked);
+
+                updateGlobalCheckbox();
+            });
+
+            // Update Global Select All
+            function updateGlobalCheckbox() {
+                let total = $('.permission-checkbox').length;
+                let checked = $('.permission-checkbox:checked').length;
+                $('#selectall').prop('checked', total === checked);
+            }
+        });
+
+
+
         function permission(id) {
             let actionType = "getEmployeeData";
             $.ajax({
                 url: "{{ route('assignpermissions') }}",
                 type: "post",
                 data: {id,actionType},
-                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 beforeSend: function() {
                     Swal.fire({
                         title: 'Please wait...',
@@ -276,40 +260,33 @@
                 },
                 success: function(res) {
                     Swal.close();
-                    if (res.status == true) {
-                    $('#emp_id').val(res.user.id);
+                    if (res.status == "success") {
+                        $('#emp_id').val(res.user.id);
 
-                    if(res.user){
-                        $('#permission_id').val(res.user.id);
-                        $('#username').val(res.user.username);
-                        $('#branchId').val(res.user.branchId);
-                        $('#roleId').val(res.user.role_id);
-                    } else {
-                        // Clear fields for new user creation to avoid leakage
-                        $('#permission_id').val('');
-                        $('#username').val('');
-                        $('#branchId').val('');
-                        $('#roleId').val('');
-                        $('#password').val('');
-                    }
+                        if (res.user) {
+                            $('#permission_id').val(res.user.id);
+                        } else {
+                            $('#permission_id').val('');
+                        }
 
-                    // Clear all checkboxes before populating
-                    $('#permissionModal input[type="checkbox"]').prop('checked', false);
-
+                        // Clear all checkboxes before populating
+                        $('#permissionModal input[type="checkbox"]').prop('checked', false);
                         if (res.permissions && res.permissions.length > 0) {
                             res.permissions.forEach(function(permissionString) {
                                 let parts = permissionString.split('.');
-                                if(parts.length === 2){
+                                if (parts.length === 2) {
                                     let module = parts[0];
                                     let action = parts[1];
-                                    let selector = 'input[name="permissions[' + module + '][' + action + ']"]';
+                                    let selector = 'input[name="permissions[' + module + '][' + action +
+                                        ']"]';
                                     $(selector).prop('checked', true);
                                 }
                             });
                         }
                         $('#permissionModal').modal('show');
                     }
-                },error: function(xhr) {
+                },
+                error: function(xhr) {
                     Swal.close();
                     Swal.fire({
                         icon: 'error',
@@ -324,11 +301,8 @@
 
         $(document).on('submit', '#permissionForm', function(event) {
             event.preventDefault();
-
             let form = new FormData(this);
             form.append('actionType', 'permissionSave');
-
-
             $.ajax({
                 url: "{{ route('assignpermissions') }}",
                 type: 'post',
@@ -361,7 +335,7 @@
                         .attr('disabled', false)
                         .removeClass('btn-loading');
 
-                    if (res.status === true) {
+                    if (res.status == "success") {
                         Swal.fire({
                             icon: 'success',
                             title: 'Success',
@@ -369,11 +343,6 @@
                             timer: 2000,
                             showConfirmButton: false,
                             timerProgressBar: true,
-                            willClose: () => {
-                                closePermissionOffcanvas();
-                                window.location.href =
-                                    "{{ route('pages', ['type' => 'employee']) }}";
-                            }
                         });
                     } else {
                         $.each(res.errors, function(field, error) {
@@ -401,7 +370,8 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Server Error',
-                        text: xhr.responseJSON?.messages ||  'Something went wrong. Please try again.',
+                        text: xhr.responseJSON?.messages ||
+                            'Something went wrong. Please try again.',
                         confirmButtonText: 'OK',
                         confirmButtonColor: '#059669'
                     });
