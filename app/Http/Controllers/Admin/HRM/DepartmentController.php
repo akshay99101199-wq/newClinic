@@ -7,6 +7,7 @@ use App\Helper\ResponseHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Depart\DepartmentRequest;
 use App\Services\DepartmentService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -21,6 +22,9 @@ class DepartmentController extends Controller
         switch($actionType){
             case 'InsertDepartment':
                 try {
+                    if (!Auth::user()->hasPermission('Department',['create','edit'])) {
+                        abort(403);
+                    }
                     $dto = DepartmentDTO::fromArray($post->validated());
                     $department = $this->service->saveDepartment($dto);
                     if($department){
@@ -35,6 +39,9 @@ class DepartmentController extends Controller
                 }
             break;
             case "toggleStatus":
+                if (!Auth::user()->hasPermission('Department','edit')) {
+                    abort(403);
+                }
                 try {
                     $validated = $post->validated();
                     $result = $this->service->toggleStatus($validated['id'],$validated['status']);
@@ -50,6 +57,9 @@ class DepartmentController extends Controller
             break;
             case "editDepart":
                 try {
+                    if (!Auth::user()->hasPermission('Department','edit')) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->service->editDepart($validated['id']);
                     return ResponseHelper::success('Department Fatched Successfully!',$result);

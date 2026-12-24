@@ -14,6 +14,7 @@ use App\Http\Requests\Master\LedgerRequest;
 use App\Services\FinancialYearService;
 use App\Services\GroupService;
 use App\Services\LedgerMasterService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -30,6 +31,9 @@ class MastersController extends Controller
         switch($actionType){
             case "FinancialYearMaster":
                 try{
+                    if (!Auth::user()->hasPermission('FinacialYear',['create','edit'])) {
+                        abort(403);
+                    }
                     $dto = FinancialYearDTO::fromArray($post->validated());
                     $finacialYear = $this->service->saveFinancialYear($dto);
                     if($finacialYear){
@@ -45,6 +49,9 @@ class MastersController extends Controller
             break;
             case 'editFinancialYear':
                 try{
+                    if (!Auth::user()->hasPermission('FinacialYear',['read','edit'])) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->service->editFinancialYear($validated['id']);
                     return ResponseHelper::success('Financial Year Fatched Successfully!',$result);
@@ -55,6 +62,9 @@ class MastersController extends Controller
             break;
             case "toggleStatus":
                 try {
+                    if (!Auth::user()->hasPermission('FinacialYear',['read','edit'])) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->service->toggleStatus($validated['id'],$validated['status']);
                     return ResponseHelper::success('Financial Year Status Updated Successfully!');
@@ -72,6 +82,9 @@ class MastersController extends Controller
         switch($actionType){
             case 'groupInsert' :
                 try{
+                    if (!Auth::user()->hasPermission('GroupMaster',['create','edit'])) {
+                        abort(403);
+                    }
                     $data = $post->validated();
                     Log::info('Group Request Debug', [
                         'all_data' => $post->all(),
@@ -95,6 +108,9 @@ class MastersController extends Controller
 
             case 'editGroup' :
                 try{
+                    if (!Auth::user()->hasPermission('GroupMaster',['read','edit'])) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->groupService->editGroupMaster($validated['id']);
                     return ResponseHelper::success('Group Year Fatched Successfully!',$result);
@@ -106,6 +122,9 @@ class MastersController extends Controller
                 break;
             case 'deleteGroup':
                 try{
+                    if (!Auth::user()->hasPermission('GroupMaster','delete')) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->groupService->deleteGroupMaster($validated['id']);
                     return ResponseHelper::success('Group Deleted Successfully!',$result);
@@ -122,6 +141,9 @@ class MastersController extends Controller
         switch($actionType){
             case 'ledgerInsert' :
                 try{
+                    if (!Auth::user()->hasPermission('LedgerMaster',['create','edit'])) {
+                        abort(403);
+                    }
                     $data = $post->validated();
                     Log::info('Ledger Request Debug', [
                         'all_data' => $post->all(),
@@ -144,6 +166,9 @@ class MastersController extends Controller
                 break;
             case 'editLegders' :
                 try{
+                    if (!Auth::user()->hasPermission('LedgerMaster',['read','edit'])) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->legderservice->editLegders($validated['id']);
                     return ResponseHelper::success('Ledger Year Fatched Successfully!',$result);
@@ -155,6 +180,9 @@ class MastersController extends Controller
                 break;
             case 'deleteLedgers':
                 try{
+                    if (!Auth::user()->hasPermission('LedgerMaster','delete')) {
+                        abort(403);
+                    }
                     $validated = $post->validated();
                     $result = $this->legderservice->deleteLedgers($validated['id']);
                     return ResponseHelper::success('Ledger Deleted Successfully!',$result);

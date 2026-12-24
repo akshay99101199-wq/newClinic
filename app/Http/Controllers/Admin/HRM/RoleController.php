@@ -8,6 +8,7 @@ use App\Models\Role;
 use App\Services\RoleService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class RoleController extends Controller
@@ -22,6 +23,9 @@ class RoleController extends Controller
         switch($actionType){
             case 'roleInsert':
                 try {
+                    if (!Auth::user()->hasPermission('Role',['create','edit'])) {
+                        abort(403);
+                    }
                     $rules = array(
                         'role' => 'required|unique:roles,name,' . $post->role_id,
                         'slug' => 'required|unique:roles,slug,' . $post->slug,
@@ -45,6 +49,12 @@ class RoleController extends Controller
             break;
             case 'editRole':
                 try {
+                    if (!Auth::user()->hasPermission('Role',['read','edit'])) {
+                        abort(403);
+                    }
+                    if (!Auth::user()->hasPermission('Role',['read','edit'])) {
+                        abort(403);
+                    }
                     $rules = array(
                         'id' => 'required|exists:roles,id',
                     );

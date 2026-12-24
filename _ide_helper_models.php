@@ -41,10 +41,18 @@ namespace App\Models{
 
 namespace App\Models{
 /**
+ * @property int $id
+ * @property string|null $module_name
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \App\Models\User|null $users
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission whereModuleName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AssignPerimission whereUpdatedAt($value)
  */
 	class AssignPerimission extends \Eloquent {}
 }
@@ -201,7 +209,6 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string|null $old_diseases
  * @property-read \App\Models\GroupMaster|null $groups
  * @property-read \App\Models\LedgerMaster|null $ledgers
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger newModelQuery()
@@ -225,7 +232,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMemberType($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereMembershipNo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereNarration($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereOldDiseases($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereReferenceId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereSerialNo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GerenalLedger whereStatus($value)
@@ -300,6 +306,103 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
+ * @property string $admission_no
+ * @property int $patient_id
+ * @property int|null $doctor_id
+ * @property int|null $branch_id
+ * @property string $admission_date
+ * @property string|null $discharge_date
+ * @property string $status
+ * @property string|null $admission_note
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property-read \App\Models\Patient|null $patient
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereAdmissionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereAdmissionNo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereAdmissionNote($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereDischargeDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereDoctorId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission wherePatientId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDAdmission withoutTrashed()
+ */
+	class IPDAdmission extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $patient_code
+ * @property string $name
+ * @property string|null $gender
+ * @property string|null $date_of_birth
+ * @property int|null $age
+ * @property string|null $blood_group
+ * @property string $mobile
+ * @property string|null $alternate_mobile
+ * @property string|null $email
+ * @property string|null $address
+ * @property string|null $city
+ * @property string|null $state
+ * @property string|null $pincode
+ * @property string|null $emergency_contact_name
+ * @property string|null $emergency_contact_mobile
+ * @property string|null $emergency_contact_relation
+ * @property int|null $branch_id
+ * @property string|null $medical_history
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\IPDAdmission> $admissions
+ * @property-read int|null $admissions_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereAge($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereAlternateMobile($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereBloodGroup($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereBranchId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereCity($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereDateOfBirth($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereEmergencyContactMobile($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereEmergencyContactName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereEmergencyContactRelation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereGender($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereMedicalHistory($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereMobile($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient wherePatientCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient wherePincode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereState($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|IPDPatient withoutTrashed()
+ */
+	class IPDPatient extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
  * @property string $serialNo
  * @property string $group_code
  * @property string $ledger_code
@@ -357,19 +460,21 @@ namespace App\Models{
  * @property int $doctor_id
  * @property int|null $branch_id
  * @property string|null $medical_history
+ * @property string|null $old_diseases
  * @property string $status
  * @property string|null $notes
  * @property string $type
  * @property int $visit_count
  * @property numeric $fees
- * @property numeric|null $gst_percentage
- * @property numeric|null $gst_amount
- * @property numeric|null $total_amount
+ * @property numeric $gst_percentage
+ * @property numeric $gst_amount
+ * @property numeric $total_amount
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string|null $old_diseases
  * @property-read \App\Models\User|null $doctors
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\IPDAdmission> $ipdAdmissions
+ * @property-read int|null $ipd_admissions_count
  * @property-read \App\Models\User|null $patients
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Patient newQuery()
@@ -444,31 +549,59 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
+ * @property int|null $clinic_id
+ * @property string $category_name
+ * @property string $category_code
+ * @property string|null $description
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereCategoryCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereCategoryName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereClinicId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|TestCategory whereUpdatedAt($value)
+ */
+	class TestCategory extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
  * @property string $emp_code
  * @property string $name
  * @property string|null $last_name
+ * @property string|null $father_name
  * @property string|null $date_of_birth
  * @property string|null $branchId
  * @property string|null $joining_date
+ * @property string|null $age
  * @property string|null $department
  * @property string|null $blood_group
  * @property string|null $about
  * @property string|null $country
  * @property string|null $eng_first
+ * @property string|null $relation
  * @property string|null $relation_first
  * @property string|null $relation_first_name
  * @property string|null $emg_scnd_number
  * @property string|null $emg_scd_relation
  * @property string|null $emg_scnd_name
  * @property string|null $branch
- * @property string $mobile
+ * @property string|null $mobile
  * @property string|null $email
  * @property \Illuminate\Support\Carbon|null $email_verified_at
- * @property string $password
- * @property int $role_id
- * @property int $parent_id
- * @property int $clinic_id
- * @property string $status
+ * @property string|null $password
+ * @property int|null $role_id
+ * @property int|null $parent_id
+ * @property int|null $clinic_id
+ * @property string|null $status
  * @property string|null $address
  * @property string|null $gender
  * @property string|null $city
@@ -491,15 +624,11 @@ namespace App\Models{
  * @property int|null $otpresend
  * @property string|null $otpverify
  * @property \Illuminate\Support\Carbon|null $otp_expire
+ * @property int|null $created_by
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property string|null $remember_token
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property string|null $relation
- * @property string|null $father_name
- * @property string|null $created_by
- * @property string|null $age
- * @property string|null $uhid
  * @property-read \App\Models\Company|null $clinic
  * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $doctors
  * @property-read int|null $doctors_count
@@ -570,7 +699,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereSignature($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUhid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
@@ -580,22 +708,38 @@ namespace App\Models{
 
 namespace App\Models{
 /**
- * @property-read mixed $created_at
- * @property-read mixed $updated_at
+ * @property int $id
+ * @property int $role_Id
+ * @property int $user_id
+ * @property int $assign_perimission_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\AssignPerimission> $permissions
  * @property-read int|null $permissions_count
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereAssignPerimissionId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereRoleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermission whereUserId($value)
  */
 	class UserPermission extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|UserPermissionDetail whereUpdatedAt($value)
  */
 	class UserPermissionDetail extends \Eloquent {}
 }

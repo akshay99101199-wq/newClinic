@@ -14,6 +14,7 @@ use App\Models\State;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -24,18 +25,18 @@ class CommonController extends Controller
         switch ($type) {
             case 'company':
                 return view('portal.company.index');
-                break;
+            break;
             case 'roles':
                 return view('portal.role.index');
-                break;
+            break;
             case 'employee':
-                 $data['branches'] = Company::where('status', 'active')->where('id','!=','1')->get();
+                $data['branches'] = Company::where('status', 'active')->where('id','!=','1')->get();
                 $data['countries'] = Country::orderBy('id','ASC')->get();
                 $data['states'] = State::orderBy('id','ASC')->get();
                 $data['cities'] = City::orderBy('id','ASC')->get();
                 $data['roles'] = Role::whereNotIn('id', [1, 2])->get();
                 $data['departments'] = Department::orderBy('id','ASC')->get();
-                $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
+                $data['users'] = User::with('clinic')->whereNotIn('role_id', [1,2])->orderBy('id', 'DESC')->get();
                  // Group permissions by module
                 $allPerms = DB::table('assign_perimissions')->get();
                 
@@ -48,10 +49,10 @@ class CommonController extends Controller
                 }
                 $data['groupedPermissions'] = $grouped;
                 return view('portal.user.index',$data);
-                break;
+            break;
             case 'department':
-                 return view('portal.department.index');
-                break;
+                return view('portal.department.index');
+            break;
 
             case 'addemployee':
                 $data['branches'] = Company::where('status', 'active')->where('id','!=','1')->get();
@@ -60,89 +61,80 @@ class CommonController extends Controller
                 $data['cities'] = City::orderBy('id','ASC')->get();
                 $data['roles'] = Role::whereNotIn('id', [1, 2])->get();
                 $data['departments'] = Department::orderBy('id','ASC')->get();
-                $data['users'] = User::with('clinic')->where('role_id', '!=', '1')->orderBy('id', 'DESC')->get();
-                // dd($data);
+                $data['users'] = User::with('clinic')->whereNotIn('role_id', [1,2])->orderBy('id', 'DESC')->get();
                 return view('portal.user.create',$data);
                 break;
-                case 'editEmployee':
-                    if (!$id) {
-                        abort(404, 'Employee ID is required');
-                    }
+            case 'editEmployee':
+                if (!$id) {
+                    abort(404, 'Employee ID is required');
+                }
 
-                    $employee = User::where('id', $id)->where('role_id', '!=', 1)->first();
-                    if (!$employee) {
-                        abort(404, 'Employee not found');
-                    }
+                $employee = User::where('id', $id)->where('role_id', '!=', 1)->first();
+                if (!$employee) {
+                    abort(404, 'Employee not found');
+                }
 
-                    $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
-                    $data['countries'] = Country::orderBy('id', 'ASC')->get();
-                    $data['states'] = State::orderBy('id', 'ASC')->get();
-                    $data['cities'] = City::orderBy('id', 'ASC')->get();
-                    $data['roles'] = Role::where('id', '!=', 1)->get();
-                    $data['departments'] = Department::orderBy('id', 'ASC')->get();
-                    $data['users'] = User::with('clinic')->where('role_id', '!=', 1)->orderBy('id', 'DESC')->get();
-                    $data['data'] = $employee;
-                    return view('portal.user.edituser', $data);
-                    break;
-            case 'opddashboard':
-                    return view('portal.opd.index');
+                $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
+                $data['countries'] = Country::orderBy('id', 'ASC')->get();
+                $data['states'] = State::orderBy('id', 'ASC')->get();
+                $data['cities'] = City::orderBy('id', 'ASC')->get();
+                $data['roles'] = Role::whereNotIn('id', [1, 2])->get();
+                $data['departments'] = Department::orderBy('id', 'ASC')->get();
+                $data['users'] = User::with('clinic')->whereNotIn('role_id', [1,2])->orderBy('id', 'DESC')->get();
+                $data['data'] = $employee;
+                return view('portal.user.edituser', $data);
                 break;
+            case 'opddashboard':
+                return view('portal.opd.index');
+            break;
             case 'opdappointment':
                 $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
                 $data['users'] = User::with('clinic')->where('role_id', '!=', "2")->orderBy('id', 'DESC')->get();
                 $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
                 return view('portal.opd.appointment',$data);
             break;
-            
             case 'editCustomer':
                 if (!$id) {
-                        abort(404, 'Employee ID is required');
-                    }
+                    abort(404, 'Employee ID is required');
+                }
 
-                    $employee = User::where('id', $id)->first();
-                    if (!$employee) {
-                        abort(404, 'Employee not found');
-                    }
+                $employee = User::where('id', $id)->first();
+                if (!$employee) {
+                    abort(404, 'Employee not found');
+                }
 
-                    if($employee->status == "success"){
-                        abort(403, 'Customer Has Status Completed');
-                    }
+                if($employee->status == "success"){
+                    abort(403, 'Customer Has Status Completed');
+                }
 
-                    $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
-                    $data['users'] = User::with(['clinic','patients'])->first();
-                    $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
-                    
-                        return view('portal.opd.appointment', $data);
-                    
-                break;
+                $data['branches'] = Company::where('status', 'active')->where('id', '!=', 1)->get();
+                $data['users'] = User::with(['clinic','patients'])->first();
+                $data['banks'] = LedgerMaster::where('group_code','GR002')->where('status','1')->get();
+                
+                return view('portal.opd.appointment', $data);
+            break;
             case "pdfSlipOpd":
                 $data['patient'] = Patient::with(['doctors','patients'])->where('id',$id)->first();
                 return view('portal.opd.slip', $data);
-                break;
+            break;
             case 'financialYear':
-                // if (! auth()->user()->hasPermission('FinacialYear', 'read')) {
-                //     abort(403);
-                // }
+                if (! Auth::user()->hasPermission('FinacialYear', 'read')) {
+                    abort(403);
+                }
                 return view('portal.masters.FinancialYear.index');
             break;
 
             case 'creategroup':
-                // if (! auth()->user()->hasPermission('GroupMaster', 'read')) {
-                //     abort(403);
-                // }
-
-                // $data['groups'] = GroupMaster::orderBy('id', 'DESC')->get();
-                // $lastNumber = GroupMaster::selectRaw("MAX(CAST(SUBSTRING(group_code, 3) AS UNSIGNED)) as max_no")->value('max_no');
-                // $nextNumber = ($lastNumber ?? 0) + 1;
-                // $next = 'GR' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
-                // $data['groupCode'] = $next;
+                if (! Auth::user()->hasPermission('GroupMaster', 'read')) {
+                    abort(403);
+                }
                 return view('portal.masters.Group.index');
             break;
 
             case 'createledger':
-                // if (! auth()->user()->hasPermission('LedgerMaster', 'read')) {
-                //     abort(403);
-                // }
+                if (! Auth::user()->hasPermission('LedgerMaster', 'read')) {
+                    abort(403);
+                }
                 // ____________Not Create There Ledger in Ledger Master There Ledger Creation From Scheme Master
                 $exits_group = array(
                     'LR001','LR002','LR003','LR004','LR005',
@@ -166,13 +158,6 @@ class CommonController extends Controller
                     ->get();
 
                 $data['groups'] = $groups;
-
-                // $lastNumber = LedgerMaster::withTrashed()
-                //     ->selectRaw("MAX(CAST(SUBSTRING(ledger_code, 3) AS UNSIGNED)) as max_no")
-                //     ->value('max_no');
-
-                // $nextNumber = ($lastNumber ?? 0) + 1;
-                // $data['ledgerCode'] = 'LR' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
                 return view('portal.masters.Ledger.index', $data);
             break;
             case 'labdashbaord':

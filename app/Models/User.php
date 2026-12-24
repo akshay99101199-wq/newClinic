@@ -125,4 +125,27 @@ class User extends Authenticatable
     {
         return $this->hasMany(User::class,'doctor_id','id');
     }
+    // public function hasPermission($moduleName) {
+    //     if ($this->id == 1) {
+    //         return true;
+    //     }
+
+    //     return $this->assignPermissions()->where('module_name', $moduleName)->exists();
+    // }
+
+    public function hasPermission($moduleName, $actions = null)
+    {
+        if ($this->id == 1) {
+            return true;
+        }
+
+        $query = $this->assignPermissions();
+        // Single permission: EmployeeMaster.create
+        if ($actions === null) {
+            return $query->where('module_name', $moduleName)->exists();
+        }
+
+        // Multiple permissions: EmployeeMaster + ['create', 'edit']
+        return $query->whereIn('module_name', array_map(fn($action) => $moduleName . '.' . $action,(array) $actions))->exists();
+    }
 }

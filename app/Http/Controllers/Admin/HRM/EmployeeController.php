@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\EmployeeService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -27,6 +28,9 @@ class EmployeeController extends Controller
         switch ($actionType) {
             case 'InsertEmployee':
                 try {
+                    if (!Auth::user()->hasPermission('Employee', ['create', 'edit'])) {
+                        abort(403);
+                    }
                     $data = $post->validated();
                     Log::info('Ledger Request Debug', [
                         'all_data'       => $post->all(),
@@ -63,12 +67,16 @@ class EmployeeController extends Controller
         }
     }
 
+
     public function assignPermissions(Request $post)
     {
         $actionType = $post->actionType;
         switch ($actionType) {
             case 'getEmployeeData':
                 try {
+                    if (!Auth::user()->hasPermission('AssignPermission', ['create', 'edit','read'])) {
+                        abort(403);
+                    }
                     $rules = array('id' => 'required|exists:users,id');
                     $validator = Validator::make($post->all(),$rules);
                     if ($validator->fails()) {
@@ -116,6 +124,9 @@ class EmployeeController extends Controller
             case 'permissionSave':
                 DB::beginTransaction();
                 try {
+                    if (!Auth::user()->hasPermission('AssignPermission', ['create', 'edit'])) {
+                        abort(403);
+                    }
                     $rules = array(
                         'emp_id'        => 'required|exists:users,id',
                         'permissions'   => 'nullable|array',

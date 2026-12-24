@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Services\CompanyService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class CompanyController extends Controller
@@ -22,6 +23,9 @@ class CompanyController extends Controller
         switch($actionType){
             case "InsertCompany":
                 try{
+                    if (!Auth::user()->hasPermission('Company', ['create', 'edit'])) {
+                        abort(403);
+                    }
                     $rules = array(
                         "reg_date" => "required|date_format:d-m-Y",
                         "reg_no" => "required",
@@ -53,6 +57,9 @@ class CompanyController extends Controller
             break;
             case "companyEdit":
                 try{
+                    if (!Auth::user()->hasPermission('Company','edit')) {
+                        abort(403);
+                    }
                     $rules = array(
                         "id" => "required|exists:companies,id",
                     );
@@ -75,6 +82,9 @@ class CompanyController extends Controller
             break;
             case "toggleSavingPlanStatus":
                 try{
+                    if (!Auth::user()->hasPermission('Company','edit')) {
+                        abort(403);
+                    }
                     $rules = array(
                         "id" => "required|exists:companies,id",
                         "status" => "required|in:active,inactive"
@@ -97,6 +107,9 @@ class CompanyController extends Controller
             break;
             case "companyView":
                 try{
+                    if (!Auth::user()->hasPermission('Company','read')) {
+                        abort(403);
+                    }
                     $rules = array(
                         "id" => "required|exists:companies,id",
                     );
