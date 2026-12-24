@@ -237,6 +237,40 @@
                             </ul>
                         </li>
 
+                        <!-- IPD Section -->
+                        @php
+                            $ipdPages = [
+                                'dashboard' => 'Dashboard',
+                                'appointments' => 'Appointments',
+                                'bedswards' => 'Bed / Ward Management',
+                                'treatment_nursing' => 'Treatment / Nursing Log',
+                                'nursing_care' => 'Nursing Care Master',
+                                'doctor_rounds' => 'Doctor Rounds Tracking',
+                                'billing' => 'IPD Billing',
+                                'discharge_summary' => 'Discharge Summary',
+                            ];
+                            $isIpdPage = request()->routeIs('ipd.pages')
+                                && in_array(request('type'), array_keys($ipdPages), true);
+                        @endphp
+                        <li class="submenu">
+                            <a href="javascript:void(0);" class="{{ $isIpdPage ? 'subdrop' : '' }}">
+                                <i class="ti ti-hospital fs-16 me-2"></i>
+                                <span>IPD</span>
+                                <span class="menu-arrow"></span>
+                            </a>
+                            <ul style="{{ $isIpdPage ? 'display: block;' : '' }}">
+                                @foreach ($ipdPages as $type => $label)
+                                    <li>
+                                        <a href="{{ route('ipd.pages', ['type' => $type]) }}"
+                                            class="{{ request()->routeIs('ipd.pages') && request('type') === $type ? 'active' : '' }}">
+                                            {{ $label }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </li>
+                        <!-- End IPD Section -->
+
                         {{--  <li class="submenu">
                             <a href="javascript:void(0);"><i
                                     class="ti ti-brand-apple-arcade fs-16 me-2"></i><span>Application</span><span
