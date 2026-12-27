@@ -88,97 +88,106 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
+                        @canany(['Company.read', 'Role.read', 'Department.read', 'Employee.read'])
+                            <li
+                                class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles', 'department', 'employee']) ? 'active subdrop' : '' }}">
 
+                                <a href="javascript:void(0);"
+                                    class="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles', 'department', 'employee']) ? 'subdrop' : '' }}">
+
+                                    <i class="ti ti-user-edit fs-16 me-2"></i>
+                                    <span>HRM</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+
+                                <ul
+                                    style="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles', 'department', 'employee']) ? 'display: block;' : '' }}">
+                                    @can('Company.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'company']) }}"
+                                                class="{{ request()->routeIs('pages') && request('type') == 'company' ? 'active' : '' }}">
+                                                Company
+                                            </a>
+                                        </li>
+                                    @endcan
+                                    @can('Role.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'roles']) }}"
+                                                class="{{ request()->routeIs('pages') && request('type') == 'roles' ? 'active' : '' }}">
+                                                Role
+                                            </a>
+                                        </li>
+                                    @endcan
+                                    @can('Department.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'department']) }}"
+                                                class="{{ request()->routeIs('pages') && request('type') == 'department' ? 'active' : '' }}">
+                                                Department
+                                            </a>
+                                        </li>
+                                    @endcan
+                                    @can('Employee.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'employee']) }}"
+                                                class="{{ request()->routeIs('pages') && request('type') == 'employee' ? 'active' : '' }}">
+                                                Employee
+                                            </a>
+                                        </li>
+                                    @endcan
+                                </ul>
+                            </li>
+                        @endcanany
+                        @canany(['FinacialYear.read', 'GroupMaster.read', 'LedgerMaster.read'])
+                            <li
+                                class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'active subdrop' : '' }}">
+
+                                <a href="javascript:void(0);"
+                                    class="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'subdrop' : '' }}">
+
+                                    <i class="ti ti-user-edit fs-16 me-2"></i>
+                                    <span>Masters</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+
+                                <ul
+                                    style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'display: block;' : '' }}">
+
+                                    @can('FinacialYear.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'financialYear']) }}"
+                                                class="{{ request('type') == 'financialYear' ? 'active' : '' }}">
+                                                Financial Year
+                                            </a>
+                                        </li>
+                                    @endcan
+
+                                    @can('GroupMaster.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'creategroup']) }}"
+                                                class="{{ request('type') == 'creategroup' ? 'active' : '' }}">
+                                                Groups
+                                            </a>
+                                        </li>
+                                    @endcan
+
+                                    @can('LedgerMaster.read')
+                                        <li>
+                                            <a href="{{ route('pages', ['type' => 'createledger']) }}"
+                                                class="{{ request('type') == 'createledger' ? 'active' : '' }}">
+                                                Ledgers
+                                            </a>
+                                        </li>
+                                    @endcan
+
+                                </ul>
+                            </li>
+                        @endcanany
+                        {{--  @canany(['Company.read', 'Role.read', 'Department.read', 'Employee.read'])  --}}
                         <li
-                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'active subdrop' : '' }}">
+                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment', 'opdbillings']) ? 'active subdrop' : '' }}">
 
                             <a href="javascript:void(0);"
-                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'subdrop' : '' }}">
-
-                                <i class="ti ti-user-edit fs-16 me-2"></i>
-                                <span>HRM</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-
-                            <ul
-                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles', 'employee']) ? 'display: block;' : '' }}">
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'company']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'company' ? 'active' : '' }}">
-                                        Company
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'roles']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'roles' ? 'active' : '' }}">
-                                        Role
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'department']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'department' ? 'active' : '' }}">
-                                        Department
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'employee']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'employee' ? 'active' : '' }}">
-                                        Employee
-                                    </a>
-                                </li>
-
-                            </ul>
-                        </li>
-                       @canany(['FinacialYear.read', 'GroupMaster.read', 'LedgerMaster.read'])
-                        <li class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'active subdrop' : '' }}">
-
-                            <a href="javascript:void(0);"
-                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'subdrop' : '' }}">
-
-                                <i class="ti ti-user-edit fs-16 me-2"></i>
-                                <span>Masters</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-
-                            <ul style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'display: block;' : '' }}">
-
-                                @can('FinacialYear.read')
-                                    <li>
-                                        <a href="{{ route('pages', ['type' => 'financialYear']) }}"
-                                            class="{{ request('type') == 'financialYear' ? 'active' : '' }}">
-                                            Financial Year
-                                        </a>
-                                    </li>
-                                @endcan
-
-                                @can('GroupMaster.read')
-                                    <li>
-                                        <a href="{{ route('pages', ['type' => 'creategroup']) }}"
-                                            class="{{ request('type') == 'creategroup' ? 'active' : '' }}">
-                                            Groups
-                                        </a>
-                                    </li>
-                                @endcan
-
-                                @can('LedgerMaster.read')
-                                    <li>
-                                        <a href="{{ route('pages', ['type' => 'createledger']) }}"
-                                            class="{{ request('type') == 'createledger' ? 'active' : '' }}">
-                                            Ledgers
-                                        </a>
-                                    </li>
-                                @endcan
-
-                            </ul>
-                        </li>
-                    @endcanany
-
-                        <li
-                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'active subdrop' : '' }}">
-
-                            <a href="javascript:void(0);"
-                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'subdrop' : '' }}">
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment', 'opdbillings']) ? 'subdrop' : '' }}">
 
                                 <i class="ti ti-user-edit fs-16 me-2"></i>
                                 <span>Medical</span>
@@ -208,12 +217,13 @@
 
                             </ul>
                         </li>
+                        {{--  @endcanany  --}}
 
-                         <li
-                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'active subdrop' : '' }}">
+                        <li
+                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment', 'opdbillings']) ? 'active subdrop' : '' }}">
 
                             <a href="javascript:void(0);"
-                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'subdrop' : '' }}">
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment', 'opdbillings']) ? 'subdrop' : '' }}">
 
                                 <i class="ti ti-user-edit fs-16 me-2"></i>
                                 <span>Lab</span>
@@ -221,7 +231,7 @@
                             </a>
 
                             <ul
-                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['labdashbaord','labCategory']) ? 'display: block;' : '' }}">
+                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['labdashbaord', 'labCategory']) ? 'display: block;' : '' }}">
                                 <li>
                                     <a href="{{ route('pages', ['type' => 'labdashbaord']) }}"
                                         class="{{ request()->routeIs('pages') && request('type') == 'labdashbaord' ? 'active' : '' }}">
@@ -249,8 +259,9 @@
                                 'billing' => 'IPD Billing',
                                 'discharge_summary' => 'Discharge Summary',
                             ];
-                            $isIpdPage = request()->routeIs('ipd.pages')
-                                && in_array(request('type'), array_keys($ipdPages), true);
+                            $isIpdPage =
+                                request()->routeIs('ipd.pages') &&
+                                in_array(request('type'), array_keys($ipdPages), true);
                         @endphp
                         <li class="submenu">
                             <a href="javascript:void(0);" class="{{ $isIpdPage ? 'subdrop' : '' }}">
@@ -313,14 +324,14 @@
                                     class="ti ti-layout-sidebar-right-collapse fs-16 me-2"></i><span>Layouts</span><span
                                     class="menu-arrow"></span></a>
                             <ul>  --}}
-                                {{--  <li><a href="layout-horizontal.html">Horizontal</a></li>  --}}
-                                {{--  <li><a href="layout-detached.html">Detached</a></li>  --}}
-                                {{--  <li><a href="layout-two-column.html">Two Column</a></li>  --}}
-                                {{--  <li><a href="layout-hovered.html">Hovered</a></li>  --}}
-                                {{--  <li><a href="layout-boxed.html">Boxed</a></li>  --}}
-                                {{--  <li><a href="layout-rtl.html">RTL</a></li>  --}}
-                                {{--  <li><a href="layout-dark.html">Dark</a></li>  --}}
-                            {{--  </ul>
+                        {{--  <li><a href="layout-horizontal.html">Horizontal</a></li>  --}}
+                        {{--  <li><a href="layout-detached.html">Detached</a></li>  --}}
+                        {{--  <li><a href="layout-two-column.html">Two Column</a></li>  --}}
+                        {{--  <li><a href="layout-hovered.html">Hovered</a></li>  --}}
+                        {{--  <li><a href="layout-boxed.html">Boxed</a></li>  --}}
+                        {{--  <li><a href="layout-rtl.html">RTL</a></li>  --}}
+                        {{--  <li><a href="layout-dark.html">Dark</a></li>  --}}
+                        {{--  </ul>
                         </li>  --}}
                     </ul>
                 </li>
@@ -823,7 +834,7 @@
                 {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">UI Interface</h6>
                     <ul>  --}}
-                        {{--  <li class="submenu">
+                {{--  <li class="submenu">
                             <a href="javascript:void(0);">
                                 <i class="ti ti-vector-bezier fs-16 me-2"></i><span>Base UI</span><span
                                     class="menu-arrow"></span>
@@ -876,13 +887,13 @@
                                 <span>Charts</span><span class="menu-arrow"></span>
                             </a>
                             <ul>  --}}
-                                {{--  <li><a href="chart-apex.html">Apex Charts</a></li>  --}}
-                                {{--  <li><a href="chart-c3.html">Chart C3</a></li>  --}}
-                                {{--  <li><a href="chart-js.html">Chart Js</a></li>  --}}
-                                {{--  <li><a href="chart-morris.html">Morris Charts</a></li>  --}}
-                                {{--  <li><a href="chart-flot.html">Flot Charts</a></li>  --}}
-                                {{--  <li><a href="chart-peity.html">Peity Charts</a></li>  --}}
-                            {{--  </ul>
+                {{--  <li><a href="chart-apex.html">Apex Charts</a></li>  --}}
+                {{--  <li><a href="chart-c3.html">Chart C3</a></li>  --}}
+                {{--  <li><a href="chart-js.html">Chart Js</a></li>  --}}
+                {{--  <li><a href="chart-morris.html">Morris Charts</a></li>  --}}
+                {{--  <li><a href="chart-flot.html">Flot Charts</a></li>  --}}
+                {{--  <li><a href="chart-peity.html">Peity Charts</a></li>  --}}
+                {{--  </ul>
                         </li>
                         <li class="submenu">
                             <a href="javascript:void(0);"><i class="ti ti-icons fs-16 me-2"></i>
@@ -947,7 +958,7 @@
                                 <li><a href="data-tables.html">Data Table </a></li>
                             </ul>
                         </li>  --}}
-                    {{--  </ul>
+                {{--  </ul>
                 </li>  --}}
                 {{--  <li class="submenu-open">
                     <h6 class="submenu-hdr">Help</h6>
@@ -1054,14 +1065,14 @@
                         <li class="submenu">
                             <a href="javascript:void(0);"><span>Layouts</span><span class="menu-arrow"></span></a>
                             <ul>  --}}
-                                {{--  <li><a href="layout-horizontal.html">Horizontal</a></li>
+{{--  <li><a href="layout-horizontal.html">Horizontal</a></li>
 										<li><a href="layout-detached.html">Detached</a></li>
 										<li><a href="layout-two-column.html">Two Column</a></li>
 										<li><a href="layout-hovered.html">Hovered</a></li>
 										<li><a href="layout-boxed.html">Boxed</a></li>
 										<li><a href="layout-rtl.html">RTL</a></li>
 										<li><a href="layout-dark.html">Dark</a></li>  --}}
-                            {{--  </ul>
+{{--  </ul>
                         </li>
                     </ul>
                 </li>
