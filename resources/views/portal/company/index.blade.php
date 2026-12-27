@@ -435,7 +435,7 @@
                             <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
                                 onclick="editData(${full.id})">
-                                    <i class="ti ti-edit"></i>
+                                    <i class="ti ti-edit text-success"></i>
                                 </a>
 												{{--  <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>  --}}
 							</div>`;

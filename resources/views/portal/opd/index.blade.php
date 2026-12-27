@@ -322,7 +322,7 @@
                                             </a>
                                             <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2"
                                                 onclick="approveRole(${data.id})" title="Approve">
-                                                <i class="ti ti-check text-warning"></i>
+                                                <i class="ti ti-check text-danger"></i>
                                             </a>
                                             <a href="javascript:void(0);" class="p-2 d-flex align-items-center border rounded me-2"
                                                 onclick="deleteCustomer(${data.id})" title="Delete">

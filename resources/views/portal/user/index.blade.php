@@ -490,15 +490,15 @@
                                 {{--  <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
                                 onclick="viewData(${full.id})">
-                                    <i class="ti ti-eye"></i>
+                                    <i class="ti ti-eye text-success"></i>
                                 </a>  --}}
 
                                 <a href="{{ url('admin/pages/editEmployee') }}/${full.id}"
                                 class="p-2 d-flex align-items-center border rounded me-2">
-                                    <i class="ti ti-edit"></i>
+                                    <i class="ti ti-edit text-success"></i>
                                 </a>
                                 <button type="button"
-                                    class="btn btn-sm btn-soft-warning btn-icon"
+                                    class="btn btn-sm btn-soft-danger btn-icon"
                                     onclick="permission(${full.id})"
                                     data-bs-toggle="tooltip" title="Assign Permissions">
                                     <i class="fa fa-user-shield fs-14"></i>

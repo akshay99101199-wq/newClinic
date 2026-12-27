@@ -182,7 +182,7 @@
                             <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
                                 onclick="editLedger(${full.id})">
-                                    <i class="ti ti-edit text-info"></i>
+                                    <i class="ti ti-edit text-success"></i>
                                 </a>
                             <a href="javascript:void(0);"
                                 class="p-2 d-flex align-items-center border rounded me-2"
