@@ -14,4 +14,14 @@ class LabCategory extends Model
     {
         return $this->hasMany(LabTest::class, 'category_id');
     }
+
+    public function getUpdatedAtAttribute($value)
+    {
+        return date('d M y - h:i A', strtotime($value));
+    }
+
+    public function getCreatedAtAttribute($value)
+    {
+        return date('d M y - h:i A', strtotime($value));
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\DepartmentRepositoryInterface;
 use App\Contracts\FinancialYearRepositoryInterface;
 use App\Contracts\GroupRepositoryInterface;
+use App\Contracts\LabTestCategoryInterface;
 use App\Contracts\LedgerRepositoryInterface;
 use App\Contracts\OpdCustomerRepositoryInterface;
 use App\interface\CompanyInterface;
@@ -15,6 +16,7 @@ use App\Repo\DepartmentRepo;
 use App\Repo\EmployeeRepo;
 use App\Repo\FinancialYearRepo;
 use App\Repo\GroupMasterRepo;
+use App\Repo\LabTestCategoryRepo;
 use App\Repo\LedgerRepo;
 use App\Repo\OpdCustomerRepo;
 use App\Repo\RoleRepo;
@@ -36,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(GroupRepositoryInterface::class,GroupMasterRepo::class);
         $this->app->bind(LedgerRepositoryInterface::class,LedgerRepo::class);
         $this->app->bind(OpdCustomerRepositoryInterface::class,OpdCustomerRepo::class);
+        $this->app->bind(LabTestCategoryInterface::class,LabTestCategoryRepo::class);
     }
 
     /**

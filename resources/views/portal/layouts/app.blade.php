@@ -195,7 +195,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title" id="modal-title">Add New Role</h4>
-                        <button type="button" class="btn-close custom-btn-close p-0" onclick="closeModal()">
+                        <button type="button" class="btn-close custom-btn-close p-0" onclick="closeCategoryModal()">
                             <i class="ti ti-x"></i>
                         </button>
                     </div>
@@ -203,26 +203,26 @@
                         {{ csrf_field() }}
                         <div class="modal-body pb-0">
                             <div class="row">
-                                <input type="text" hidden name="role_id" id="role_id">
+                                <input type="text" hidden name="category_id" id="category_id">
                                 <div class="mb-3">
                                     <label class="form-label">Category Name</label>
-                                    <input type="text" class="form-control" name="testcategory" id="testcategory" placeholder="Enter category name">
+                                    <input type="text" class="form-control" name="testcategory" id="testcategory" placeholder="Enter Category Name">
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Description</label>
-                                    <textarea class="form-control" name="description" id="description" rows="2"></textarea>
+                                    <label class="form-label">Category Slug</label>
+                                    <input type="text" class="form-control" name="test_slug" id="test_slug" placeholder="Enter Category Slug">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Status</label>
                                     <select class="form-select" name="status" id="status">
-                                        <option value="active">Active</option>
-                                        <option value="inactive">Inactive</option>
+                                        <option value="1">Active</option>
+                                        <option value="0">Inactive</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary me-2" onclick="closeModal()">Cancel</button>
+                            <button type="button" class="btn btn-secondary me-2" onclick="closeCategoryModal()">Cancel</button>
                             <button type="submit" id="submit-btn" class="btn btn-primary">Add Role</button>
                         </div>
                     </form>
@@ -273,10 +273,23 @@
             $('#testCategoryModal').modal('show');
         }
 
-        function closeModal() {
+        function closeCategoryModal() {
             $('#testCategoryForm')[0].reset();
             $('#testCategoryModal').modal('hide');
         }
+
+        $(document).on('input', '#testcategory', function() {
+            let testcategory = $(this).val();
+            if (testcategory) {
+                let slug = testcategory.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+                $('#test_slug').val(slug);
+            } else {
+                $('#test_slug').val('');
+            }
+        });
+
+        
+        
 
         $(document).ready(function() {
             $('#testCategoryForm').validate({
@@ -284,7 +297,7 @@
                     testcategory: {
                         required: true
                     },
-                    description :{
+                    test_slug :{
                         required : true
                     },
                     status :{
@@ -295,8 +308,8 @@
                     testcategory: {
                         required: "Please Enter Category"
                     },
-                    description :{
-                        required : "Please Enter Description"
+                    test_slug :{
+                        required : "Please Enter Slug"
                     },
                     status :{
                         required : "Please Select Status"
@@ -331,7 +344,8 @@
                                     timer: 1000,
                                     showConfirmButton: false
                                 }).then(() => {
-                                    $('#testCategoryModal').modal('hide');
+                                    {{--  $('#testCategoryModal').modal('hide');  --}}
+                                    closeCategoryModal();
                                     $('#datatable').dataTable().api().ajax.reload();
                                 });
 
@@ -361,6 +375,7 @@
                 }
             });
 
+            
             // Initialize Datepicker
             $(".customdate").datepicker({
                 dateFormat: "dd-mm-yy",

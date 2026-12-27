@@ -232,6 +232,13 @@ class CommonController extends Controller
                 $post['parentData'] = 'all';
                 $post['with'] = 'patients';
             break;
+            case 'testCategoriesStatement':
+                $post['table']      = '\App\Models\LabCategory';
+                $post['searchdata'] = ['name'];
+                $post['select']     = ['id','name','slug','status','sort_order'];
+                $post['order']      = ['id', 'desc'];
+                $post['parentData'] = 'all';
+            break;
             default:
                 break;
         }
@@ -309,6 +316,7 @@ class CommonController extends Controller
             $post->type != 'LedgerMaster' &&
             $post->type != 'company' &&
             $post->type != 'departmentStatement' &&
+            $post->type != "testCategoriesStatement" &&
             $post->where != 1
         ) {
             if (! empty($post->fromdate)) {

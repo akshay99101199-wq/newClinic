@@ -27,7 +27,7 @@
                                     <th>#</th>
                                     <th>Category Name</th>
                                     <th>Category Code</th>
-                                    <th>Description</th>
+                                    <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -63,7 +63,7 @@
 @push('script')
     <script type="text/javascript">
         $(document).ready(function() {
-            var url = "{{ url('admin/master/fetch') }}/roles/0";
+            var url = "{{ url('admin/master/fetch') }}/testCategoriesStatement/0";
 
             var onDraw = function() {};
 
@@ -79,169 +79,48 @@
                 {
                     "data": "slug",
                 },
-                 {
-                    "data": "slug",
+                {
+                    "data": "status",
+                    render: function(data, type, full, meta) {
+                        if (full.status == "1") {
+                            var out = `<span class="badge badge-success bg-success">Active</span>`;
+                        } else if (full.status) {
+                            var out = `<span class="badge badge-warning bg-warning">Inactive</span>`;
+                        }
+                        return out;
+                    }
                 },
                 {
                     "data": "id",
                     render: function(data, type, full, meta) {
-                        if(full.id == 1 && full.id == 2){
-                            return "";
-                        }else{
-                            return `<div class="action-icon d-inline-flex">
-                                <a href="javascript:void(0);"
-                                    class="p-2 d-flex align-items-center border rounded me-2"
-                                    onclick="editRole(${full.id})">
-                                        <i class="ti ti-edit"></i>
-                                    </a>
-                                </div>`;
-                        }
+                        return `<div class="action-icon d-inline-flex">
+                            <a href="javascript:void(0);"
+                                class="p-2 d-flex align-items-center border rounded me-2"
+                                data-details='${JSON.stringify(full)}'
+                                onclick="editDetails(this)">
+                                <i class="ti ti-edit text-success"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                            class="p-2 d-flex align-items-center border rounded me-2"
+                            onclick="deleteDetails(${full.id},'testCategory')">
+                                <i class="ti ti-trash text-danger"></i>
+                            </a>
+                        </div>`;
                     }
+                    
                 }
             ];
 
             datatableSetup(url, options, onDraw);
-            $(document).on('input', '#role', function() {
-                let role = $(this).val();
-                if (role) {
-                    let slug = role.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
-                    $('#slug').val(slug);
-                } else {
-                    $('#slug').val('');
-                }
-            });
-
-            $('#roleForm').on('submit', function(e) {
-                e.preventDefault();
-                let formData = new FormData(this);
-                let role_id = $('#role_id').val();
-                formData.append("actionType","roleInsert");
-
-                $.ajax({
-                    url: "{{ route('roleindex') }}",
-                    type: "post",
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    beforeSend: function() {
-                        $('#submit-btn').html(
-                                '<span class="spinner-border spinner-border-sm me-1"></span>Saving...'
-                            )
-                            .attr('disabled', true);
-                    },
-                    success: function(res) {
-                        $('#submit-btn').html('<i class="ri-save-line me-1"></i>Save Role')
-                            .attr('disabled',
-                                false);
-                        if (res.statuscode == "0x200" || res.status == "Success") {
-                            $('#roleForm')[0].reset();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: res.message,
-                                timer: 1000,
-                                showConfirmButton: false
-                            }).then(() => {
-                                $('#roleModal').modal('hide');
-                                $('#datatable').dataTable().api().ajax.reload();
-                            });
-
-                        } else {
-                            $(res.errors, function(field, error) {
-                                let input = $('[name="' + field + '"]');
-                                input.addClass('.is-invalid');
-
-                                if (input.next('.validation-errors').length === 0) {
-                                    input.after(
-                                        '<p class="text-danger validation-errors">' +
-                                        error[0] + '</p>');
-                                }
-                            });
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        Swal.fire({
-                            title: "Technical Error",
-                            text: xhr.responseJSON?.message ||
-                                "Unable to process your request. Please try again later.",
-                            icon: "error"
-                        });
-                    }
-                });
-            });
         });
 
-        function addRoles() {
-            $('#roleForm')[0].reset();
-            $('#role_id').val('');
-            $('#roleModal').modal('show');
-            $('#modal-title').text('Add New Role');
-        }
-
-        
-
-        function editRole(id) {
-            let actionType = 'editRole';
-
-            $.ajax({
-                url: "{{ route('roleindex') }}",
-                type: 'post',
-                data: {
-                    id: id,
-                    actionType: actionType
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    Swal.fire({
-                        title: "Loading...",
-                        text: "Fetching role details.",
-                        allowOutsideClick: false,
-                        showConfirmButton: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                },
-                dataType: 'json',
-                success: function(res) {
-                    Swal.close();
-                    if (res.statuscode == "0x200" || res.status == "Success") {
-                        let data = res.data;
-
-                        if (data) {
-                            $('#role_id').val(data.id);
-                            $('#role').val(data.name);
-                            $('#slug').val(data.slug);
-                            $('#submit-btn').html('<i class="ri-save-line me-1"></i>Update Role');
-                            $('#roleModal').modal('show');
-                            $('#modal-title').text('Update Role');
-                        }
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to fetch role details.',
-                            confirmButtonText: 'OK',
-                            confirmButtonColor: '#FF7A00'
-                        });
-                    }
-                },
-                error: function(xhr) {
-                    Swal.close();
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Server Error',
-                        text: 'Failed to load role details.',
-                        confirmButtonText: 'OK',
-                        confirmButtonColor: '#059669'
-                    });
-                }
-            });
+        function editDetails(element) {
+            let data = JSON.parse($(element).attr('data-details'));
+            $('#category_id').val(data.id);
+            $('#testcategory').val(data.name);
+            $('#test_slug').val(data.slug);
+            $('#status').val(data.status);
+            $('#testCategoryModal').modal('show');
         }
     </script>
 @endpush
