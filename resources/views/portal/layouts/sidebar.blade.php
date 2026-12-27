@@ -130,49 +130,49 @@
 
                             </ul>
                         </li>
-
-                        <li
-                            class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'active subdrop' : '' }}">
+                       @canany(['FinacialYear.read', 'GroupMaster.read', 'LedgerMaster.read'])
+                        <li class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'active subdrop' : '' }}">
 
                             <a href="javascript:void(0);"
-                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['company', 'roles']) ? 'subdrop' : '' }}">
+                                class="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'subdrop' : '' }}">
 
                                 <i class="ti ti-user-edit fs-16 me-2"></i>
                                 <span>Masters</span>
                                 <span class="menu-arrow"></span>
                             </a>
 
-                            <ul
-                                style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger','taxmaster']) ? 'display: block;' : '' }}">
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'financialYear']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'financialYear' ? 'active' : '' }}">
-                                        Financial Year
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'creategroup']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'creategroup' ? 'active' : '' }}">
-                                        Groups
-                                    </a>
-                                </li>
+                            <ul style="{{ request()->routeIs('pages') && in_array(request('type'), ['financialYear', 'creategroup', 'createledger', 'taxmaster']) ? 'display: block;' : '' }}">
 
-                                <li>
-                                    <a href="{{ route('pages', ['type' => 'createledger']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'createledger' ? 'active' : '' }}">
-                                        Ledgers
-                                    </a>
-                                </li>
-                                {{--  <li>
-                                    <a href="{{ route('pages', ['type' => 'taxmaster']) }}"
-                                        class="{{ request()->routeIs('pages') && request('type') == 'taxmaster' ? 'active' : '' }}">
-                                        Gst Master
-                                    </a>
-                                </li>  --}}
+                                @can('FinacialYear.read')
+                                    <li>
+                                        <a href="{{ route('pages', ['type' => 'financialYear']) }}"
+                                            class="{{ request('type') == 'financialYear' ? 'active' : '' }}">
+                                            Financial Year
+                                        </a>
+                                    </li>
+                                @endcan
 
+                                @can('GroupMaster.read')
+                                    <li>
+                                        <a href="{{ route('pages', ['type' => 'creategroup']) }}"
+                                            class="{{ request('type') == 'creategroup' ? 'active' : '' }}">
+                                            Groups
+                                        </a>
+                                    </li>
+                                @endcan
+
+                                @can('LedgerMaster.read')
+                                    <li>
+                                        <a href="{{ route('pages', ['type' => 'createledger']) }}"
+                                            class="{{ request('type') == 'createledger' ? 'active' : '' }}">
+                                            Ledgers
+                                        </a>
+                                    </li>
+                                @endcan
 
                             </ul>
                         </li>
+                    @endcanany
 
                         <li
                             class="submenu {{ request()->routeIs('pages') && in_array(request('type'), ['opdDashboard', 'opdappointment','opdbillings']) ? 'active subdrop' : '' }}">

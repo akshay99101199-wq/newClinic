@@ -125,13 +125,16 @@ class User extends Authenticatable
     {
         return $this->hasMany(User::class,'doctor_id','id');
     }
-    // public function hasPermission($moduleName) {
-    //     if ($this->id == 1) {
-    //         return true;
-    //     }
 
-    //     return $this->assignPermissions()->where('module_name', $moduleName)->exists();
-    // }
+    public function assignPermissions()
+    {
+        return $this->belongsToMany(
+            AssignPerimission::class,
+            'user_permissions',      
+            'user_id',               
+            'assign_perimission_id'  
+        );
+    }
 
     public function hasPermission($moduleName, $actions = null)
     {
@@ -139,13 +142,20 @@ class User extends Authenticatable
             return true;
         }
 
+        $modules = (array) $moduleName;
         $query = $this->assignPermissions();
-        // Single permission: EmployeeMaster.create
         if ($actions === null) {
-            return $query->where('module_name', $moduleName)->exists();
+            return $query->whereIn('module_name', $modules)->exists();
         }
 
-        // Multiple permissions: EmployeeMaster + ['create', 'edit']
-        return $query->whereIn('module_name', array_map(fn($action) => $moduleName . '.' . $action,(array) $actions))->exists();
+        $permissionNames = [];
+        foreach ($modules as $module) {
+            foreach ((array) $actions as $action) {
+                $permissionNames[] = $module . '.' . $action;
+            }
+        }
+
+        return $query->whereIn('module_name', $permissionNames)->exists();
     }
+
 }

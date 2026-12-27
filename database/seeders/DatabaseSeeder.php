@@ -19,7 +19,11 @@ class DatabaseSeeder extends Seeder
             CompanySeeder::class,
             GroupMasterTableSeeder::class,
             LedgerMasterSeeder::class,
-            AssignPerimissionTableSeeder::class
+            AssignPerimissionTableSeeder::class,
+            LabCategorySeeder::class,
+            LabTestSeeder::class,
+            LabTestParameterSeeder::class,
+            LabTestReferenceSeeder::class,
         ]);
     }
 }

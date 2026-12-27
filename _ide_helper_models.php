@@ -402,6 +402,99 @@ namespace App\Models{
 
 namespace App\Models{
 /**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\LabTest> $tests
+ * @property-read int|null $tests_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabCategory withoutTrashed()
+ */
+	class LabCategory extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $creator
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\LabOrderItem> $items
+ * @property-read int|null $items_count
+ * @property-read \App\Models\Patient|null $patient
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrder withoutTrashed()
+ */
+	class LabOrder extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $collector
+ * @property-read \App\Models\LabOrder|null $order
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\LabResult> $results
+ * @property-read int|null $results_count
+ * @property-read \App\Models\LabTest|null $test
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabOrderItem withoutTrashed()
+ */
+	class LabOrderItem extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $enteredBy
+ * @property-read \App\Models\LabOrderItem|null $orderItem
+ * @property-read \App\Models\LabTestParameter|null $parameter
+ * @property-read \App\Models\User|null $verifiedBy
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabResult withoutTrashed()
+ */
+	class LabResult extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\LabCategory|null $category
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, LabTest> $packageTests
+ * @property-read int|null $package_tests_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\LabTestParameter> $parameters
+ * @property-read int|null $parameters_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTest withoutTrashed()
+ */
+	class LabTest extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\LabTest|null $test
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LabTestParameter withoutTrashed()
+ */
+	class LabTestParameter extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
  * @property int $id
  * @property string $serialNo
  * @property string $group_code

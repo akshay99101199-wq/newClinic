@@ -19,7 +19,7 @@ class AuthServiceProvider extends ServiceProvider
         if (Schema::hasTable('assign_perimissions')) {
             AssignPerimission::all()->each(function ($permission) {
                 Gate::define($permission->module_name, function ($user) use ($permission) {
-                    return $user->assignPermissions($permission->id);
+                    return $user->hasPermission($permission->module_name);
                 });
             });
         }
