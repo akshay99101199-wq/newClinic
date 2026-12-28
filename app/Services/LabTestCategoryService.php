@@ -15,4 +15,8 @@ class LabTestCategoryService
     public function testCategoriesUpdateOrCreate($post){
         return $this->interface->testCategoriesUpdateOrCreate($post);
     }
+
+    public function testCategoriesDelete($post){
+        return $this->interface->testCategoriesDelete($post);
+    }
 }

@@ -102,12 +102,12 @@
                             </a>
                             <a href="javascript:void(0);"
                             class="p-2 d-flex align-items-center border rounded me-2"
-                            onclick="deleteDetails(${full.id},'testCategory')">
+                            onclick="deleteDetails(${full.id}, 'testCategory')">
                                 <i class="ti ti-trash text-danger"></i>
                             </a>
                         </div>`;
                     }
-                    
+
                 }
             ];
 

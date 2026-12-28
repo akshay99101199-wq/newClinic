@@ -56,7 +56,7 @@ Route::prefix('admin')->middleware('admin')->group(function () {
 
     //____Laboratory
     Route::post('laboratory',[LaboratoryController::class,'allLabesData'])->name('laboratory');
-
+    Route::post('labdelete',[LaboratoryController::class,'labDelete'])->name('labdelete');
     
     // IPD Routes
     Route::get('ipd/{type}', [IpdAppointmentController::class, 'ipdPages'])->name('ipd.pages');

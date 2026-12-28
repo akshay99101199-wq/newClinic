@@ -223,7 +223,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary me-2" onclick="closeCategoryModal()">Cancel</button>
-                            <button type="submit" id="submit-btn" class="btn btn-primary">Add Role</button>
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Add Category</button>
                         </div>
                     </form>
                 </div>
@@ -288,8 +288,72 @@
             }
         });
 
-        
-        
+        function deleteDetails(id,actionType) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('labdelete') }}",
+                        type: 'post',
+                        data: {
+                            id: id,
+                            actionType: actionType
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        dataType: 'json',
+                        success: function(res) {
+                            if (res.statuscode == "0x200" || res.status == "Success") {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted',
+                                    text: res.message,
+                                    timer: 1000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    $('#datatable').dataTable().api().ajax.reload();
+                                });
+                            } else {
+                                $(res.errors, function(field, error) {
+                                    let input = $('name="' + field + '"');
+                                    input.addClass('.is-invalid');
+
+                                    if (input.next('validation-error').length === 0) {
+                                        input.after(
+                                            '<p class="text-danger validation-error">' +
+                                            error[0] + '</p>');
+                                    }
+                                });
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Validation Failed',
+                                    text: 'Please fix the highlighted errors.',
+                                    confirmButtonText: 'OK'
+                                });
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Server Error',
+                                text: xhr.responseJSON?.message || 'Something went wrong. Please try again.'
+                            });
+                            console.error(xhr.responseText);
+                        }
+                    });
+                }
+            });
+        }
+
 
         $(document).ready(function() {
             $('#testCategoryForm').validate({
@@ -375,7 +439,6 @@
                 }
             });
 
-            
             // Initialize Datepicker
             $(".customdate").datepicker({
                 dateFormat: "dd-mm-yy",

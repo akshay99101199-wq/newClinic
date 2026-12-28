@@ -53,7 +53,34 @@ class LaboratoryController extends Controller
                     'test_slug' => 'required|string|unique:lab_categories,slug,' . ($categoryId ?? 'NULL'),
                     'status' => 'required|in:1,0',
                 );
+            break;
+            case 'testCategory':
+                return array('id' => 'required|exists:lab_categories,id');
+            break;
 
+            default:
+                return [];
+        }
+    }
+
+    public function labDelete(Request $post){
+        switch ($post->actionType) {
+            case "testCategory":
+                try {
+                    $validator = Validator::make($post->all(),self::validationForm($post));
+                    if ($validator->fails()) {
+                        return ResponseHelper::failed($validator->errors()->first());
+                    }
+                    $data = $this->service->testCategoriesDelete($post); 
+                    $msg = "Record Deleted Successfull...!";
+                    if($data){
+                        return ResponseHelper::success($msg);
+                    }else{
+                        return ResponseHelper::failed("Unable to save test category");
+                    }
+                } catch (Exception $e) {
+                    return ResponseHelper::failed($e->getMessage());
+                }
             default:
                 return [];
         }
